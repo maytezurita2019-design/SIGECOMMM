@@ -2,7 +2,7 @@
 -- PostgreSQL database dump
 --
 
-\restrict DVHGTLajKHfyTYg63CaHzqCAadXQztsbl09yFl2UOcUKIUUlKKf7ygLGyGOQWiL
+\restrict hdxEJrLgC1nahe9VkyzDt9GlPQuFHZx3FYPIgL7fIEydZa2uJ4areaBVlEQRaPL
 
 -- Dumped from database version 17.10
 -- Dumped by pg_dump version 17.10
@@ -235,7 +235,8 @@ CREATE TABLE public.lotes_vales (
     periodo_id bigint NOT NULL,
     estado boolean DEFAULT true NOT NULL,
     created_at timestamp(0) without time zone,
-    updated_at timestamp(0) without time zone
+    updated_at timestamp(0) without time zone,
+    serie_vale_id bigint NOT NULL
 );
 
 
@@ -623,14 +624,14 @@ CREATE TABLE public.usuarios (
     id bigint NOT NULL,
     nombre character varying(100),
     apellido character varying(100),
-    ci character varying(30),
     correo character varying(150) NOT NULL,
     contrasena character varying(255) NOT NULL,
     rol_id bigint NOT NULL,
     estado boolean DEFAULT true NOT NULL,
     remember_token character varying(100),
     created_at timestamp(0) without time zone,
-    updated_at timestamp(0) without time zone
+    updated_at timestamp(0) without time zone,
+    telefono character varying(20)
 );
 
 
@@ -1133,6 +1134,7 @@ COPY public.auditorias (id, usuario_id, accion, tabla, registro_id, datos_anteri
 1425	3	CREAR	vales_combustible	619	\N	{"numero_vale":2089,"anio":2026,"lote_vale_id":3,"periodo_id":10,"entrega_policia_id":4,"usuario_id":3,"apertura_programatica_id":"9","estado":"ENTREGADO","updated_at":"2026-10-22 12:56:38","created_at":"2026-10-22 12:56:38","id":619}	127.0.0.1	Registro creado	2026-10-22 12:56:38	2026-10-22 12:56:38
 1426	3	CREAR	vales_combustible	619	\N	{"numero_vale":2089,"anio":2026,"lote_vale_id":3,"periodo_id":10,"entrega_policia_id":4,"usuario_id":3,"apertura_programatica_id":"9","estado":"ENTREGADO","updated_at":"2026-10-22 12:56:38","created_at":"2026-10-22 12:56:38","id":619}	127.0.0.1	Se creó el vale de combustible N.º 2089	2026-10-22 12:56:38	2026-10-22 12:56:38
 1427	3	CREAR	vales_combustible	620	\N	{"numero_vale":2090,"anio":2026,"lote_vale_id":3,"periodo_id":10,"entrega_policia_id":4,"usuario_id":3,"apertura_programatica_id":"9","estado":"ENTREGADO","updated_at":"2026-10-22 12:56:38","created_at":"2026-10-22 12:56:38","id":620}	127.0.0.1	Registro creado	2026-10-22 12:56:38	2026-10-22 12:56:38
+1804	3	ACTUALIZAR	usuarios	3	{"remember_token":"[PROTEGIDO]"}	{"remember_token":"[PROTEGIDO]"}	127.0.0.1	Registro actualizado	2026-10-23 12:50:06	2026-10-23 12:50:06
 1428	3	CREAR	vales_combustible	620	\N	{"numero_vale":2090,"anio":2026,"lote_vale_id":3,"periodo_id":10,"entrega_policia_id":4,"usuario_id":3,"apertura_programatica_id":"9","estado":"ENTREGADO","updated_at":"2026-10-22 12:56:38","created_at":"2026-10-22 12:56:38","id":620}	127.0.0.1	Se creó el vale de combustible N.º 2090	2026-10-22 12:56:38	2026-10-22 12:56:38
 1429	3	CREAR	vales_combustible	621	\N	{"numero_vale":2091,"anio":2026,"lote_vale_id":3,"periodo_id":10,"entrega_policia_id":4,"usuario_id":3,"apertura_programatica_id":"9","estado":"ENTREGADO","updated_at":"2026-10-22 12:56:38","created_at":"2026-10-22 12:56:38","id":621}	127.0.0.1	Registro creado	2026-10-22 12:56:38	2026-10-22 12:56:38
 1430	3	CREAR	vales_combustible	621	\N	{"numero_vale":2091,"anio":2026,"lote_vale_id":3,"periodo_id":10,"entrega_policia_id":4,"usuario_id":3,"apertura_programatica_id":"9","estado":"ENTREGADO","updated_at":"2026-10-22 12:56:38","created_at":"2026-10-22 12:56:38","id":621}	127.0.0.1	Se creó el vale de combustible N.º 2091	2026-10-22 12:56:38	2026-10-22 12:56:38
@@ -1175,6 +1177,7 @@ COPY public.auditorias (id, usuario_id, accion, tabla, registro_id, datos_anteri
 1467	3	CREAR	vales_combustible	640	\N	{"numero_vale":2110,"anio":2026,"lote_vale_id":3,"periodo_id":10,"entrega_policia_id":4,"usuario_id":3,"apertura_programatica_id":"9","estado":"ENTREGADO","updated_at":"2026-10-22 12:56:38","created_at":"2026-10-22 12:56:38","id":640}	127.0.0.1	Registro creado	2026-10-22 12:56:38	2026-10-22 12:56:38
 1468	3	CREAR	vales_combustible	640	\N	{"numero_vale":2110,"anio":2026,"lote_vale_id":3,"periodo_id":10,"entrega_policia_id":4,"usuario_id":3,"apertura_programatica_id":"9","estado":"ENTREGADO","updated_at":"2026-10-22 12:56:38","created_at":"2026-10-22 12:56:38","id":640}	127.0.0.1	Se creó el vale de combustible N.º 2110	2026-10-22 12:56:38	2026-10-22 12:56:38
 1469	3	CREAR	vales_combustible	641	\N	{"numero_vale":2111,"anio":2026,"lote_vale_id":3,"periodo_id":10,"entrega_policia_id":4,"usuario_id":3,"apertura_programatica_id":"9","estado":"ENTREGADO","updated_at":"2026-10-22 12:56:38","created_at":"2026-10-22 12:56:38","id":641}	127.0.0.1	Registro creado	2026-10-22 12:56:38	2026-10-22 12:56:38
+1806	3	ACTUALIZAR	usuarios	3	{"remember_token":"[PROTEGIDO]"}	{"remember_token":"[PROTEGIDO]"}	127.0.0.1	Registro actualizado	2026-10-23 12:53:19	2026-10-23 12:53:19
 1470	3	CREAR	vales_combustible	641	\N	{"numero_vale":2111,"anio":2026,"lote_vale_id":3,"periodo_id":10,"entrega_policia_id":4,"usuario_id":3,"apertura_programatica_id":"9","estado":"ENTREGADO","updated_at":"2026-10-22 12:56:38","created_at":"2026-10-22 12:56:38","id":641}	127.0.0.1	Se creó el vale de combustible N.º 2111	2026-10-22 12:56:38	2026-10-22 12:56:38
 1471	3	CREAR	vales_combustible	642	\N	{"numero_vale":2112,"anio":2026,"lote_vale_id":3,"periodo_id":10,"entrega_policia_id":4,"usuario_id":3,"apertura_programatica_id":"9","estado":"ENTREGADO","updated_at":"2026-10-22 12:56:38","created_at":"2026-10-22 12:56:38","id":642}	127.0.0.1	Registro creado	2026-10-22 12:56:38	2026-10-22 12:56:38
 1472	3	CREAR	vales_combustible	642	\N	{"numero_vale":2112,"anio":2026,"lote_vale_id":3,"periodo_id":10,"entrega_policia_id":4,"usuario_id":3,"apertura_programatica_id":"9","estado":"ENTREGADO","updated_at":"2026-10-22 12:56:38","created_at":"2026-10-22 12:56:38","id":642}	127.0.0.1	Se creó el vale de combustible N.º 2112	2026-10-22 12:56:38	2026-10-22 12:56:38
@@ -1217,6 +1220,7 @@ COPY public.auditorias (id, usuario_id, accion, tabla, registro_id, datos_anteri
 1509	3	CREAR	vales_combustible	661	\N	{"numero_vale":2131,"anio":2026,"lote_vale_id":3,"periodo_id":10,"entrega_policia_id":4,"usuario_id":3,"apertura_programatica_id":"9","estado":"ENTREGADO","updated_at":"2026-10-22 12:56:38","created_at":"2026-10-22 12:56:38","id":661}	127.0.0.1	Registro creado	2026-10-22 12:56:38	2026-10-22 12:56:38
 1510	3	CREAR	vales_combustible	661	\N	{"numero_vale":2131,"anio":2026,"lote_vale_id":3,"periodo_id":10,"entrega_policia_id":4,"usuario_id":3,"apertura_programatica_id":"9","estado":"ENTREGADO","updated_at":"2026-10-22 12:56:38","created_at":"2026-10-22 12:56:38","id":661}	127.0.0.1	Se creó el vale de combustible N.º 2131	2026-10-22 12:56:38	2026-10-22 12:56:38
 1511	3	CREAR	vales_combustible	662	\N	{"numero_vale":2132,"anio":2026,"lote_vale_id":3,"periodo_id":10,"entrega_policia_id":4,"usuario_id":3,"apertura_programatica_id":"9","estado":"ENTREGADO","updated_at":"2026-10-22 12:56:38","created_at":"2026-10-22 12:56:38","id":662}	127.0.0.1	Registro creado	2026-10-22 12:56:38	2026-10-22 12:56:38
+1807	4	ACTUALIZAR	usuarios	4	{"remember_token":"[PROTEGIDO]"}	{"remember_token":"[PROTEGIDO]"}	127.0.0.1	Registro actualizado	2026-10-23 12:58:16	2026-10-23 12:58:16
 1512	3	CREAR	vales_combustible	662	\N	{"numero_vale":2132,"anio":2026,"lote_vale_id":3,"periodo_id":10,"entrega_policia_id":4,"usuario_id":3,"apertura_programatica_id":"9","estado":"ENTREGADO","updated_at":"2026-10-22 12:56:38","created_at":"2026-10-22 12:56:38","id":662}	127.0.0.1	Se creó el vale de combustible N.º 2132	2026-10-22 12:56:38	2026-10-22 12:56:38
 1513	3	CREAR	vales_combustible	663	\N	{"numero_vale":2133,"anio":2026,"lote_vale_id":3,"periodo_id":10,"entrega_policia_id":4,"usuario_id":3,"apertura_programatica_id":"9","estado":"ENTREGADO","updated_at":"2026-10-22 12:56:38","created_at":"2026-10-22 12:56:38","id":663}	127.0.0.1	Registro creado	2026-10-22 12:56:38	2026-10-22 12:56:38
 1514	3	CREAR	vales_combustible	663	\N	{"numero_vale":2133,"anio":2026,"lote_vale_id":3,"periodo_id":10,"entrega_policia_id":4,"usuario_id":3,"apertura_programatica_id":"9","estado":"ENTREGADO","updated_at":"2026-10-22 12:56:38","created_at":"2026-10-22 12:56:38","id":663}	127.0.0.1	Se creó el vale de combustible N.º 2133	2026-10-22 12:56:38	2026-10-22 12:56:38
@@ -1500,9 +1504,616 @@ COPY public.auditorias (id, usuario_id, accion, tabla, registro_id, datos_anteri
 1792	3	CREAR	vales_combustible	802	\N	{"serie_vale_id":1,"numero_vale":2272,"anio":2026,"fecha":"2026-10-22 00:00:00","vehiculo_id":"11","apertura_programatica_id":1,"kilometraje":"2134","observacion":null,"usuario_id":3,"estado":"EMITIDO","updated_at":"2026-10-22 13:02:14","created_at":"2026-10-22 13:02:14","id":802}	127.0.0.1	Se creó el vale de combustible N.º 2272	2026-10-22 13:02:14	2026-10-22 13:02:14
 1793	3	ACTUALIZAR	vales_combustible	802	{"numero_factura":null,"cantidad_litros":null,"precio_unitario":null,"total":null,"updated_at":"2026-10-22T17:02:14.000000Z","estado":"EMITIDO"}	{"numero_factura":"123213","cantidad_litros":"55","precio_unitario":"6.9","total":"379.50","updated_at":"2026-10-22 13:03:28","estado":"COMPLETADO"}	127.0.0.1	Registro actualizado	2026-10-22 13:03:28	2026-10-22 13:03:28
 1794	3	MODIFICAR	vales_combustible	802	{"numero_factura":null,"cantidad_litros":null,"precio_unitario":null,"total":null,"estado":"EMITIDO"}	{"numero_factura":"123213","cantidad_litros":"55","precio_unitario":"6.9","total":"379.50","estado":"COMPLETADO"}	127.0.0.1	Se modificó el vale de combustible N.º 2272	2026-10-22 13:03:28	2026-10-22 13:03:28
+17708	3	ELIMINAR	lotes_vales	11	{"id":11,"numero_inicial":45556,"numero_final":435678,"fecha_recepcion":"2026-10-23T04:00:00.000000Z","periodo_id":10,"estado":true,"created_at":"2026-10-23T22:32:46.000000Z","updated_at":"2026-10-23T22:40:09.000000Z"}	\N	127.0.0.1	Registro eliminado	2026-10-23 19:00:13	2026-10-23 19:00:13
+17710	3	ELIMINAR	lotes_vales	12	{"id":12,"numero_inicial":200,"numero_final":300,"fecha_recepcion":"2026-10-23T04:00:00.000000Z","periodo_id":10,"estado":true,"created_at":"2026-10-23T23:00:31.000000Z","updated_at":"2026-10-23T23:00:31.000000Z"}	\N	127.0.0.1	Registro eliminado	2026-10-24 01:33:06	2026-10-24 01:33:06
+17712	3	ELIMINAR	lotes_vales	13	{"id":13,"numero_inicial":2273,"numero_final":2472,"fecha_recepcion":"2026-10-24T04:00:00.000000Z","periodo_id":10,"estado":true,"created_at":"2026-10-24T05:33:28.000000Z","updated_at":"2026-10-24T05:33:28.000000Z"}	\N	127.0.0.1	Registro eliminado	2026-10-24 01:36:25	2026-10-24 01:36:25
+17715	3	ELIMINAR	vales_combustible	189040	{"id":189040,"numero_vale":2273,"fecha":"2026-10-24T04:00:00.000000Z","lote_vale_id":null,"vehiculo_id":5,"apertura_programatica_id":2,"usuario_id":3,"numero_factura":null,"cantidad_litros":null,"precio_unitario":null,"total":null,"kilometraje":"2134","observacion":null,"created_at":"2026-10-24T12:55:32.000000Z","updated_at":"2026-10-24T12:55:32.000000Z","estacion_servicio_id":null,"tipo_combustible_id":null,"periodo_id":null,"estado":"EMITIDO","motivo_anulacion":null,"fecha_anulacion":null,"documento_respaldo":null,"anio":2026,"entrega_policia_id":null,"serie_vale_id":1}	\N	127.0.0.1	Registro eliminado	2026-10-24 08:55:51	2026-10-24 08:55:51
+17716	3	CREAR	vales_combustible	189041	\N	{"serie_vale_id":1,"numero_vale":2274,"anio":2026,"fecha":"2026-10-24 00:00:00","vehiculo_id":"5","apertura_programatica_id":2,"kilometraje":"789","observacion":null,"usuario_id":3,"estado":"EMITIDO","updated_at":"2026-10-24 08:56:12","created_at":"2026-10-24 08:56:12","id":189041}	127.0.0.1	Registro creado	2026-10-24 08:56:12	2026-10-24 08:56:12
+17717	3	CREAR	vales_combustible	189041	\N	{"serie_vale_id":1,"numero_vale":2274,"anio":2026,"fecha":"2026-10-24 00:00:00","vehiculo_id":"5","apertura_programatica_id":2,"kilometraje":"789","observacion":null,"usuario_id":3,"estado":"EMITIDO","updated_at":"2026-10-24 08:56:12","created_at":"2026-10-24 08:56:12","id":189041}	127.0.0.1	Se creó el vale de combustible N.º 2274	2026-10-24 08:56:12	2026-10-24 08:56:12
+17718	3	ELIMINAR	vales_combustible	189041	{"id":189041,"numero_vale":2274,"fecha":"2026-10-24T04:00:00.000000Z","lote_vale_id":null,"vehiculo_id":5,"apertura_programatica_id":2,"usuario_id":3,"numero_factura":null,"cantidad_litros":null,"precio_unitario":null,"total":null,"kilometraje":"789","observacion":null,"created_at":"2026-10-24T12:56:12.000000Z","updated_at":"2026-10-24T12:56:12.000000Z","estacion_servicio_id":null,"tipo_combustible_id":null,"periodo_id":null,"estado":"EMITIDO","motivo_anulacion":null,"fecha_anulacion":null,"documento_respaldo":null,"anio":2026,"entrega_policia_id":null,"serie_vale_id":1}	\N	127.0.0.1	Registro eliminado	2026-10-24 08:56:19	2026-10-24 08:56:19
+17719	3	CREAR	lotes_vales	14	\N	{"numero_inicial":"1","numero_final":"10","fecha_recepcion":"2026-10-24 00:00:00","periodo_id":"10","estado":true,"serie_vale_id":2,"updated_at":"2026-10-24 11:08:18","created_at":"2026-10-24 11:08:18","id":14}	127.0.0.1	Registro creado	2026-10-24 11:08:18	2026-10-24 11:08:18
+17720	3	ACTUALIZAR	vehiculos	1	{"tipo":"BUS COASTER","industria":null,"marca":null,"color":null,"updated_at":"2026-10-22T16:20:11.000000Z"}	{"tipo":"BUS DEPORTIVO","industria":"JAPONESA","marca":"TOYOTA","color":"BLANCO","updated_at":"2026-10-24 11:54:29"}	127.0.0.1	Registro actualizado	2026-10-24 11:54:29	2026-10-24 11:54:29
 1796	3	MODIFICAR	vales_combustible	802	{"estacion_servicio_id":null,"tipo_combustible_id":null}	{"estacion_servicio_id":"1","tipo_combustible_id":"2"}	127.0.0.1	Se modificó el vale de combustible N.º 2272	2026-10-22 13:42:26	2026-10-22 13:42:26
 1797	3	ACTUALIZAR	vales_combustible	801	{"numero_factura":null,"cantidad_litros":null,"precio_unitario":null,"total":null,"updated_at":"2026-10-22T16:58:45.000000Z","estacion_servicio_id":null,"tipo_combustible_id":null,"estado":"EMITIDO"}	{"numero_factura":"5789","cantidad_litros":"344","precio_unitario":"8","total":"2752.00","updated_at":"2026-10-22 13:43:17","estacion_servicio_id":"1","tipo_combustible_id":"2","estado":"COMPLETADO"}	127.0.0.1	Registro actualizado	2026-10-22 13:43:17	2026-10-22 13:43:17
 1798	3	MODIFICAR	vales_combustible	801	{"numero_factura":null,"cantidad_litros":null,"precio_unitario":null,"total":null,"estacion_servicio_id":null,"tipo_combustible_id":null,"estado":"EMITIDO"}	{"numero_factura":"5789","cantidad_litros":"344","precio_unitario":"8","total":"2752.00","estacion_servicio_id":"1","tipo_combustible_id":"2","estado":"COMPLETADO"}	127.0.0.1	Se modificó el vale de combustible N.º 2271	2026-10-22 13:43:17	2026-10-22 13:43:17
+1799	3	ACTUALIZAR	usuarios	3	{"correo":"mayte@gmail.com","updated_at":"2026-09-17T08:00:07.000000Z"}	{"correo":"maytezurita2019@gmail.com","updated_at":"2026-10-22 19:22:18"}	127.0.0.1	Registro actualizado	2026-10-22 19:22:18	2026-10-22 19:22:18
+1800	3	ELIMINAR	usuarios	10	{"id":10,"nombre":"katerin","apellido":"zuritaa","correo":"katerin16@gmail.com","contrasena":"[PROTEGIDO]","rol_id":2,"estado":true,"remember_token":"[PROTEGIDO]","created_at":"2026-10-16T19:54:27.000000Z","updated_at":"2026-10-16T20:52:05.000000Z"}	\N	127.0.0.1	Registro eliminado	2026-10-22 21:38:27	2026-10-22 21:38:27
+1801	3	ACTUALIZAR	usuarios	4	{"updated_at":"2026-10-16T20:52:13.000000Z","telefono":null}	{"updated_at":"2026-10-22 21:47:12","telefono":"234343543"}	127.0.0.1	Registro actualizado	2026-10-22 21:47:12	2026-10-22 21:47:12
+1802	3	ACTUALIZAR	usuarios	3	{"updated_at":"2026-10-22T23:22:18.000000Z","telefono":null}	{"updated_at":"2026-10-22 21:47:26","telefono":"1324324"}	127.0.0.1	Registro actualizado	2026-10-22 21:47:26	2026-10-22 21:47:26
+1803	3	ACTUALIZAR	usuarios	3	{"contrasena":"[PROTEGIDO]","updated_at":"2026-10-23T01:47:26.000000Z"}	{"contrasena":"[PROTEGIDO]","updated_at":"2026-10-23 12:49:47"}	127.0.0.1	Registro actualizado	2026-10-23 12:49:48	2026-10-23 12:49:48
+1805	3	ACTUALIZAR	usuarios	4	{"contrasena":"[PROTEGIDO]","updated_at":"2026-10-23T01:47:12.000000Z"}	{"contrasena":"[PROTEGIDO]","updated_at":"2026-10-23 12:52:02"}	127.0.0.1	Registro actualizado	2026-10-23 12:52:02	2026-10-23 12:52:02
+1808	3	ACTUALIZAR	usuarios	4	{"contrasena":"[PROTEGIDO]","updated_at":"2026-10-23T16:52:02.000000Z"}	{"contrasena":"[PROTEGIDO]","updated_at":"2026-10-23 12:59:19"}	127.0.0.1	Registro actualizado	2026-10-23 12:59:19	2026-10-23 12:59:19
+1809	3	CREAR	unidades	9	\N	{"nombre":"sdfghj","sigla":null,"tipo":null,"descripcion":null,"estado":"1","updated_at":"2026-10-23 16:25:40","created_at":"2026-10-23 16:25:40","id":9}	127.0.0.1	Registro creado	2026-10-23 16:25:41	2026-10-23 16:25:41
+1810	3	CREAR	unidades	10	\N	{"nombre":"aswertgh","sigla":null,"tipo":null,"descripcion":null,"estado":"1","updated_at":"2026-10-23 16:25:50","created_at":"2026-10-23 16:25:50","id":10}	127.0.0.1	Registro creado	2026-10-23 16:25:50	2026-10-23 16:25:50
+1811	3	CREAR	unidades	11	\N	{"nombre":"sasdfggh","sigla":null,"tipo":null,"descripcion":null,"estado":"1","updated_at":"2026-10-23 16:25:59","created_at":"2026-10-23 16:25:59","id":11}	127.0.0.1	Registro creado	2026-10-23 16:25:59	2026-10-23 16:25:59
+1812	3	ELIMINAR	unidades	9	{"id":9,"nombre":"sdfghj","sigla":null,"tipo":null,"descripcion":null,"estado":true,"created_at":"2026-10-23T20:25:40.000000Z","updated_at":"2026-10-23T20:25:40.000000Z"}	\N	127.0.0.1	Registro eliminado	2026-10-23 16:28:59	2026-10-23 16:28:59
+1813	3	ELIMINAR	unidades	10	{"id":10,"nombre":"aswertgh","sigla":null,"tipo":null,"descripcion":null,"estado":true,"created_at":"2026-10-23T20:25:50.000000Z","updated_at":"2026-10-23T20:25:50.000000Z"}	\N	127.0.0.1	Registro eliminado	2026-10-23 16:29:07	2026-10-23 16:29:07
+1814	3	ELIMINAR	unidades	11	{"id":11,"nombre":"sasdfggh","sigla":null,"tipo":null,"descripcion":null,"estado":true,"created_at":"2026-10-23T20:25:59.000000Z","updated_at":"2026-10-23T20:25:59.000000Z"}	\N	127.0.0.1	Registro eliminado	2026-10-23 16:29:13	2026-10-23 16:29:13
+1815	3	CREAR	unidades	12	\N	{"nombre":"sdfghjhkjlk","sigla":null,"tipo":null,"descripcion":null,"estado":"1","updated_at":"2026-10-23 16:30:25","created_at":"2026-10-23 16:30:25","id":12}	127.0.0.1	Registro creado	2026-10-23 16:30:25	2026-10-23 16:30:25
+1816	3	ELIMINAR	unidades	12	{"id":12,"nombre":"sdfghjhkjlk","sigla":null,"tipo":null,"descripcion":null,"estado":true,"created_at":"2026-10-23T20:30:25.000000Z","updated_at":"2026-10-23T20:30:25.000000Z"}	\N	127.0.0.1	Registro eliminado	2026-10-23 16:36:30	2026-10-23 16:36:30
+1817	3	ELIMINAR	lotes_vales	3	{"id":3,"numero_inicial":2071,"numero_final":2270,"fecha_recepcion":"2026-10-22T04:00:00.000000Z","periodo_id":10,"estado":true,"created_at":"2026-10-22T16:48:18.000000Z","updated_at":"2026-10-22T16:48:18.000000Z"}	\N	127.0.0.1	Registro eliminado	2026-10-23 16:38:14	2026-10-23 16:38:14
+1818	3	CREAR	lotes_vales	4	\N	{"numero_inicial":"200","numero_final":"300","fecha_recepcion":"2026-10-23 00:00:00","periodo_id":"10","estado":"1","updated_at":"2026-10-23 16:38:36","created_at":"2026-10-23 16:38:36","id":4}	127.0.0.1	Registro creado	2026-10-23 16:38:36	2026-10-23 16:38:36
+1819	3	CREAR	vehiculos	144	\N	{"codigo":"SDFG","placa":"SDFGH","tipo":"sdfgh","industria":"sdfg","marca":"erty","color":"ddfft","unidad_id":"1","apertura_programatica_id":"3","estado":"1","updated_at":"2026-10-23 16:39:27","created_at":"2026-10-23 16:39:27","id":144}	127.0.0.1	Registro creado	2026-10-23 16:39:27	2026-10-23 16:39:27
+1820	3	ELIMINAR	vehiculos	144	{"id":144,"codigo":"SDFG","placa":"SDFGH","tipo":"sdfgh","industria":"sdfg","marca":"erty","color":"ddfft","unidad_id":1,"estado":true,"created_at":"2026-10-23T20:39:27.000000Z","updated_at":"2026-10-23T20:39:27.000000Z","apertura_programatica_id":3}	\N	127.0.0.1	Registro eliminado	2026-10-23 16:57:30	2026-10-23 16:57:30
+1821	3	ELIMINAR	lotes_vales	4	{"id":4,"numero_inicial":200,"numero_final":300,"fecha_recepcion":"2026-10-23T04:00:00.000000Z","periodo_id":10,"estado":true,"created_at":"2026-10-23T20:38:36.000000Z","updated_at":"2026-10-23T20:38:36.000000Z"}	\N	127.0.0.1	Registro eliminado	2026-10-23 17:13:01	2026-10-23 17:13:01
+1822	3	CREAR	lotes_vales	5	\N	{"numero_inicial":"200","numero_final":"400","fecha_recepcion":"2026-10-23 00:00:00","periodo_id":"10","estado":"1","updated_at":"2026-10-23 17:13:43","created_at":"2026-10-23 17:13:43","id":5}	127.0.0.1	Registro creado	2026-10-23 17:13:44	2026-10-23 17:13:44
+1823	3	ELIMINAR	lotes_vales	5	{"id":5,"numero_inicial":200,"numero_final":400,"fecha_recepcion":"2026-10-23T04:00:00.000000Z","periodo_id":10,"estado":true,"created_at":"2026-10-23T21:13:43.000000Z","updated_at":"2026-10-23T21:13:43.000000Z"}	\N	127.0.0.1	Registro eliminado	2026-10-23 17:17:03	2026-10-23 17:17:03
+1824	3	CREAR	lotes_vales	6	\N	{"numero_inicial":"200","numero_final":"400","fecha_recepcion":"2026-10-23 00:00:00","periodo_id":"10","estado":"1","updated_at":"2026-10-23 17:17:19","created_at":"2026-10-23 17:17:19","id":6}	127.0.0.1	Registro creado	2026-10-23 17:17:19	2026-10-23 17:17:19
+1825	3	CREAR	vales_combustible	803	\N	{"numero_vale":200,"anio":2026,"lote_vale_id":6,"periodo_id":10,"entrega_policia_id":5,"usuario_id":3,"apertura_programatica_id":"6","estado":"ENTREGADO","updated_at":"2026-10-23 17:28:47","created_at":"2026-10-23 17:28:47","id":803}	127.0.0.1	Registro creado	2026-10-23 17:28:48	2026-10-23 17:28:48
+1826	3	CREAR	vales_combustible	803	\N	{"numero_vale":200,"anio":2026,"lote_vale_id":6,"periodo_id":10,"entrega_policia_id":5,"usuario_id":3,"apertura_programatica_id":"6","estado":"ENTREGADO","updated_at":"2026-10-23 17:28:47","created_at":"2026-10-23 17:28:47","id":803}	127.0.0.1	Se creó el vale de combustible N.º 200	2026-10-23 17:28:48	2026-10-23 17:28:48
+1827	3	CREAR	vales_combustible	804	\N	{"numero_vale":201,"anio":2026,"lote_vale_id":6,"periodo_id":10,"entrega_policia_id":5,"usuario_id":3,"apertura_programatica_id":"6","estado":"ENTREGADO","updated_at":"2026-10-23 17:28:48","created_at":"2026-10-23 17:28:48","id":804}	127.0.0.1	Registro creado	2026-10-23 17:28:48	2026-10-23 17:28:48
+1828	3	CREAR	vales_combustible	804	\N	{"numero_vale":201,"anio":2026,"lote_vale_id":6,"periodo_id":10,"entrega_policia_id":5,"usuario_id":3,"apertura_programatica_id":"6","estado":"ENTREGADO","updated_at":"2026-10-23 17:28:48","created_at":"2026-10-23 17:28:48","id":804}	127.0.0.1	Se creó el vale de combustible N.º 201	2026-10-23 17:28:48	2026-10-23 17:28:48
+1829	3	CREAR	vales_combustible	805	\N	{"numero_vale":202,"anio":2026,"lote_vale_id":6,"periodo_id":10,"entrega_policia_id":5,"usuario_id":3,"apertura_programatica_id":"6","estado":"ENTREGADO","updated_at":"2026-10-23 17:28:48","created_at":"2026-10-23 17:28:48","id":805}	127.0.0.1	Registro creado	2026-10-23 17:28:48	2026-10-23 17:28:48
+1830	3	CREAR	vales_combustible	805	\N	{"numero_vale":202,"anio":2026,"lote_vale_id":6,"periodo_id":10,"entrega_policia_id":5,"usuario_id":3,"apertura_programatica_id":"6","estado":"ENTREGADO","updated_at":"2026-10-23 17:28:48","created_at":"2026-10-23 17:28:48","id":805}	127.0.0.1	Se creó el vale de combustible N.º 202	2026-10-23 17:28:48	2026-10-23 17:28:48
+1831	3	CREAR	vales_combustible	806	\N	{"numero_vale":203,"anio":2026,"lote_vale_id":6,"periodo_id":10,"entrega_policia_id":5,"usuario_id":3,"apertura_programatica_id":"6","estado":"ENTREGADO","updated_at":"2026-10-23 17:28:48","created_at":"2026-10-23 17:28:48","id":806}	127.0.0.1	Registro creado	2026-10-23 17:28:48	2026-10-23 17:28:48
+1832	3	CREAR	vales_combustible	806	\N	{"numero_vale":203,"anio":2026,"lote_vale_id":6,"periodo_id":10,"entrega_policia_id":5,"usuario_id":3,"apertura_programatica_id":"6","estado":"ENTREGADO","updated_at":"2026-10-23 17:28:48","created_at":"2026-10-23 17:28:48","id":806}	127.0.0.1	Se creó el vale de combustible N.º 203	2026-10-23 17:28:48	2026-10-23 17:28:48
+1833	3	CREAR	vales_combustible	807	\N	{"numero_vale":204,"anio":2026,"lote_vale_id":6,"periodo_id":10,"entrega_policia_id":5,"usuario_id":3,"apertura_programatica_id":"6","estado":"ENTREGADO","updated_at":"2026-10-23 17:28:48","created_at":"2026-10-23 17:28:48","id":807}	127.0.0.1	Registro creado	2026-10-23 17:28:48	2026-10-23 17:28:48
+1834	3	CREAR	vales_combustible	807	\N	{"numero_vale":204,"anio":2026,"lote_vale_id":6,"periodo_id":10,"entrega_policia_id":5,"usuario_id":3,"apertura_programatica_id":"6","estado":"ENTREGADO","updated_at":"2026-10-23 17:28:48","created_at":"2026-10-23 17:28:48","id":807}	127.0.0.1	Se creó el vale de combustible N.º 204	2026-10-23 17:28:48	2026-10-23 17:28:48
+1835	3	CREAR	vales_combustible	808	\N	{"numero_vale":205,"anio":2026,"lote_vale_id":6,"periodo_id":10,"entrega_policia_id":5,"usuario_id":3,"apertura_programatica_id":"6","estado":"ENTREGADO","updated_at":"2026-10-23 17:28:48","created_at":"2026-10-23 17:28:48","id":808}	127.0.0.1	Registro creado	2026-10-23 17:28:48	2026-10-23 17:28:48
+1836	3	CREAR	vales_combustible	808	\N	{"numero_vale":205,"anio":2026,"lote_vale_id":6,"periodo_id":10,"entrega_policia_id":5,"usuario_id":3,"apertura_programatica_id":"6","estado":"ENTREGADO","updated_at":"2026-10-23 17:28:48","created_at":"2026-10-23 17:28:48","id":808}	127.0.0.1	Se creó el vale de combustible N.º 205	2026-10-23 17:28:48	2026-10-23 17:28:48
+1837	3	CREAR	vales_combustible	809	\N	{"numero_vale":206,"anio":2026,"lote_vale_id":6,"periodo_id":10,"entrega_policia_id":5,"usuario_id":3,"apertura_programatica_id":"6","estado":"ENTREGADO","updated_at":"2026-10-23 17:28:48","created_at":"2026-10-23 17:28:48","id":809}	127.0.0.1	Registro creado	2026-10-23 17:28:48	2026-10-23 17:28:48
+1838	3	CREAR	vales_combustible	809	\N	{"numero_vale":206,"anio":2026,"lote_vale_id":6,"periodo_id":10,"entrega_policia_id":5,"usuario_id":3,"apertura_programatica_id":"6","estado":"ENTREGADO","updated_at":"2026-10-23 17:28:48","created_at":"2026-10-23 17:28:48","id":809}	127.0.0.1	Se creó el vale de combustible N.º 206	2026-10-23 17:28:48	2026-10-23 17:28:48
+1839	3	CREAR	vales_combustible	810	\N	{"numero_vale":207,"anio":2026,"lote_vale_id":6,"periodo_id":10,"entrega_policia_id":5,"usuario_id":3,"apertura_programatica_id":"6","estado":"ENTREGADO","updated_at":"2026-10-23 17:28:48","created_at":"2026-10-23 17:28:48","id":810}	127.0.0.1	Registro creado	2026-10-23 17:28:48	2026-10-23 17:28:48
+1840	3	CREAR	vales_combustible	810	\N	{"numero_vale":207,"anio":2026,"lote_vale_id":6,"periodo_id":10,"entrega_policia_id":5,"usuario_id":3,"apertura_programatica_id":"6","estado":"ENTREGADO","updated_at":"2026-10-23 17:28:48","created_at":"2026-10-23 17:28:48","id":810}	127.0.0.1	Se creó el vale de combustible N.º 207	2026-10-23 17:28:48	2026-10-23 17:28:48
+1841	3	CREAR	vales_combustible	811	\N	{"numero_vale":208,"anio":2026,"lote_vale_id":6,"periodo_id":10,"entrega_policia_id":5,"usuario_id":3,"apertura_programatica_id":"6","estado":"ENTREGADO","updated_at":"2026-10-23 17:28:48","created_at":"2026-10-23 17:28:48","id":811}	127.0.0.1	Registro creado	2026-10-23 17:28:48	2026-10-23 17:28:48
+1842	3	CREAR	vales_combustible	811	\N	{"numero_vale":208,"anio":2026,"lote_vale_id":6,"periodo_id":10,"entrega_policia_id":5,"usuario_id":3,"apertura_programatica_id":"6","estado":"ENTREGADO","updated_at":"2026-10-23 17:28:48","created_at":"2026-10-23 17:28:48","id":811}	127.0.0.1	Se creó el vale de combustible N.º 208	2026-10-23 17:28:48	2026-10-23 17:28:48
+1843	3	CREAR	vales_combustible	812	\N	{"numero_vale":209,"anio":2026,"lote_vale_id":6,"periodo_id":10,"entrega_policia_id":5,"usuario_id":3,"apertura_programatica_id":"6","estado":"ENTREGADO","updated_at":"2026-10-23 17:28:48","created_at":"2026-10-23 17:28:48","id":812}	127.0.0.1	Registro creado	2026-10-23 17:28:48	2026-10-23 17:28:48
+1844	3	CREAR	vales_combustible	812	\N	{"numero_vale":209,"anio":2026,"lote_vale_id":6,"periodo_id":10,"entrega_policia_id":5,"usuario_id":3,"apertura_programatica_id":"6","estado":"ENTREGADO","updated_at":"2026-10-23 17:28:48","created_at":"2026-10-23 17:28:48","id":812}	127.0.0.1	Se creó el vale de combustible N.º 209	2026-10-23 17:28:48	2026-10-23 17:28:48
+17721	3	ACTUALIZAR	vehiculos	2	{"industria":null,"marca":null,"color":null,"updated_at":"2026-10-22T16:20:11.000000Z"}	{"industria":"JAPONESA","marca":"MAZDA","color":"PLOMO","updated_at":"2026-10-24 12:01:27"}	127.0.0.1	Registro actualizado	2026-10-24 12:01:27	2026-10-24 12:01:27
+1845	3	CREAR	vales_combustible	813	\N	{"numero_vale":210,"anio":2026,"lote_vale_id":6,"periodo_id":10,"entrega_policia_id":5,"usuario_id":3,"apertura_programatica_id":"6","estado":"ENTREGADO","updated_at":"2026-10-23 17:28:48","created_at":"2026-10-23 17:28:48","id":813}	127.0.0.1	Registro creado	2026-10-23 17:28:48	2026-10-23 17:28:48
+1846	3	CREAR	vales_combustible	813	\N	{"numero_vale":210,"anio":2026,"lote_vale_id":6,"periodo_id":10,"entrega_policia_id":5,"usuario_id":3,"apertura_programatica_id":"6","estado":"ENTREGADO","updated_at":"2026-10-23 17:28:48","created_at":"2026-10-23 17:28:48","id":813}	127.0.0.1	Se creó el vale de combustible N.º 210	2026-10-23 17:28:48	2026-10-23 17:28:48
+1847	3	CREAR	vales_combustible	814	\N	{"numero_vale":211,"anio":2026,"lote_vale_id":6,"periodo_id":10,"entrega_policia_id":5,"usuario_id":3,"apertura_programatica_id":"6","estado":"ENTREGADO","updated_at":"2026-10-23 17:28:48","created_at":"2026-10-23 17:28:48","id":814}	127.0.0.1	Registro creado	2026-10-23 17:28:48	2026-10-23 17:28:48
+1848	3	CREAR	vales_combustible	814	\N	{"numero_vale":211,"anio":2026,"lote_vale_id":6,"periodo_id":10,"entrega_policia_id":5,"usuario_id":3,"apertura_programatica_id":"6","estado":"ENTREGADO","updated_at":"2026-10-23 17:28:48","created_at":"2026-10-23 17:28:48","id":814}	127.0.0.1	Se creó el vale de combustible N.º 211	2026-10-23 17:28:48	2026-10-23 17:28:48
+1849	3	CREAR	vales_combustible	815	\N	{"numero_vale":212,"anio":2026,"lote_vale_id":6,"periodo_id":10,"entrega_policia_id":5,"usuario_id":3,"apertura_programatica_id":"6","estado":"ENTREGADO","updated_at":"2026-10-23 17:28:48","created_at":"2026-10-23 17:28:48","id":815}	127.0.0.1	Registro creado	2026-10-23 17:28:48	2026-10-23 17:28:48
+1850	3	CREAR	vales_combustible	815	\N	{"numero_vale":212,"anio":2026,"lote_vale_id":6,"periodo_id":10,"entrega_policia_id":5,"usuario_id":3,"apertura_programatica_id":"6","estado":"ENTREGADO","updated_at":"2026-10-23 17:28:48","created_at":"2026-10-23 17:28:48","id":815}	127.0.0.1	Se creó el vale de combustible N.º 212	2026-10-23 17:28:48	2026-10-23 17:28:48
+1851	3	CREAR	vales_combustible	816	\N	{"numero_vale":213,"anio":2026,"lote_vale_id":6,"periodo_id":10,"entrega_policia_id":5,"usuario_id":3,"apertura_programatica_id":"6","estado":"ENTREGADO","updated_at":"2026-10-23 17:28:48","created_at":"2026-10-23 17:28:48","id":816}	127.0.0.1	Registro creado	2026-10-23 17:28:48	2026-10-23 17:28:48
+1852	3	CREAR	vales_combustible	816	\N	{"numero_vale":213,"anio":2026,"lote_vale_id":6,"periodo_id":10,"entrega_policia_id":5,"usuario_id":3,"apertura_programatica_id":"6","estado":"ENTREGADO","updated_at":"2026-10-23 17:28:48","created_at":"2026-10-23 17:28:48","id":816}	127.0.0.1	Se creó el vale de combustible N.º 213	2026-10-23 17:28:48	2026-10-23 17:28:48
+1853	3	CREAR	vales_combustible	817	\N	{"numero_vale":214,"anio":2026,"lote_vale_id":6,"periodo_id":10,"entrega_policia_id":5,"usuario_id":3,"apertura_programatica_id":"6","estado":"ENTREGADO","updated_at":"2026-10-23 17:28:48","created_at":"2026-10-23 17:28:48","id":817}	127.0.0.1	Registro creado	2026-10-23 17:28:48	2026-10-23 17:28:48
+1854	3	CREAR	vales_combustible	817	\N	{"numero_vale":214,"anio":2026,"lote_vale_id":6,"periodo_id":10,"entrega_policia_id":5,"usuario_id":3,"apertura_programatica_id":"6","estado":"ENTREGADO","updated_at":"2026-10-23 17:28:48","created_at":"2026-10-23 17:28:48","id":817}	127.0.0.1	Se creó el vale de combustible N.º 214	2026-10-23 17:28:48	2026-10-23 17:28:48
+1855	3	CREAR	vales_combustible	818	\N	{"numero_vale":215,"anio":2026,"lote_vale_id":6,"periodo_id":10,"entrega_policia_id":5,"usuario_id":3,"apertura_programatica_id":"6","estado":"ENTREGADO","updated_at":"2026-10-23 17:28:48","created_at":"2026-10-23 17:28:48","id":818}	127.0.0.1	Registro creado	2026-10-23 17:28:48	2026-10-23 17:28:48
+1856	3	CREAR	vales_combustible	818	\N	{"numero_vale":215,"anio":2026,"lote_vale_id":6,"periodo_id":10,"entrega_policia_id":5,"usuario_id":3,"apertura_programatica_id":"6","estado":"ENTREGADO","updated_at":"2026-10-23 17:28:48","created_at":"2026-10-23 17:28:48","id":818}	127.0.0.1	Se creó el vale de combustible N.º 215	2026-10-23 17:28:48	2026-10-23 17:28:48
+1857	3	CREAR	vales_combustible	819	\N	{"numero_vale":216,"anio":2026,"lote_vale_id":6,"periodo_id":10,"entrega_policia_id":5,"usuario_id":3,"apertura_programatica_id":"6","estado":"ENTREGADO","updated_at":"2026-10-23 17:28:48","created_at":"2026-10-23 17:28:48","id":819}	127.0.0.1	Registro creado	2026-10-23 17:28:48	2026-10-23 17:28:48
+1858	3	CREAR	vales_combustible	819	\N	{"numero_vale":216,"anio":2026,"lote_vale_id":6,"periodo_id":10,"entrega_policia_id":5,"usuario_id":3,"apertura_programatica_id":"6","estado":"ENTREGADO","updated_at":"2026-10-23 17:28:48","created_at":"2026-10-23 17:28:48","id":819}	127.0.0.1	Se creó el vale de combustible N.º 216	2026-10-23 17:28:48	2026-10-23 17:28:48
+1859	3	CREAR	vales_combustible	820	\N	{"numero_vale":217,"anio":2026,"lote_vale_id":6,"periodo_id":10,"entrega_policia_id":5,"usuario_id":3,"apertura_programatica_id":"6","estado":"ENTREGADO","updated_at":"2026-10-23 17:28:48","created_at":"2026-10-23 17:28:48","id":820}	127.0.0.1	Registro creado	2026-10-23 17:28:48	2026-10-23 17:28:48
+1860	3	CREAR	vales_combustible	820	\N	{"numero_vale":217,"anio":2026,"lote_vale_id":6,"periodo_id":10,"entrega_policia_id":5,"usuario_id":3,"apertura_programatica_id":"6","estado":"ENTREGADO","updated_at":"2026-10-23 17:28:48","created_at":"2026-10-23 17:28:48","id":820}	127.0.0.1	Se creó el vale de combustible N.º 217	2026-10-23 17:28:48	2026-10-23 17:28:48
+1861	3	CREAR	vales_combustible	821	\N	{"numero_vale":218,"anio":2026,"lote_vale_id":6,"periodo_id":10,"entrega_policia_id":5,"usuario_id":3,"apertura_programatica_id":"6","estado":"ENTREGADO","updated_at":"2026-10-23 17:28:48","created_at":"2026-10-23 17:28:48","id":821}	127.0.0.1	Registro creado	2026-10-23 17:28:48	2026-10-23 17:28:48
+1862	3	CREAR	vales_combustible	821	\N	{"numero_vale":218,"anio":2026,"lote_vale_id":6,"periodo_id":10,"entrega_policia_id":5,"usuario_id":3,"apertura_programatica_id":"6","estado":"ENTREGADO","updated_at":"2026-10-23 17:28:48","created_at":"2026-10-23 17:28:48","id":821}	127.0.0.1	Se creó el vale de combustible N.º 218	2026-10-23 17:28:48	2026-10-23 17:28:48
+1863	3	CREAR	vales_combustible	822	\N	{"numero_vale":219,"anio":2026,"lote_vale_id":6,"periodo_id":10,"entrega_policia_id":5,"usuario_id":3,"apertura_programatica_id":"6","estado":"ENTREGADO","updated_at":"2026-10-23 17:28:48","created_at":"2026-10-23 17:28:48","id":822}	127.0.0.1	Registro creado	2026-10-23 17:28:48	2026-10-23 17:28:48
+1864	3	CREAR	vales_combustible	822	\N	{"numero_vale":219,"anio":2026,"lote_vale_id":6,"periodo_id":10,"entrega_policia_id":5,"usuario_id":3,"apertura_programatica_id":"6","estado":"ENTREGADO","updated_at":"2026-10-23 17:28:48","created_at":"2026-10-23 17:28:48","id":822}	127.0.0.1	Se creó el vale de combustible N.º 219	2026-10-23 17:28:48	2026-10-23 17:28:48
+1865	3	CREAR	vales_combustible	823	\N	{"numero_vale":220,"anio":2026,"lote_vale_id":6,"periodo_id":10,"entrega_policia_id":5,"usuario_id":3,"apertura_programatica_id":"6","estado":"ENTREGADO","updated_at":"2026-10-23 17:28:48","created_at":"2026-10-23 17:28:48","id":823}	127.0.0.1	Registro creado	2026-10-23 17:28:48	2026-10-23 17:28:48
+17748	3	ACTUALIZAR	vehiculos	17	{"color":"PLATA META","updated_at":"2026-10-25T00:46:53.000000Z"}	{"color":"PLATA METAL","updated_at":"2026-10-24 20:53:44"}	127.0.0.1	Registro actualizado	2026-10-24 20:53:44	2026-10-24 20:53:44
+1866	3	CREAR	vales_combustible	823	\N	{"numero_vale":220,"anio":2026,"lote_vale_id":6,"periodo_id":10,"entrega_policia_id":5,"usuario_id":3,"apertura_programatica_id":"6","estado":"ENTREGADO","updated_at":"2026-10-23 17:28:48","created_at":"2026-10-23 17:28:48","id":823}	127.0.0.1	Se creó el vale de combustible N.º 220	2026-10-23 17:28:48	2026-10-23 17:28:48
+1867	3	CREAR	vales_combustible	824	\N	{"numero_vale":221,"anio":2026,"lote_vale_id":6,"periodo_id":10,"entrega_policia_id":5,"usuario_id":3,"apertura_programatica_id":"6","estado":"ENTREGADO","updated_at":"2026-10-23 17:28:48","created_at":"2026-10-23 17:28:48","id":824}	127.0.0.1	Registro creado	2026-10-23 17:28:48	2026-10-23 17:28:48
+1868	3	CREAR	vales_combustible	824	\N	{"numero_vale":221,"anio":2026,"lote_vale_id":6,"periodo_id":10,"entrega_policia_id":5,"usuario_id":3,"apertura_programatica_id":"6","estado":"ENTREGADO","updated_at":"2026-10-23 17:28:48","created_at":"2026-10-23 17:28:48","id":824}	127.0.0.1	Se creó el vale de combustible N.º 221	2026-10-23 17:28:48	2026-10-23 17:28:48
+1869	3	CREAR	vales_combustible	825	\N	{"numero_vale":222,"anio":2026,"lote_vale_id":6,"periodo_id":10,"entrega_policia_id":5,"usuario_id":3,"apertura_programatica_id":"6","estado":"ENTREGADO","updated_at":"2026-10-23 17:28:48","created_at":"2026-10-23 17:28:48","id":825}	127.0.0.1	Registro creado	2026-10-23 17:28:48	2026-10-23 17:28:48
+1870	3	CREAR	vales_combustible	825	\N	{"numero_vale":222,"anio":2026,"lote_vale_id":6,"periodo_id":10,"entrega_policia_id":5,"usuario_id":3,"apertura_programatica_id":"6","estado":"ENTREGADO","updated_at":"2026-10-23 17:28:48","created_at":"2026-10-23 17:28:48","id":825}	127.0.0.1	Se creó el vale de combustible N.º 222	2026-10-23 17:28:48	2026-10-23 17:28:48
+1871	3	CREAR	vales_combustible	826	\N	{"numero_vale":223,"anio":2026,"lote_vale_id":6,"periodo_id":10,"entrega_policia_id":5,"usuario_id":3,"apertura_programatica_id":"6","estado":"ENTREGADO","updated_at":"2026-10-23 17:28:48","created_at":"2026-10-23 17:28:48","id":826}	127.0.0.1	Registro creado	2026-10-23 17:28:48	2026-10-23 17:28:48
+1872	3	CREAR	vales_combustible	826	\N	{"numero_vale":223,"anio":2026,"lote_vale_id":6,"periodo_id":10,"entrega_policia_id":5,"usuario_id":3,"apertura_programatica_id":"6","estado":"ENTREGADO","updated_at":"2026-10-23 17:28:48","created_at":"2026-10-23 17:28:48","id":826}	127.0.0.1	Se creó el vale de combustible N.º 223	2026-10-23 17:28:48	2026-10-23 17:28:48
+1873	3	CREAR	vales_combustible	827	\N	{"numero_vale":224,"anio":2026,"lote_vale_id":6,"periodo_id":10,"entrega_policia_id":5,"usuario_id":3,"apertura_programatica_id":"6","estado":"ENTREGADO","updated_at":"2026-10-23 17:28:48","created_at":"2026-10-23 17:28:48","id":827}	127.0.0.1	Registro creado	2026-10-23 17:28:48	2026-10-23 17:28:48
+1874	3	CREAR	vales_combustible	827	\N	{"numero_vale":224,"anio":2026,"lote_vale_id":6,"periodo_id":10,"entrega_policia_id":5,"usuario_id":3,"apertura_programatica_id":"6","estado":"ENTREGADO","updated_at":"2026-10-23 17:28:48","created_at":"2026-10-23 17:28:48","id":827}	127.0.0.1	Se creó el vale de combustible N.º 224	2026-10-23 17:28:48	2026-10-23 17:28:48
+1875	3	CREAR	vales_combustible	828	\N	{"numero_vale":225,"anio":2026,"lote_vale_id":6,"periodo_id":10,"entrega_policia_id":5,"usuario_id":3,"apertura_programatica_id":"6","estado":"ENTREGADO","updated_at":"2026-10-23 17:28:48","created_at":"2026-10-23 17:28:48","id":828}	127.0.0.1	Registro creado	2026-10-23 17:28:48	2026-10-23 17:28:48
+1876	3	CREAR	vales_combustible	828	\N	{"numero_vale":225,"anio":2026,"lote_vale_id":6,"periodo_id":10,"entrega_policia_id":5,"usuario_id":3,"apertura_programatica_id":"6","estado":"ENTREGADO","updated_at":"2026-10-23 17:28:48","created_at":"2026-10-23 17:28:48","id":828}	127.0.0.1	Se creó el vale de combustible N.º 225	2026-10-23 17:28:48	2026-10-23 17:28:48
+1877	3	CREAR	vales_combustible	829	\N	{"numero_vale":226,"anio":2026,"lote_vale_id":6,"periodo_id":10,"entrega_policia_id":5,"usuario_id":3,"apertura_programatica_id":"6","estado":"ENTREGADO","updated_at":"2026-10-23 17:28:48","created_at":"2026-10-23 17:28:48","id":829}	127.0.0.1	Registro creado	2026-10-23 17:28:48	2026-10-23 17:28:48
+1878	3	CREAR	vales_combustible	829	\N	{"numero_vale":226,"anio":2026,"lote_vale_id":6,"periodo_id":10,"entrega_policia_id":5,"usuario_id":3,"apertura_programatica_id":"6","estado":"ENTREGADO","updated_at":"2026-10-23 17:28:48","created_at":"2026-10-23 17:28:48","id":829}	127.0.0.1	Se creó el vale de combustible N.º 226	2026-10-23 17:28:48	2026-10-23 17:28:48
+1879	3	CREAR	vales_combustible	830	\N	{"numero_vale":227,"anio":2026,"lote_vale_id":6,"periodo_id":10,"entrega_policia_id":5,"usuario_id":3,"apertura_programatica_id":"6","estado":"ENTREGADO","updated_at":"2026-10-23 17:28:48","created_at":"2026-10-23 17:28:48","id":830}	127.0.0.1	Registro creado	2026-10-23 17:28:48	2026-10-23 17:28:48
+1880	3	CREAR	vales_combustible	830	\N	{"numero_vale":227,"anio":2026,"lote_vale_id":6,"periodo_id":10,"entrega_policia_id":5,"usuario_id":3,"apertura_programatica_id":"6","estado":"ENTREGADO","updated_at":"2026-10-23 17:28:48","created_at":"2026-10-23 17:28:48","id":830}	127.0.0.1	Se creó el vale de combustible N.º 227	2026-10-23 17:28:48	2026-10-23 17:28:48
+1881	3	CREAR	vales_combustible	831	\N	{"numero_vale":228,"anio":2026,"lote_vale_id":6,"periodo_id":10,"entrega_policia_id":5,"usuario_id":3,"apertura_programatica_id":"6","estado":"ENTREGADO","updated_at":"2026-10-23 17:28:48","created_at":"2026-10-23 17:28:48","id":831}	127.0.0.1	Registro creado	2026-10-23 17:28:48	2026-10-23 17:28:48
+1882	3	CREAR	vales_combustible	831	\N	{"numero_vale":228,"anio":2026,"lote_vale_id":6,"periodo_id":10,"entrega_policia_id":5,"usuario_id":3,"apertura_programatica_id":"6","estado":"ENTREGADO","updated_at":"2026-10-23 17:28:48","created_at":"2026-10-23 17:28:48","id":831}	127.0.0.1	Se creó el vale de combustible N.º 228	2026-10-23 17:28:48	2026-10-23 17:28:48
+1883	3	CREAR	vales_combustible	832	\N	{"numero_vale":229,"anio":2026,"lote_vale_id":6,"periodo_id":10,"entrega_policia_id":5,"usuario_id":3,"apertura_programatica_id":"6","estado":"ENTREGADO","updated_at":"2026-10-23 17:28:48","created_at":"2026-10-23 17:28:48","id":832}	127.0.0.1	Registro creado	2026-10-23 17:28:48	2026-10-23 17:28:48
+1884	3	CREAR	vales_combustible	832	\N	{"numero_vale":229,"anio":2026,"lote_vale_id":6,"periodo_id":10,"entrega_policia_id":5,"usuario_id":3,"apertura_programatica_id":"6","estado":"ENTREGADO","updated_at":"2026-10-23 17:28:48","created_at":"2026-10-23 17:28:48","id":832}	127.0.0.1	Se creó el vale de combustible N.º 229	2026-10-23 17:28:48	2026-10-23 17:28:48
+1885	3	CREAR	vales_combustible	833	\N	{"numero_vale":230,"anio":2026,"lote_vale_id":6,"periodo_id":10,"entrega_policia_id":5,"usuario_id":3,"apertura_programatica_id":"6","estado":"ENTREGADO","updated_at":"2026-10-23 17:28:48","created_at":"2026-10-23 17:28:48","id":833}	127.0.0.1	Registro creado	2026-10-23 17:28:48	2026-10-23 17:28:48
+1886	3	CREAR	vales_combustible	833	\N	{"numero_vale":230,"anio":2026,"lote_vale_id":6,"periodo_id":10,"entrega_policia_id":5,"usuario_id":3,"apertura_programatica_id":"6","estado":"ENTREGADO","updated_at":"2026-10-23 17:28:48","created_at":"2026-10-23 17:28:48","id":833}	127.0.0.1	Se creó el vale de combustible N.º 230	2026-10-23 17:28:48	2026-10-23 17:28:48
+17872	3	ACTUALIZAR	usuarios	3	{"remember_token":"[PROTEGIDO]"}	{"remember_token":"[PROTEGIDO]"}	127.0.0.1	Registro actualizado	2026-10-25 08:56:06	2026-10-25 08:56:06
+1887	3	CREAR	vales_combustible	834	\N	{"numero_vale":231,"anio":2026,"lote_vale_id":6,"periodo_id":10,"entrega_policia_id":5,"usuario_id":3,"apertura_programatica_id":"6","estado":"ENTREGADO","updated_at":"2026-10-23 17:28:48","created_at":"2026-10-23 17:28:48","id":834}	127.0.0.1	Registro creado	2026-10-23 17:28:48	2026-10-23 17:28:48
+1888	3	CREAR	vales_combustible	834	\N	{"numero_vale":231,"anio":2026,"lote_vale_id":6,"periodo_id":10,"entrega_policia_id":5,"usuario_id":3,"apertura_programatica_id":"6","estado":"ENTREGADO","updated_at":"2026-10-23 17:28:48","created_at":"2026-10-23 17:28:48","id":834}	127.0.0.1	Se creó el vale de combustible N.º 231	2026-10-23 17:28:48	2026-10-23 17:28:48
+1889	3	CREAR	vales_combustible	835	\N	{"numero_vale":232,"anio":2026,"lote_vale_id":6,"periodo_id":10,"entrega_policia_id":5,"usuario_id":3,"apertura_programatica_id":"6","estado":"ENTREGADO","updated_at":"2026-10-23 17:28:48","created_at":"2026-10-23 17:28:48","id":835}	127.0.0.1	Registro creado	2026-10-23 17:28:48	2026-10-23 17:28:48
+1890	3	CREAR	vales_combustible	835	\N	{"numero_vale":232,"anio":2026,"lote_vale_id":6,"periodo_id":10,"entrega_policia_id":5,"usuario_id":3,"apertura_programatica_id":"6","estado":"ENTREGADO","updated_at":"2026-10-23 17:28:48","created_at":"2026-10-23 17:28:48","id":835}	127.0.0.1	Se creó el vale de combustible N.º 232	2026-10-23 17:28:48	2026-10-23 17:28:48
+1891	3	CREAR	vales_combustible	836	\N	{"numero_vale":233,"anio":2026,"lote_vale_id":6,"periodo_id":10,"entrega_policia_id":5,"usuario_id":3,"apertura_programatica_id":"6","estado":"ENTREGADO","updated_at":"2026-10-23 17:28:48","created_at":"2026-10-23 17:28:48","id":836}	127.0.0.1	Registro creado	2026-10-23 17:28:48	2026-10-23 17:28:48
+1892	3	CREAR	vales_combustible	836	\N	{"numero_vale":233,"anio":2026,"lote_vale_id":6,"periodo_id":10,"entrega_policia_id":5,"usuario_id":3,"apertura_programatica_id":"6","estado":"ENTREGADO","updated_at":"2026-10-23 17:28:48","created_at":"2026-10-23 17:28:48","id":836}	127.0.0.1	Se creó el vale de combustible N.º 233	2026-10-23 17:28:48	2026-10-23 17:28:48
+1893	3	CREAR	vales_combustible	837	\N	{"numero_vale":234,"anio":2026,"lote_vale_id":6,"periodo_id":10,"entrega_policia_id":5,"usuario_id":3,"apertura_programatica_id":"6","estado":"ENTREGADO","updated_at":"2026-10-23 17:28:48","created_at":"2026-10-23 17:28:48","id":837}	127.0.0.1	Registro creado	2026-10-23 17:28:48	2026-10-23 17:28:48
+1894	3	CREAR	vales_combustible	837	\N	{"numero_vale":234,"anio":2026,"lote_vale_id":6,"periodo_id":10,"entrega_policia_id":5,"usuario_id":3,"apertura_programatica_id":"6","estado":"ENTREGADO","updated_at":"2026-10-23 17:28:48","created_at":"2026-10-23 17:28:48","id":837}	127.0.0.1	Se creó el vale de combustible N.º 234	2026-10-23 17:28:48	2026-10-23 17:28:48
+1895	3	CREAR	vales_combustible	838	\N	{"numero_vale":235,"anio":2026,"lote_vale_id":6,"periodo_id":10,"entrega_policia_id":5,"usuario_id":3,"apertura_programatica_id":"6","estado":"ENTREGADO","updated_at":"2026-10-23 17:28:48","created_at":"2026-10-23 17:28:48","id":838}	127.0.0.1	Registro creado	2026-10-23 17:28:48	2026-10-23 17:28:48
+1896	3	CREAR	vales_combustible	838	\N	{"numero_vale":235,"anio":2026,"lote_vale_id":6,"periodo_id":10,"entrega_policia_id":5,"usuario_id":3,"apertura_programatica_id":"6","estado":"ENTREGADO","updated_at":"2026-10-23 17:28:48","created_at":"2026-10-23 17:28:48","id":838}	127.0.0.1	Se creó el vale de combustible N.º 235	2026-10-23 17:28:48	2026-10-23 17:28:48
+1897	3	CREAR	vales_combustible	839	\N	{"numero_vale":236,"anio":2026,"lote_vale_id":6,"periodo_id":10,"entrega_policia_id":5,"usuario_id":3,"apertura_programatica_id":"6","estado":"ENTREGADO","updated_at":"2026-10-23 17:28:48","created_at":"2026-10-23 17:28:48","id":839}	127.0.0.1	Registro creado	2026-10-23 17:28:48	2026-10-23 17:28:48
+1898	3	CREAR	vales_combustible	839	\N	{"numero_vale":236,"anio":2026,"lote_vale_id":6,"periodo_id":10,"entrega_policia_id":5,"usuario_id":3,"apertura_programatica_id":"6","estado":"ENTREGADO","updated_at":"2026-10-23 17:28:48","created_at":"2026-10-23 17:28:48","id":839}	127.0.0.1	Se creó el vale de combustible N.º 236	2026-10-23 17:28:48	2026-10-23 17:28:48
+1899	3	CREAR	vales_combustible	840	\N	{"numero_vale":237,"anio":2026,"lote_vale_id":6,"periodo_id":10,"entrega_policia_id":5,"usuario_id":3,"apertura_programatica_id":"6","estado":"ENTREGADO","updated_at":"2026-10-23 17:28:48","created_at":"2026-10-23 17:28:48","id":840}	127.0.0.1	Registro creado	2026-10-23 17:28:48	2026-10-23 17:28:48
+1900	3	CREAR	vales_combustible	840	\N	{"numero_vale":237,"anio":2026,"lote_vale_id":6,"periodo_id":10,"entrega_policia_id":5,"usuario_id":3,"apertura_programatica_id":"6","estado":"ENTREGADO","updated_at":"2026-10-23 17:28:48","created_at":"2026-10-23 17:28:48","id":840}	127.0.0.1	Se creó el vale de combustible N.º 237	2026-10-23 17:28:48	2026-10-23 17:28:48
+1901	3	CREAR	vales_combustible	841	\N	{"numero_vale":238,"anio":2026,"lote_vale_id":6,"periodo_id":10,"entrega_policia_id":5,"usuario_id":3,"apertura_programatica_id":"6","estado":"ENTREGADO","updated_at":"2026-10-23 17:28:48","created_at":"2026-10-23 17:28:48","id":841}	127.0.0.1	Registro creado	2026-10-23 17:28:48	2026-10-23 17:28:48
+1902	3	CREAR	vales_combustible	841	\N	{"numero_vale":238,"anio":2026,"lote_vale_id":6,"periodo_id":10,"entrega_policia_id":5,"usuario_id":3,"apertura_programatica_id":"6","estado":"ENTREGADO","updated_at":"2026-10-23 17:28:48","created_at":"2026-10-23 17:28:48","id":841}	127.0.0.1	Se creó el vale de combustible N.º 238	2026-10-23 17:28:48	2026-10-23 17:28:48
+1903	3	CREAR	vales_combustible	842	\N	{"numero_vale":239,"anio":2026,"lote_vale_id":6,"periodo_id":10,"entrega_policia_id":5,"usuario_id":3,"apertura_programatica_id":"6","estado":"ENTREGADO","updated_at":"2026-10-23 17:28:48","created_at":"2026-10-23 17:28:48","id":842}	127.0.0.1	Registro creado	2026-10-23 17:28:48	2026-10-23 17:28:48
+1904	3	CREAR	vales_combustible	842	\N	{"numero_vale":239,"anio":2026,"lote_vale_id":6,"periodo_id":10,"entrega_policia_id":5,"usuario_id":3,"apertura_programatica_id":"6","estado":"ENTREGADO","updated_at":"2026-10-23 17:28:48","created_at":"2026-10-23 17:28:48","id":842}	127.0.0.1	Se creó el vale de combustible N.º 239	2026-10-23 17:28:48	2026-10-23 17:28:48
+1905	3	CREAR	vales_combustible	843	\N	{"numero_vale":240,"anio":2026,"lote_vale_id":6,"periodo_id":10,"entrega_policia_id":5,"usuario_id":3,"apertura_programatica_id":"6","estado":"ENTREGADO","updated_at":"2026-10-23 17:28:48","created_at":"2026-10-23 17:28:48","id":843}	127.0.0.1	Registro creado	2026-10-23 17:28:48	2026-10-23 17:28:48
+1906	3	CREAR	vales_combustible	843	\N	{"numero_vale":240,"anio":2026,"lote_vale_id":6,"periodo_id":10,"entrega_policia_id":5,"usuario_id":3,"apertura_programatica_id":"6","estado":"ENTREGADO","updated_at":"2026-10-23 17:28:48","created_at":"2026-10-23 17:28:48","id":843}	127.0.0.1	Se creó el vale de combustible N.º 240	2026-10-23 17:28:48	2026-10-23 17:28:48
+1907	3	CREAR	vales_combustible	844	\N	{"numero_vale":241,"anio":2026,"lote_vale_id":6,"periodo_id":10,"entrega_policia_id":5,"usuario_id":3,"apertura_programatica_id":"6","estado":"ENTREGADO","updated_at":"2026-10-23 17:28:48","created_at":"2026-10-23 17:28:48","id":844}	127.0.0.1	Registro creado	2026-10-23 17:28:48	2026-10-23 17:28:48
+17873	3	ACTUALIZAR	usuarios	3	{"remember_token":"[PROTEGIDO]"}	{"remember_token":"[PROTEGIDO]"}	127.0.0.1	Registro actualizado	2026-10-25 08:57:30	2026-10-25 08:57:30
+1908	3	CREAR	vales_combustible	844	\N	{"numero_vale":241,"anio":2026,"lote_vale_id":6,"periodo_id":10,"entrega_policia_id":5,"usuario_id":3,"apertura_programatica_id":"6","estado":"ENTREGADO","updated_at":"2026-10-23 17:28:48","created_at":"2026-10-23 17:28:48","id":844}	127.0.0.1	Se creó el vale de combustible N.º 241	2026-10-23 17:28:48	2026-10-23 17:28:48
+1909	3	CREAR	vales_combustible	845	\N	{"numero_vale":242,"anio":2026,"lote_vale_id":6,"periodo_id":10,"entrega_policia_id":5,"usuario_id":3,"apertura_programatica_id":"6","estado":"ENTREGADO","updated_at":"2026-10-23 17:28:48","created_at":"2026-10-23 17:28:48","id":845}	127.0.0.1	Registro creado	2026-10-23 17:28:48	2026-10-23 17:28:48
+1910	3	CREAR	vales_combustible	845	\N	{"numero_vale":242,"anio":2026,"lote_vale_id":6,"periodo_id":10,"entrega_policia_id":5,"usuario_id":3,"apertura_programatica_id":"6","estado":"ENTREGADO","updated_at":"2026-10-23 17:28:48","created_at":"2026-10-23 17:28:48","id":845}	127.0.0.1	Se creó el vale de combustible N.º 242	2026-10-23 17:28:48	2026-10-23 17:28:48
+1911	3	CREAR	vales_combustible	846	\N	{"numero_vale":243,"anio":2026,"lote_vale_id":6,"periodo_id":10,"entrega_policia_id":5,"usuario_id":3,"apertura_programatica_id":"6","estado":"ENTREGADO","updated_at":"2026-10-23 17:28:48","created_at":"2026-10-23 17:28:48","id":846}	127.0.0.1	Registro creado	2026-10-23 17:28:48	2026-10-23 17:28:48
+1912	3	CREAR	vales_combustible	846	\N	{"numero_vale":243,"anio":2026,"lote_vale_id":6,"periodo_id":10,"entrega_policia_id":5,"usuario_id":3,"apertura_programatica_id":"6","estado":"ENTREGADO","updated_at":"2026-10-23 17:28:48","created_at":"2026-10-23 17:28:48","id":846}	127.0.0.1	Se creó el vale de combustible N.º 243	2026-10-23 17:28:48	2026-10-23 17:28:48
+1913	3	CREAR	vales_combustible	847	\N	{"numero_vale":244,"anio":2026,"lote_vale_id":6,"periodo_id":10,"entrega_policia_id":5,"usuario_id":3,"apertura_programatica_id":"6","estado":"ENTREGADO","updated_at":"2026-10-23 17:28:48","created_at":"2026-10-23 17:28:48","id":847}	127.0.0.1	Registro creado	2026-10-23 17:28:48	2026-10-23 17:28:48
+1914	3	CREAR	vales_combustible	847	\N	{"numero_vale":244,"anio":2026,"lote_vale_id":6,"periodo_id":10,"entrega_policia_id":5,"usuario_id":3,"apertura_programatica_id":"6","estado":"ENTREGADO","updated_at":"2026-10-23 17:28:48","created_at":"2026-10-23 17:28:48","id":847}	127.0.0.1	Se creó el vale de combustible N.º 244	2026-10-23 17:28:48	2026-10-23 17:28:48
+1915	3	CREAR	vales_combustible	848	\N	{"numero_vale":245,"anio":2026,"lote_vale_id":6,"periodo_id":10,"entrega_policia_id":5,"usuario_id":3,"apertura_programatica_id":"6","estado":"ENTREGADO","updated_at":"2026-10-23 17:28:48","created_at":"2026-10-23 17:28:48","id":848}	127.0.0.1	Registro creado	2026-10-23 17:28:48	2026-10-23 17:28:48
+1916	3	CREAR	vales_combustible	848	\N	{"numero_vale":245,"anio":2026,"lote_vale_id":6,"periodo_id":10,"entrega_policia_id":5,"usuario_id":3,"apertura_programatica_id":"6","estado":"ENTREGADO","updated_at":"2026-10-23 17:28:48","created_at":"2026-10-23 17:28:48","id":848}	127.0.0.1	Se creó el vale de combustible N.º 245	2026-10-23 17:28:48	2026-10-23 17:28:48
+1917	3	CREAR	vales_combustible	849	\N	{"numero_vale":246,"anio":2026,"lote_vale_id":6,"periodo_id":10,"entrega_policia_id":5,"usuario_id":3,"apertura_programatica_id":"6","estado":"ENTREGADO","updated_at":"2026-10-23 17:28:48","created_at":"2026-10-23 17:28:48","id":849}	127.0.0.1	Registro creado	2026-10-23 17:28:48	2026-10-23 17:28:48
+1918	3	CREAR	vales_combustible	849	\N	{"numero_vale":246,"anio":2026,"lote_vale_id":6,"periodo_id":10,"entrega_policia_id":5,"usuario_id":3,"apertura_programatica_id":"6","estado":"ENTREGADO","updated_at":"2026-10-23 17:28:48","created_at":"2026-10-23 17:28:48","id":849}	127.0.0.1	Se creó el vale de combustible N.º 246	2026-10-23 17:28:48	2026-10-23 17:28:48
+1919	3	CREAR	vales_combustible	850	\N	{"numero_vale":247,"anio":2026,"lote_vale_id":6,"periodo_id":10,"entrega_policia_id":5,"usuario_id":3,"apertura_programatica_id":"6","estado":"ENTREGADO","updated_at":"2026-10-23 17:28:48","created_at":"2026-10-23 17:28:48","id":850}	127.0.0.1	Registro creado	2026-10-23 17:28:48	2026-10-23 17:28:48
+1920	3	CREAR	vales_combustible	850	\N	{"numero_vale":247,"anio":2026,"lote_vale_id":6,"periodo_id":10,"entrega_policia_id":5,"usuario_id":3,"apertura_programatica_id":"6","estado":"ENTREGADO","updated_at":"2026-10-23 17:28:48","created_at":"2026-10-23 17:28:48","id":850}	127.0.0.1	Se creó el vale de combustible N.º 247	2026-10-23 17:28:48	2026-10-23 17:28:48
+1921	3	CREAR	vales_combustible	851	\N	{"numero_vale":248,"anio":2026,"lote_vale_id":6,"periodo_id":10,"entrega_policia_id":5,"usuario_id":3,"apertura_programatica_id":"6","estado":"ENTREGADO","updated_at":"2026-10-23 17:28:48","created_at":"2026-10-23 17:28:48","id":851}	127.0.0.1	Registro creado	2026-10-23 17:28:48	2026-10-23 17:28:48
+1922	3	CREAR	vales_combustible	851	\N	{"numero_vale":248,"anio":2026,"lote_vale_id":6,"periodo_id":10,"entrega_policia_id":5,"usuario_id":3,"apertura_programatica_id":"6","estado":"ENTREGADO","updated_at":"2026-10-23 17:28:48","created_at":"2026-10-23 17:28:48","id":851}	127.0.0.1	Se creó el vale de combustible N.º 248	2026-10-23 17:28:48	2026-10-23 17:28:48
+1923	3	CREAR	vales_combustible	852	\N	{"numero_vale":249,"anio":2026,"lote_vale_id":6,"periodo_id":10,"entrega_policia_id":5,"usuario_id":3,"apertura_programatica_id":"6","estado":"ENTREGADO","updated_at":"2026-10-23 17:28:48","created_at":"2026-10-23 17:28:48","id":852}	127.0.0.1	Registro creado	2026-10-23 17:28:48	2026-10-23 17:28:48
+1924	3	CREAR	vales_combustible	852	\N	{"numero_vale":249,"anio":2026,"lote_vale_id":6,"periodo_id":10,"entrega_policia_id":5,"usuario_id":3,"apertura_programatica_id":"6","estado":"ENTREGADO","updated_at":"2026-10-23 17:28:48","created_at":"2026-10-23 17:28:48","id":852}	127.0.0.1	Se creó el vale de combustible N.º 249	2026-10-23 17:28:48	2026-10-23 17:28:48
+1925	3	CREAR	vales_combustible	853	\N	{"numero_vale":250,"anio":2026,"lote_vale_id":6,"periodo_id":10,"entrega_policia_id":5,"usuario_id":3,"apertura_programatica_id":"6","estado":"ENTREGADO","updated_at":"2026-10-23 17:28:48","created_at":"2026-10-23 17:28:48","id":853}	127.0.0.1	Registro creado	2026-10-23 17:28:48	2026-10-23 17:28:48
+1926	3	CREAR	vales_combustible	853	\N	{"numero_vale":250,"anio":2026,"lote_vale_id":6,"periodo_id":10,"entrega_policia_id":5,"usuario_id":3,"apertura_programatica_id":"6","estado":"ENTREGADO","updated_at":"2026-10-23 17:28:48","created_at":"2026-10-23 17:28:48","id":853}	127.0.0.1	Se creó el vale de combustible N.º 250	2026-10-23 17:28:48	2026-10-23 17:28:48
+1927	3	CREAR	vales_combustible	854	\N	{"numero_vale":251,"anio":2026,"lote_vale_id":6,"periodo_id":10,"entrega_policia_id":5,"usuario_id":3,"apertura_programatica_id":"6","estado":"ENTREGADO","updated_at":"2026-10-23 17:28:48","created_at":"2026-10-23 17:28:48","id":854}	127.0.0.1	Registro creado	2026-10-23 17:28:48	2026-10-23 17:28:48
+1928	3	CREAR	vales_combustible	854	\N	{"numero_vale":251,"anio":2026,"lote_vale_id":6,"periodo_id":10,"entrega_policia_id":5,"usuario_id":3,"apertura_programatica_id":"6","estado":"ENTREGADO","updated_at":"2026-10-23 17:28:48","created_at":"2026-10-23 17:28:48","id":854}	127.0.0.1	Se creó el vale de combustible N.º 251	2026-10-23 17:28:48	2026-10-23 17:28:48
+17876	3	ACTUALIZAR	usuarios	3	{"remember_token":"[PROTEGIDO]"}	{"remember_token":"[PROTEGIDO]"}	127.0.0.1	Registro actualizado	2026-10-25 09:52:16	2026-10-25 09:52:16
+1929	3	CREAR	vales_combustible	855	\N	{"numero_vale":252,"anio":2026,"lote_vale_id":6,"periodo_id":10,"entrega_policia_id":5,"usuario_id":3,"apertura_programatica_id":"6","estado":"ENTREGADO","updated_at":"2026-10-23 17:28:48","created_at":"2026-10-23 17:28:48","id":855}	127.0.0.1	Registro creado	2026-10-23 17:28:48	2026-10-23 17:28:48
+1930	3	CREAR	vales_combustible	855	\N	{"numero_vale":252,"anio":2026,"lote_vale_id":6,"periodo_id":10,"entrega_policia_id":5,"usuario_id":3,"apertura_programatica_id":"6","estado":"ENTREGADO","updated_at":"2026-10-23 17:28:48","created_at":"2026-10-23 17:28:48","id":855}	127.0.0.1	Se creó el vale de combustible N.º 252	2026-10-23 17:28:48	2026-10-23 17:28:48
+1931	3	CREAR	vales_combustible	856	\N	{"numero_vale":253,"anio":2026,"lote_vale_id":6,"periodo_id":10,"entrega_policia_id":5,"usuario_id":3,"apertura_programatica_id":"6","estado":"ENTREGADO","updated_at":"2026-10-23 17:28:48","created_at":"2026-10-23 17:28:48","id":856}	127.0.0.1	Registro creado	2026-10-23 17:28:48	2026-10-23 17:28:48
+1932	3	CREAR	vales_combustible	856	\N	{"numero_vale":253,"anio":2026,"lote_vale_id":6,"periodo_id":10,"entrega_policia_id":5,"usuario_id":3,"apertura_programatica_id":"6","estado":"ENTREGADO","updated_at":"2026-10-23 17:28:48","created_at":"2026-10-23 17:28:48","id":856}	127.0.0.1	Se creó el vale de combustible N.º 253	2026-10-23 17:28:48	2026-10-23 17:28:48
+1933	3	CREAR	vales_combustible	857	\N	{"numero_vale":254,"anio":2026,"lote_vale_id":6,"periodo_id":10,"entrega_policia_id":5,"usuario_id":3,"apertura_programatica_id":"6","estado":"ENTREGADO","updated_at":"2026-10-23 17:28:48","created_at":"2026-10-23 17:28:48","id":857}	127.0.0.1	Registro creado	2026-10-23 17:28:48	2026-10-23 17:28:48
+1934	3	CREAR	vales_combustible	857	\N	{"numero_vale":254,"anio":2026,"lote_vale_id":6,"periodo_id":10,"entrega_policia_id":5,"usuario_id":3,"apertura_programatica_id":"6","estado":"ENTREGADO","updated_at":"2026-10-23 17:28:48","created_at":"2026-10-23 17:28:48","id":857}	127.0.0.1	Se creó el vale de combustible N.º 254	2026-10-23 17:28:48	2026-10-23 17:28:48
+1935	3	CREAR	vales_combustible	858	\N	{"numero_vale":255,"anio":2026,"lote_vale_id":6,"periodo_id":10,"entrega_policia_id":5,"usuario_id":3,"apertura_programatica_id":"6","estado":"ENTREGADO","updated_at":"2026-10-23 17:28:48","created_at":"2026-10-23 17:28:48","id":858}	127.0.0.1	Registro creado	2026-10-23 17:28:48	2026-10-23 17:28:48
+1936	3	CREAR	vales_combustible	858	\N	{"numero_vale":255,"anio":2026,"lote_vale_id":6,"periodo_id":10,"entrega_policia_id":5,"usuario_id":3,"apertura_programatica_id":"6","estado":"ENTREGADO","updated_at":"2026-10-23 17:28:48","created_at":"2026-10-23 17:28:48","id":858}	127.0.0.1	Se creó el vale de combustible N.º 255	2026-10-23 17:28:48	2026-10-23 17:28:48
+1937	3	CREAR	vales_combustible	859	\N	{"numero_vale":256,"anio":2026,"lote_vale_id":6,"periodo_id":10,"entrega_policia_id":5,"usuario_id":3,"apertura_programatica_id":"6","estado":"ENTREGADO","updated_at":"2026-10-23 17:28:48","created_at":"2026-10-23 17:28:48","id":859}	127.0.0.1	Registro creado	2026-10-23 17:28:48	2026-10-23 17:28:48
+1938	3	CREAR	vales_combustible	859	\N	{"numero_vale":256,"anio":2026,"lote_vale_id":6,"periodo_id":10,"entrega_policia_id":5,"usuario_id":3,"apertura_programatica_id":"6","estado":"ENTREGADO","updated_at":"2026-10-23 17:28:48","created_at":"2026-10-23 17:28:48","id":859}	127.0.0.1	Se creó el vale de combustible N.º 256	2026-10-23 17:28:48	2026-10-23 17:28:48
+1939	3	CREAR	vales_combustible	860	\N	{"numero_vale":257,"anio":2026,"lote_vale_id":6,"periodo_id":10,"entrega_policia_id":5,"usuario_id":3,"apertura_programatica_id":"6","estado":"ENTREGADO","updated_at":"2026-10-23 17:28:48","created_at":"2026-10-23 17:28:48","id":860}	127.0.0.1	Registro creado	2026-10-23 17:28:48	2026-10-23 17:28:48
+1940	3	CREAR	vales_combustible	860	\N	{"numero_vale":257,"anio":2026,"lote_vale_id":6,"periodo_id":10,"entrega_policia_id":5,"usuario_id":3,"apertura_programatica_id":"6","estado":"ENTREGADO","updated_at":"2026-10-23 17:28:48","created_at":"2026-10-23 17:28:48","id":860}	127.0.0.1	Se creó el vale de combustible N.º 257	2026-10-23 17:28:48	2026-10-23 17:28:48
+1941	3	CREAR	vales_combustible	861	\N	{"numero_vale":258,"anio":2026,"lote_vale_id":6,"periodo_id":10,"entrega_policia_id":5,"usuario_id":3,"apertura_programatica_id":"6","estado":"ENTREGADO","updated_at":"2026-10-23 17:28:48","created_at":"2026-10-23 17:28:48","id":861}	127.0.0.1	Registro creado	2026-10-23 17:28:48	2026-10-23 17:28:48
+1942	3	CREAR	vales_combustible	861	\N	{"numero_vale":258,"anio":2026,"lote_vale_id":6,"periodo_id":10,"entrega_policia_id":5,"usuario_id":3,"apertura_programatica_id":"6","estado":"ENTREGADO","updated_at":"2026-10-23 17:28:48","created_at":"2026-10-23 17:28:48","id":861}	127.0.0.1	Se creó el vale de combustible N.º 258	2026-10-23 17:28:48	2026-10-23 17:28:48
+1943	3	CREAR	vales_combustible	862	\N	{"numero_vale":259,"anio":2026,"lote_vale_id":6,"periodo_id":10,"entrega_policia_id":5,"usuario_id":3,"apertura_programatica_id":"6","estado":"ENTREGADO","updated_at":"2026-10-23 17:28:48","created_at":"2026-10-23 17:28:48","id":862}	127.0.0.1	Registro creado	2026-10-23 17:28:48	2026-10-23 17:28:48
+1944	3	CREAR	vales_combustible	862	\N	{"numero_vale":259,"anio":2026,"lote_vale_id":6,"periodo_id":10,"entrega_policia_id":5,"usuario_id":3,"apertura_programatica_id":"6","estado":"ENTREGADO","updated_at":"2026-10-23 17:28:48","created_at":"2026-10-23 17:28:48","id":862}	127.0.0.1	Se creó el vale de combustible N.º 259	2026-10-23 17:28:48	2026-10-23 17:28:48
+1945	3	CREAR	vales_combustible	863	\N	{"numero_vale":260,"anio":2026,"lote_vale_id":6,"periodo_id":10,"entrega_policia_id":5,"usuario_id":3,"apertura_programatica_id":"6","estado":"ENTREGADO","updated_at":"2026-10-23 17:28:48","created_at":"2026-10-23 17:28:48","id":863}	127.0.0.1	Registro creado	2026-10-23 17:28:48	2026-10-23 17:28:48
+1946	3	CREAR	vales_combustible	863	\N	{"numero_vale":260,"anio":2026,"lote_vale_id":6,"periodo_id":10,"entrega_policia_id":5,"usuario_id":3,"apertura_programatica_id":"6","estado":"ENTREGADO","updated_at":"2026-10-23 17:28:48","created_at":"2026-10-23 17:28:48","id":863}	127.0.0.1	Se creó el vale de combustible N.º 260	2026-10-23 17:28:48	2026-10-23 17:28:48
+1947	3	CREAR	vales_combustible	864	\N	{"numero_vale":261,"anio":2026,"lote_vale_id":6,"periodo_id":10,"entrega_policia_id":5,"usuario_id":3,"apertura_programatica_id":"6","estado":"ENTREGADO","updated_at":"2026-10-23 17:28:48","created_at":"2026-10-23 17:28:48","id":864}	127.0.0.1	Registro creado	2026-10-23 17:28:48	2026-10-23 17:28:48
+1948	3	CREAR	vales_combustible	864	\N	{"numero_vale":261,"anio":2026,"lote_vale_id":6,"periodo_id":10,"entrega_policia_id":5,"usuario_id":3,"apertura_programatica_id":"6","estado":"ENTREGADO","updated_at":"2026-10-23 17:28:48","created_at":"2026-10-23 17:28:48","id":864}	127.0.0.1	Se creó el vale de combustible N.º 261	2026-10-23 17:28:48	2026-10-23 17:28:48
+1949	3	CREAR	vales_combustible	865	\N	{"numero_vale":262,"anio":2026,"lote_vale_id":6,"periodo_id":10,"entrega_policia_id":5,"usuario_id":3,"apertura_programatica_id":"6","estado":"ENTREGADO","updated_at":"2026-10-23 17:28:48","created_at":"2026-10-23 17:28:48","id":865}	127.0.0.1	Registro creado	2026-10-23 17:28:48	2026-10-23 17:28:48
+1950	3	CREAR	vales_combustible	865	\N	{"numero_vale":262,"anio":2026,"lote_vale_id":6,"periodo_id":10,"entrega_policia_id":5,"usuario_id":3,"apertura_programatica_id":"6","estado":"ENTREGADO","updated_at":"2026-10-23 17:28:48","created_at":"2026-10-23 17:28:48","id":865}	127.0.0.1	Se creó el vale de combustible N.º 262	2026-10-23 17:28:48	2026-10-23 17:28:48
+1951	3	CREAR	vales_combustible	866	\N	{"numero_vale":263,"anio":2026,"lote_vale_id":6,"periodo_id":10,"entrega_policia_id":5,"usuario_id":3,"apertura_programatica_id":"6","estado":"ENTREGADO","updated_at":"2026-10-23 17:28:48","created_at":"2026-10-23 17:28:48","id":866}	127.0.0.1	Registro creado	2026-10-23 17:28:48	2026-10-23 17:28:48
+1952	3	CREAR	vales_combustible	866	\N	{"numero_vale":263,"anio":2026,"lote_vale_id":6,"periodo_id":10,"entrega_policia_id":5,"usuario_id":3,"apertura_programatica_id":"6","estado":"ENTREGADO","updated_at":"2026-10-23 17:28:48","created_at":"2026-10-23 17:28:48","id":866}	127.0.0.1	Se creó el vale de combustible N.º 263	2026-10-23 17:28:48	2026-10-23 17:28:48
+1953	3	CREAR	vales_combustible	867	\N	{"numero_vale":264,"anio":2026,"lote_vale_id":6,"periodo_id":10,"entrega_policia_id":5,"usuario_id":3,"apertura_programatica_id":"6","estado":"ENTREGADO","updated_at":"2026-10-23 17:28:48","created_at":"2026-10-23 17:28:48","id":867}	127.0.0.1	Registro creado	2026-10-23 17:28:48	2026-10-23 17:28:48
+1954	3	CREAR	vales_combustible	867	\N	{"numero_vale":264,"anio":2026,"lote_vale_id":6,"periodo_id":10,"entrega_policia_id":5,"usuario_id":3,"apertura_programatica_id":"6","estado":"ENTREGADO","updated_at":"2026-10-23 17:28:48","created_at":"2026-10-23 17:28:48","id":867}	127.0.0.1	Se creó el vale de combustible N.º 264	2026-10-23 17:28:48	2026-10-23 17:28:48
+1955	3	CREAR	vales_combustible	868	\N	{"numero_vale":265,"anio":2026,"lote_vale_id":6,"periodo_id":10,"entrega_policia_id":5,"usuario_id":3,"apertura_programatica_id":"6","estado":"ENTREGADO","updated_at":"2026-10-23 17:28:48","created_at":"2026-10-23 17:28:48","id":868}	127.0.0.1	Registro creado	2026-10-23 17:28:48	2026-10-23 17:28:48
+1956	3	CREAR	vales_combustible	868	\N	{"numero_vale":265,"anio":2026,"lote_vale_id":6,"periodo_id":10,"entrega_policia_id":5,"usuario_id":3,"apertura_programatica_id":"6","estado":"ENTREGADO","updated_at":"2026-10-23 17:28:48","created_at":"2026-10-23 17:28:48","id":868}	127.0.0.1	Se creó el vale de combustible N.º 265	2026-10-23 17:28:48	2026-10-23 17:28:48
+1957	3	CREAR	vales_combustible	869	\N	{"numero_vale":266,"anio":2026,"lote_vale_id":6,"periodo_id":10,"entrega_policia_id":5,"usuario_id":3,"apertura_programatica_id":"6","estado":"ENTREGADO","updated_at":"2026-10-23 17:28:48","created_at":"2026-10-23 17:28:48","id":869}	127.0.0.1	Registro creado	2026-10-23 17:28:48	2026-10-23 17:28:48
+1958	3	CREAR	vales_combustible	869	\N	{"numero_vale":266,"anio":2026,"lote_vale_id":6,"periodo_id":10,"entrega_policia_id":5,"usuario_id":3,"apertura_programatica_id":"6","estado":"ENTREGADO","updated_at":"2026-10-23 17:28:48","created_at":"2026-10-23 17:28:48","id":869}	127.0.0.1	Se creó el vale de combustible N.º 266	2026-10-23 17:28:48	2026-10-23 17:28:48
+1959	3	CREAR	vales_combustible	870	\N	{"numero_vale":267,"anio":2026,"lote_vale_id":6,"periodo_id":10,"entrega_policia_id":5,"usuario_id":3,"apertura_programatica_id":"6","estado":"ENTREGADO","updated_at":"2026-10-23 17:28:48","created_at":"2026-10-23 17:28:48","id":870}	127.0.0.1	Registro creado	2026-10-23 17:28:48	2026-10-23 17:28:48
+1960	3	CREAR	vales_combustible	870	\N	{"numero_vale":267,"anio":2026,"lote_vale_id":6,"periodo_id":10,"entrega_policia_id":5,"usuario_id":3,"apertura_programatica_id":"6","estado":"ENTREGADO","updated_at":"2026-10-23 17:28:48","created_at":"2026-10-23 17:28:48","id":870}	127.0.0.1	Se creó el vale de combustible N.º 267	2026-10-23 17:28:48	2026-10-23 17:28:48
+1961	3	CREAR	vales_combustible	871	\N	{"numero_vale":268,"anio":2026,"lote_vale_id":6,"periodo_id":10,"entrega_policia_id":5,"usuario_id":3,"apertura_programatica_id":"6","estado":"ENTREGADO","updated_at":"2026-10-23 17:28:48","created_at":"2026-10-23 17:28:48","id":871}	127.0.0.1	Registro creado	2026-10-23 17:28:48	2026-10-23 17:28:48
+1962	3	CREAR	vales_combustible	871	\N	{"numero_vale":268,"anio":2026,"lote_vale_id":6,"periodo_id":10,"entrega_policia_id":5,"usuario_id":3,"apertura_programatica_id":"6","estado":"ENTREGADO","updated_at":"2026-10-23 17:28:48","created_at":"2026-10-23 17:28:48","id":871}	127.0.0.1	Se creó el vale de combustible N.º 268	2026-10-23 17:28:48	2026-10-23 17:28:48
+1963	3	CREAR	vales_combustible	872	\N	{"numero_vale":269,"anio":2026,"lote_vale_id":6,"periodo_id":10,"entrega_policia_id":5,"usuario_id":3,"apertura_programatica_id":"6","estado":"ENTREGADO","updated_at":"2026-10-23 17:28:48","created_at":"2026-10-23 17:28:48","id":872}	127.0.0.1	Registro creado	2026-10-23 17:28:48	2026-10-23 17:28:48
+1964	3	CREAR	vales_combustible	872	\N	{"numero_vale":269,"anio":2026,"lote_vale_id":6,"periodo_id":10,"entrega_policia_id":5,"usuario_id":3,"apertura_programatica_id":"6","estado":"ENTREGADO","updated_at":"2026-10-23 17:28:48","created_at":"2026-10-23 17:28:48","id":872}	127.0.0.1	Se creó el vale de combustible N.º 269	2026-10-23 17:28:48	2026-10-23 17:28:48
+1965	3	CREAR	vales_combustible	873	\N	{"numero_vale":270,"anio":2026,"lote_vale_id":6,"periodo_id":10,"entrega_policia_id":5,"usuario_id":3,"apertura_programatica_id":"6","estado":"ENTREGADO","updated_at":"2026-10-23 17:28:48","created_at":"2026-10-23 17:28:48","id":873}	127.0.0.1	Registro creado	2026-10-23 17:28:48	2026-10-23 17:28:48
+1966	3	CREAR	vales_combustible	873	\N	{"numero_vale":270,"anio":2026,"lote_vale_id":6,"periodo_id":10,"entrega_policia_id":5,"usuario_id":3,"apertura_programatica_id":"6","estado":"ENTREGADO","updated_at":"2026-10-23 17:28:48","created_at":"2026-10-23 17:28:48","id":873}	127.0.0.1	Se creó el vale de combustible N.º 270	2026-10-23 17:28:48	2026-10-23 17:28:48
+1967	3	CREAR	vales_combustible	874	\N	{"numero_vale":271,"anio":2026,"lote_vale_id":6,"periodo_id":10,"entrega_policia_id":5,"usuario_id":3,"apertura_programatica_id":"6","estado":"ENTREGADO","updated_at":"2026-10-23 17:28:48","created_at":"2026-10-23 17:28:48","id":874}	127.0.0.1	Registro creado	2026-10-23 17:28:48	2026-10-23 17:28:48
+1968	3	CREAR	vales_combustible	874	\N	{"numero_vale":271,"anio":2026,"lote_vale_id":6,"periodo_id":10,"entrega_policia_id":5,"usuario_id":3,"apertura_programatica_id":"6","estado":"ENTREGADO","updated_at":"2026-10-23 17:28:48","created_at":"2026-10-23 17:28:48","id":874}	127.0.0.1	Se creó el vale de combustible N.º 271	2026-10-23 17:28:48	2026-10-23 17:28:48
+1969	3	CREAR	vales_combustible	875	\N	{"numero_vale":272,"anio":2026,"lote_vale_id":6,"periodo_id":10,"entrega_policia_id":5,"usuario_id":3,"apertura_programatica_id":"6","estado":"ENTREGADO","updated_at":"2026-10-23 17:28:48","created_at":"2026-10-23 17:28:48","id":875}	127.0.0.1	Registro creado	2026-10-23 17:28:48	2026-10-23 17:28:48
+1970	3	CREAR	vales_combustible	875	\N	{"numero_vale":272,"anio":2026,"lote_vale_id":6,"periodo_id":10,"entrega_policia_id":5,"usuario_id":3,"apertura_programatica_id":"6","estado":"ENTREGADO","updated_at":"2026-10-23 17:28:48","created_at":"2026-10-23 17:28:48","id":875}	127.0.0.1	Se creó el vale de combustible N.º 272	2026-10-23 17:28:48	2026-10-23 17:28:48
+1971	3	CREAR	vales_combustible	876	\N	{"numero_vale":273,"anio":2026,"lote_vale_id":6,"periodo_id":10,"entrega_policia_id":5,"usuario_id":3,"apertura_programatica_id":"6","estado":"ENTREGADO","updated_at":"2026-10-23 17:28:48","created_at":"2026-10-23 17:28:48","id":876}	127.0.0.1	Registro creado	2026-10-23 17:28:48	2026-10-23 17:28:48
+1972	3	CREAR	vales_combustible	876	\N	{"numero_vale":273,"anio":2026,"lote_vale_id":6,"periodo_id":10,"entrega_policia_id":5,"usuario_id":3,"apertura_programatica_id":"6","estado":"ENTREGADO","updated_at":"2026-10-23 17:28:48","created_at":"2026-10-23 17:28:48","id":876}	127.0.0.1	Se creó el vale de combustible N.º 273	2026-10-23 17:28:48	2026-10-23 17:28:48
+1973	3	CREAR	vales_combustible	877	\N	{"numero_vale":274,"anio":2026,"lote_vale_id":6,"periodo_id":10,"entrega_policia_id":5,"usuario_id":3,"apertura_programatica_id":"6","estado":"ENTREGADO","updated_at":"2026-10-23 17:28:48","created_at":"2026-10-23 17:28:48","id":877}	127.0.0.1	Registro creado	2026-10-23 17:28:48	2026-10-23 17:28:48
+1974	3	CREAR	vales_combustible	877	\N	{"numero_vale":274,"anio":2026,"lote_vale_id":6,"periodo_id":10,"entrega_policia_id":5,"usuario_id":3,"apertura_programatica_id":"6","estado":"ENTREGADO","updated_at":"2026-10-23 17:28:48","created_at":"2026-10-23 17:28:48","id":877}	127.0.0.1	Se creó el vale de combustible N.º 274	2026-10-23 17:28:48	2026-10-23 17:28:48
+1975	3	CREAR	vales_combustible	878	\N	{"numero_vale":275,"anio":2026,"lote_vale_id":6,"periodo_id":10,"entrega_policia_id":5,"usuario_id":3,"apertura_programatica_id":"6","estado":"ENTREGADO","updated_at":"2026-10-23 17:28:48","created_at":"2026-10-23 17:28:48","id":878}	127.0.0.1	Registro creado	2026-10-23 17:28:48	2026-10-23 17:28:48
+1976	3	CREAR	vales_combustible	878	\N	{"numero_vale":275,"anio":2026,"lote_vale_id":6,"periodo_id":10,"entrega_policia_id":5,"usuario_id":3,"apertura_programatica_id":"6","estado":"ENTREGADO","updated_at":"2026-10-23 17:28:48","created_at":"2026-10-23 17:28:48","id":878}	127.0.0.1	Se creó el vale de combustible N.º 275	2026-10-23 17:28:48	2026-10-23 17:28:48
+1977	3	CREAR	vales_combustible	879	\N	{"numero_vale":276,"anio":2026,"lote_vale_id":6,"periodo_id":10,"entrega_policia_id":5,"usuario_id":3,"apertura_programatica_id":"6","estado":"ENTREGADO","updated_at":"2026-10-23 17:28:48","created_at":"2026-10-23 17:28:48","id":879}	127.0.0.1	Registro creado	2026-10-23 17:28:48	2026-10-23 17:28:48
+1978	3	CREAR	vales_combustible	879	\N	{"numero_vale":276,"anio":2026,"lote_vale_id":6,"periodo_id":10,"entrega_policia_id":5,"usuario_id":3,"apertura_programatica_id":"6","estado":"ENTREGADO","updated_at":"2026-10-23 17:28:48","created_at":"2026-10-23 17:28:48","id":879}	127.0.0.1	Se creó el vale de combustible N.º 276	2026-10-23 17:28:48	2026-10-23 17:28:48
+1979	3	CREAR	vales_combustible	880	\N	{"numero_vale":277,"anio":2026,"lote_vale_id":6,"periodo_id":10,"entrega_policia_id":5,"usuario_id":3,"apertura_programatica_id":"6","estado":"ENTREGADO","updated_at":"2026-10-23 17:28:48","created_at":"2026-10-23 17:28:48","id":880}	127.0.0.1	Registro creado	2026-10-23 17:28:48	2026-10-23 17:28:48
+1980	3	CREAR	vales_combustible	880	\N	{"numero_vale":277,"anio":2026,"lote_vale_id":6,"periodo_id":10,"entrega_policia_id":5,"usuario_id":3,"apertura_programatica_id":"6","estado":"ENTREGADO","updated_at":"2026-10-23 17:28:48","created_at":"2026-10-23 17:28:48","id":880}	127.0.0.1	Se creó el vale de combustible N.º 277	2026-10-23 17:28:48	2026-10-23 17:28:48
+1981	3	CREAR	vales_combustible	881	\N	{"numero_vale":278,"anio":2026,"lote_vale_id":6,"periodo_id":10,"entrega_policia_id":5,"usuario_id":3,"apertura_programatica_id":"6","estado":"ENTREGADO","updated_at":"2026-10-23 17:28:48","created_at":"2026-10-23 17:28:48","id":881}	127.0.0.1	Registro creado	2026-10-23 17:28:48	2026-10-23 17:28:48
+1982	3	CREAR	vales_combustible	881	\N	{"numero_vale":278,"anio":2026,"lote_vale_id":6,"periodo_id":10,"entrega_policia_id":5,"usuario_id":3,"apertura_programatica_id":"6","estado":"ENTREGADO","updated_at":"2026-10-23 17:28:48","created_at":"2026-10-23 17:28:48","id":881}	127.0.0.1	Se creó el vale de combustible N.º 278	2026-10-23 17:28:48	2026-10-23 17:28:48
+1983	3	CREAR	vales_combustible	882	\N	{"numero_vale":279,"anio":2026,"lote_vale_id":6,"periodo_id":10,"entrega_policia_id":5,"usuario_id":3,"apertura_programatica_id":"6","estado":"ENTREGADO","updated_at":"2026-10-23 17:28:48","created_at":"2026-10-23 17:28:48","id":882}	127.0.0.1	Registro creado	2026-10-23 17:28:48	2026-10-23 17:28:48
+1984	3	CREAR	vales_combustible	882	\N	{"numero_vale":279,"anio":2026,"lote_vale_id":6,"periodo_id":10,"entrega_policia_id":5,"usuario_id":3,"apertura_programatica_id":"6","estado":"ENTREGADO","updated_at":"2026-10-23 17:28:48","created_at":"2026-10-23 17:28:48","id":882}	127.0.0.1	Se creó el vale de combustible N.º 279	2026-10-23 17:28:48	2026-10-23 17:28:48
+1985	3	CREAR	vales_combustible	883	\N	{"numero_vale":280,"anio":2026,"lote_vale_id":6,"periodo_id":10,"entrega_policia_id":5,"usuario_id":3,"apertura_programatica_id":"6","estado":"ENTREGADO","updated_at":"2026-10-23 17:28:48","created_at":"2026-10-23 17:28:48","id":883}	127.0.0.1	Registro creado	2026-10-23 17:28:48	2026-10-23 17:28:48
+1986	3	CREAR	vales_combustible	883	\N	{"numero_vale":280,"anio":2026,"lote_vale_id":6,"periodo_id":10,"entrega_policia_id":5,"usuario_id":3,"apertura_programatica_id":"6","estado":"ENTREGADO","updated_at":"2026-10-23 17:28:48","created_at":"2026-10-23 17:28:48","id":883}	127.0.0.1	Se creó el vale de combustible N.º 280	2026-10-23 17:28:48	2026-10-23 17:28:48
+1987	3	CREAR	vales_combustible	884	\N	{"numero_vale":281,"anio":2026,"lote_vale_id":6,"periodo_id":10,"entrega_policia_id":5,"usuario_id":3,"apertura_programatica_id":"6","estado":"ENTREGADO","updated_at":"2026-10-23 17:28:48","created_at":"2026-10-23 17:28:48","id":884}	127.0.0.1	Registro creado	2026-10-23 17:28:48	2026-10-23 17:28:48
+1988	3	CREAR	vales_combustible	884	\N	{"numero_vale":281,"anio":2026,"lote_vale_id":6,"periodo_id":10,"entrega_policia_id":5,"usuario_id":3,"apertura_programatica_id":"6","estado":"ENTREGADO","updated_at":"2026-10-23 17:28:48","created_at":"2026-10-23 17:28:48","id":884}	127.0.0.1	Se creó el vale de combustible N.º 281	2026-10-23 17:28:48	2026-10-23 17:28:48
+1989	3	CREAR	vales_combustible	885	\N	{"numero_vale":282,"anio":2026,"lote_vale_id":6,"periodo_id":10,"entrega_policia_id":5,"usuario_id":3,"apertura_programatica_id":"6","estado":"ENTREGADO","updated_at":"2026-10-23 17:28:48","created_at":"2026-10-23 17:28:48","id":885}	127.0.0.1	Registro creado	2026-10-23 17:28:48	2026-10-23 17:28:48
+1990	3	CREAR	vales_combustible	885	\N	{"numero_vale":282,"anio":2026,"lote_vale_id":6,"periodo_id":10,"entrega_policia_id":5,"usuario_id":3,"apertura_programatica_id":"6","estado":"ENTREGADO","updated_at":"2026-10-23 17:28:48","created_at":"2026-10-23 17:28:48","id":885}	127.0.0.1	Se creó el vale de combustible N.º 282	2026-10-23 17:28:48	2026-10-23 17:28:48
+1991	3	CREAR	vales_combustible	886	\N	{"numero_vale":283,"anio":2026,"lote_vale_id":6,"periodo_id":10,"entrega_policia_id":5,"usuario_id":3,"apertura_programatica_id":"6","estado":"ENTREGADO","updated_at":"2026-10-23 17:28:48","created_at":"2026-10-23 17:28:48","id":886}	127.0.0.1	Registro creado	2026-10-23 17:28:48	2026-10-23 17:28:48
+1992	3	CREAR	vales_combustible	886	\N	{"numero_vale":283,"anio":2026,"lote_vale_id":6,"periodo_id":10,"entrega_policia_id":5,"usuario_id":3,"apertura_programatica_id":"6","estado":"ENTREGADO","updated_at":"2026-10-23 17:28:48","created_at":"2026-10-23 17:28:48","id":886}	127.0.0.1	Se creó el vale de combustible N.º 283	2026-10-23 17:28:48	2026-10-23 17:28:48
+1993	3	CREAR	vales_combustible	887	\N	{"numero_vale":284,"anio":2026,"lote_vale_id":6,"periodo_id":10,"entrega_policia_id":5,"usuario_id":3,"apertura_programatica_id":"6","estado":"ENTREGADO","updated_at":"2026-10-23 17:28:48","created_at":"2026-10-23 17:28:48","id":887}	127.0.0.1	Registro creado	2026-10-23 17:28:48	2026-10-23 17:28:48
+1994	3	CREAR	vales_combustible	887	\N	{"numero_vale":284,"anio":2026,"lote_vale_id":6,"periodo_id":10,"entrega_policia_id":5,"usuario_id":3,"apertura_programatica_id":"6","estado":"ENTREGADO","updated_at":"2026-10-23 17:28:48","created_at":"2026-10-23 17:28:48","id":887}	127.0.0.1	Se creó el vale de combustible N.º 284	2026-10-23 17:28:48	2026-10-23 17:28:48
+1995	3	CREAR	vales_combustible	888	\N	{"numero_vale":285,"anio":2026,"lote_vale_id":6,"periodo_id":10,"entrega_policia_id":5,"usuario_id":3,"apertura_programatica_id":"6","estado":"ENTREGADO","updated_at":"2026-10-23 17:28:48","created_at":"2026-10-23 17:28:48","id":888}	127.0.0.1	Registro creado	2026-10-23 17:28:48	2026-10-23 17:28:48
+1996	3	CREAR	vales_combustible	888	\N	{"numero_vale":285,"anio":2026,"lote_vale_id":6,"periodo_id":10,"entrega_policia_id":5,"usuario_id":3,"apertura_programatica_id":"6","estado":"ENTREGADO","updated_at":"2026-10-23 17:28:48","created_at":"2026-10-23 17:28:48","id":888}	127.0.0.1	Se creó el vale de combustible N.º 285	2026-10-23 17:28:48	2026-10-23 17:28:48
+1997	3	CREAR	vales_combustible	889	\N	{"numero_vale":286,"anio":2026,"lote_vale_id":6,"periodo_id":10,"entrega_policia_id":5,"usuario_id":3,"apertura_programatica_id":"6","estado":"ENTREGADO","updated_at":"2026-10-23 17:28:48","created_at":"2026-10-23 17:28:48","id":889}	127.0.0.1	Registro creado	2026-10-23 17:28:48	2026-10-23 17:28:48
+1998	3	CREAR	vales_combustible	889	\N	{"numero_vale":286,"anio":2026,"lote_vale_id":6,"periodo_id":10,"entrega_policia_id":5,"usuario_id":3,"apertura_programatica_id":"6","estado":"ENTREGADO","updated_at":"2026-10-23 17:28:48","created_at":"2026-10-23 17:28:48","id":889}	127.0.0.1	Se creó el vale de combustible N.º 286	2026-10-23 17:28:48	2026-10-23 17:28:48
+1999	3	CREAR	vales_combustible	890	\N	{"numero_vale":287,"anio":2026,"lote_vale_id":6,"periodo_id":10,"entrega_policia_id":5,"usuario_id":3,"apertura_programatica_id":"6","estado":"ENTREGADO","updated_at":"2026-10-23 17:28:48","created_at":"2026-10-23 17:28:48","id":890}	127.0.0.1	Registro creado	2026-10-23 17:28:48	2026-10-23 17:28:48
+2000	3	CREAR	vales_combustible	890	\N	{"numero_vale":287,"anio":2026,"lote_vale_id":6,"periodo_id":10,"entrega_policia_id":5,"usuario_id":3,"apertura_programatica_id":"6","estado":"ENTREGADO","updated_at":"2026-10-23 17:28:48","created_at":"2026-10-23 17:28:48","id":890}	127.0.0.1	Se creó el vale de combustible N.º 287	2026-10-23 17:28:48	2026-10-23 17:28:48
+2001	3	CREAR	vales_combustible	891	\N	{"numero_vale":288,"anio":2026,"lote_vale_id":6,"periodo_id":10,"entrega_policia_id":5,"usuario_id":3,"apertura_programatica_id":"6","estado":"ENTREGADO","updated_at":"2026-10-23 17:28:48","created_at":"2026-10-23 17:28:48","id":891}	127.0.0.1	Registro creado	2026-10-23 17:28:48	2026-10-23 17:28:48
+2002	3	CREAR	vales_combustible	891	\N	{"numero_vale":288,"anio":2026,"lote_vale_id":6,"periodo_id":10,"entrega_policia_id":5,"usuario_id":3,"apertura_programatica_id":"6","estado":"ENTREGADO","updated_at":"2026-10-23 17:28:48","created_at":"2026-10-23 17:28:48","id":891}	127.0.0.1	Se creó el vale de combustible N.º 288	2026-10-23 17:28:48	2026-10-23 17:28:48
+2003	3	CREAR	vales_combustible	892	\N	{"numero_vale":289,"anio":2026,"lote_vale_id":6,"periodo_id":10,"entrega_policia_id":5,"usuario_id":3,"apertura_programatica_id":"6","estado":"ENTREGADO","updated_at":"2026-10-23 17:28:48","created_at":"2026-10-23 17:28:48","id":892}	127.0.0.1	Registro creado	2026-10-23 17:28:48	2026-10-23 17:28:48
+2004	3	CREAR	vales_combustible	892	\N	{"numero_vale":289,"anio":2026,"lote_vale_id":6,"periodo_id":10,"entrega_policia_id":5,"usuario_id":3,"apertura_programatica_id":"6","estado":"ENTREGADO","updated_at":"2026-10-23 17:28:48","created_at":"2026-10-23 17:28:48","id":892}	127.0.0.1	Se creó el vale de combustible N.º 289	2026-10-23 17:28:48	2026-10-23 17:28:48
+2005	3	CREAR	vales_combustible	893	\N	{"numero_vale":290,"anio":2026,"lote_vale_id":6,"periodo_id":10,"entrega_policia_id":5,"usuario_id":3,"apertura_programatica_id":"6","estado":"ENTREGADO","updated_at":"2026-10-23 17:28:48","created_at":"2026-10-23 17:28:48","id":893}	127.0.0.1	Registro creado	2026-10-23 17:28:48	2026-10-23 17:28:48
+2006	3	CREAR	vales_combustible	893	\N	{"numero_vale":290,"anio":2026,"lote_vale_id":6,"periodo_id":10,"entrega_policia_id":5,"usuario_id":3,"apertura_programatica_id":"6","estado":"ENTREGADO","updated_at":"2026-10-23 17:28:48","created_at":"2026-10-23 17:28:48","id":893}	127.0.0.1	Se creó el vale de combustible N.º 290	2026-10-23 17:28:48	2026-10-23 17:28:48
+2007	3	CREAR	vales_combustible	894	\N	{"numero_vale":291,"anio":2026,"lote_vale_id":6,"periodo_id":10,"entrega_policia_id":5,"usuario_id":3,"apertura_programatica_id":"6","estado":"ENTREGADO","updated_at":"2026-10-23 17:28:48","created_at":"2026-10-23 17:28:48","id":894}	127.0.0.1	Registro creado	2026-10-23 17:28:48	2026-10-23 17:28:48
+2008	3	CREAR	vales_combustible	894	\N	{"numero_vale":291,"anio":2026,"lote_vale_id":6,"periodo_id":10,"entrega_policia_id":5,"usuario_id":3,"apertura_programatica_id":"6","estado":"ENTREGADO","updated_at":"2026-10-23 17:28:48","created_at":"2026-10-23 17:28:48","id":894}	127.0.0.1	Se creó el vale de combustible N.º 291	2026-10-23 17:28:48	2026-10-23 17:28:48
+2009	3	CREAR	vales_combustible	895	\N	{"numero_vale":292,"anio":2026,"lote_vale_id":6,"periodo_id":10,"entrega_policia_id":5,"usuario_id":3,"apertura_programatica_id":"6","estado":"ENTREGADO","updated_at":"2026-10-23 17:28:48","created_at":"2026-10-23 17:28:48","id":895}	127.0.0.1	Registro creado	2026-10-23 17:28:48	2026-10-23 17:28:48
+2010	3	CREAR	vales_combustible	895	\N	{"numero_vale":292,"anio":2026,"lote_vale_id":6,"periodo_id":10,"entrega_policia_id":5,"usuario_id":3,"apertura_programatica_id":"6","estado":"ENTREGADO","updated_at":"2026-10-23 17:28:48","created_at":"2026-10-23 17:28:48","id":895}	127.0.0.1	Se creó el vale de combustible N.º 292	2026-10-23 17:28:48	2026-10-23 17:28:48
+2011	3	CREAR	vales_combustible	896	\N	{"numero_vale":293,"anio":2026,"lote_vale_id":6,"periodo_id":10,"entrega_policia_id":5,"usuario_id":3,"apertura_programatica_id":"6","estado":"ENTREGADO","updated_at":"2026-10-23 17:28:48","created_at":"2026-10-23 17:28:48","id":896}	127.0.0.1	Registro creado	2026-10-23 17:28:48	2026-10-23 17:28:48
+2012	3	CREAR	vales_combustible	896	\N	{"numero_vale":293,"anio":2026,"lote_vale_id":6,"periodo_id":10,"entrega_policia_id":5,"usuario_id":3,"apertura_programatica_id":"6","estado":"ENTREGADO","updated_at":"2026-10-23 17:28:48","created_at":"2026-10-23 17:28:48","id":896}	127.0.0.1	Se creó el vale de combustible N.º 293	2026-10-23 17:28:48	2026-10-23 17:28:48
+2013	3	CREAR	vales_combustible	897	\N	{"numero_vale":294,"anio":2026,"lote_vale_id":6,"periodo_id":10,"entrega_policia_id":5,"usuario_id":3,"apertura_programatica_id":"6","estado":"ENTREGADO","updated_at":"2026-10-23 17:28:48","created_at":"2026-10-23 17:28:48","id":897}	127.0.0.1	Registro creado	2026-10-23 17:28:48	2026-10-23 17:28:48
+2014	3	CREAR	vales_combustible	897	\N	{"numero_vale":294,"anio":2026,"lote_vale_id":6,"periodo_id":10,"entrega_policia_id":5,"usuario_id":3,"apertura_programatica_id":"6","estado":"ENTREGADO","updated_at":"2026-10-23 17:28:48","created_at":"2026-10-23 17:28:48","id":897}	127.0.0.1	Se creó el vale de combustible N.º 294	2026-10-23 17:28:48	2026-10-23 17:28:48
+2015	3	CREAR	vales_combustible	898	\N	{"numero_vale":295,"anio":2026,"lote_vale_id":6,"periodo_id":10,"entrega_policia_id":5,"usuario_id":3,"apertura_programatica_id":"6","estado":"ENTREGADO","updated_at":"2026-10-23 17:28:48","created_at":"2026-10-23 17:28:48","id":898}	127.0.0.1	Registro creado	2026-10-23 17:28:48	2026-10-23 17:28:48
+2016	3	CREAR	vales_combustible	898	\N	{"numero_vale":295,"anio":2026,"lote_vale_id":6,"periodo_id":10,"entrega_policia_id":5,"usuario_id":3,"apertura_programatica_id":"6","estado":"ENTREGADO","updated_at":"2026-10-23 17:28:48","created_at":"2026-10-23 17:28:48","id":898}	127.0.0.1	Se creó el vale de combustible N.º 295	2026-10-23 17:28:48	2026-10-23 17:28:48
+2017	3	CREAR	vales_combustible	899	\N	{"numero_vale":296,"anio":2026,"lote_vale_id":6,"periodo_id":10,"entrega_policia_id":5,"usuario_id":3,"apertura_programatica_id":"6","estado":"ENTREGADO","updated_at":"2026-10-23 17:28:48","created_at":"2026-10-23 17:28:48","id":899}	127.0.0.1	Registro creado	2026-10-23 17:28:48	2026-10-23 17:28:48
+2018	3	CREAR	vales_combustible	899	\N	{"numero_vale":296,"anio":2026,"lote_vale_id":6,"periodo_id":10,"entrega_policia_id":5,"usuario_id":3,"apertura_programatica_id":"6","estado":"ENTREGADO","updated_at":"2026-10-23 17:28:48","created_at":"2026-10-23 17:28:48","id":899}	127.0.0.1	Se creó el vale de combustible N.º 296	2026-10-23 17:28:48	2026-10-23 17:28:48
+2019	3	CREAR	vales_combustible	900	\N	{"numero_vale":297,"anio":2026,"lote_vale_id":6,"periodo_id":10,"entrega_policia_id":5,"usuario_id":3,"apertura_programatica_id":"6","estado":"ENTREGADO","updated_at":"2026-10-23 17:28:48","created_at":"2026-10-23 17:28:48","id":900}	127.0.0.1	Registro creado	2026-10-23 17:28:48	2026-10-23 17:28:48
+2020	3	CREAR	vales_combustible	900	\N	{"numero_vale":297,"anio":2026,"lote_vale_id":6,"periodo_id":10,"entrega_policia_id":5,"usuario_id":3,"apertura_programatica_id":"6","estado":"ENTREGADO","updated_at":"2026-10-23 17:28:48","created_at":"2026-10-23 17:28:48","id":900}	127.0.0.1	Se creó el vale de combustible N.º 297	2026-10-23 17:28:48	2026-10-23 17:28:48
+2021	3	CREAR	vales_combustible	901	\N	{"numero_vale":298,"anio":2026,"lote_vale_id":6,"periodo_id":10,"entrega_policia_id":5,"usuario_id":3,"apertura_programatica_id":"6","estado":"ENTREGADO","updated_at":"2026-10-23 17:28:48","created_at":"2026-10-23 17:28:48","id":901}	127.0.0.1	Registro creado	2026-10-23 17:28:48	2026-10-23 17:28:48
+2022	3	CREAR	vales_combustible	901	\N	{"numero_vale":298,"anio":2026,"lote_vale_id":6,"periodo_id":10,"entrega_policia_id":5,"usuario_id":3,"apertura_programatica_id":"6","estado":"ENTREGADO","updated_at":"2026-10-23 17:28:48","created_at":"2026-10-23 17:28:48","id":901}	127.0.0.1	Se creó el vale de combustible N.º 298	2026-10-23 17:28:48	2026-10-23 17:28:48
+2023	3	CREAR	vales_combustible	902	\N	{"numero_vale":299,"anio":2026,"lote_vale_id":6,"periodo_id":10,"entrega_policia_id":5,"usuario_id":3,"apertura_programatica_id":"6","estado":"ENTREGADO","updated_at":"2026-10-23 17:28:48","created_at":"2026-10-23 17:28:48","id":902}	127.0.0.1	Registro creado	2026-10-23 17:28:48	2026-10-23 17:28:48
+2024	3	CREAR	vales_combustible	902	\N	{"numero_vale":299,"anio":2026,"lote_vale_id":6,"periodo_id":10,"entrega_policia_id":5,"usuario_id":3,"apertura_programatica_id":"6","estado":"ENTREGADO","updated_at":"2026-10-23 17:28:48","created_at":"2026-10-23 17:28:48","id":902}	127.0.0.1	Se creó el vale de combustible N.º 299	2026-10-23 17:28:48	2026-10-23 17:28:48
+2025	3	CREAR	vales_combustible	903	\N	{"numero_vale":300,"anio":2026,"lote_vale_id":6,"periodo_id":10,"entrega_policia_id":5,"usuario_id":3,"apertura_programatica_id":"6","estado":"ENTREGADO","updated_at":"2026-10-23 17:28:48","created_at":"2026-10-23 17:28:48","id":903}	127.0.0.1	Registro creado	2026-10-23 17:28:48	2026-10-23 17:28:48
+2026	3	CREAR	vales_combustible	903	\N	{"numero_vale":300,"anio":2026,"lote_vale_id":6,"periodo_id":10,"entrega_policia_id":5,"usuario_id":3,"apertura_programatica_id":"6","estado":"ENTREGADO","updated_at":"2026-10-23 17:28:48","created_at":"2026-10-23 17:28:48","id":903}	127.0.0.1	Se creó el vale de combustible N.º 300	2026-10-23 17:28:48	2026-10-23 17:28:48
+2027	3	CREAR	vales_combustible	904	\N	{"numero_vale":301,"anio":2026,"lote_vale_id":6,"periodo_id":10,"entrega_policia_id":5,"usuario_id":3,"apertura_programatica_id":"6","estado":"ENTREGADO","updated_at":"2026-10-23 17:28:48","created_at":"2026-10-23 17:28:48","id":904}	127.0.0.1	Registro creado	2026-10-23 17:28:48	2026-10-23 17:28:48
+2028	3	CREAR	vales_combustible	904	\N	{"numero_vale":301,"anio":2026,"lote_vale_id":6,"periodo_id":10,"entrega_policia_id":5,"usuario_id":3,"apertura_programatica_id":"6","estado":"ENTREGADO","updated_at":"2026-10-23 17:28:48","created_at":"2026-10-23 17:28:48","id":904}	127.0.0.1	Se creó el vale de combustible N.º 301	2026-10-23 17:28:48	2026-10-23 17:28:48
+2029	3	CREAR	vales_combustible	905	\N	{"numero_vale":302,"anio":2026,"lote_vale_id":6,"periodo_id":10,"entrega_policia_id":5,"usuario_id":3,"apertura_programatica_id":"6","estado":"ENTREGADO","updated_at":"2026-10-23 17:28:48","created_at":"2026-10-23 17:28:48","id":905}	127.0.0.1	Registro creado	2026-10-23 17:28:48	2026-10-23 17:28:48
+2030	3	CREAR	vales_combustible	905	\N	{"numero_vale":302,"anio":2026,"lote_vale_id":6,"periodo_id":10,"entrega_policia_id":5,"usuario_id":3,"apertura_programatica_id":"6","estado":"ENTREGADO","updated_at":"2026-10-23 17:28:48","created_at":"2026-10-23 17:28:48","id":905}	127.0.0.1	Se creó el vale de combustible N.º 302	2026-10-23 17:28:48	2026-10-23 17:28:48
+2031	3	CREAR	vales_combustible	906	\N	{"numero_vale":303,"anio":2026,"lote_vale_id":6,"periodo_id":10,"entrega_policia_id":5,"usuario_id":3,"apertura_programatica_id":"6","estado":"ENTREGADO","updated_at":"2026-10-23 17:28:48","created_at":"2026-10-23 17:28:48","id":906}	127.0.0.1	Registro creado	2026-10-23 17:28:48	2026-10-23 17:28:48
+2032	3	CREAR	vales_combustible	906	\N	{"numero_vale":303,"anio":2026,"lote_vale_id":6,"periodo_id":10,"entrega_policia_id":5,"usuario_id":3,"apertura_programatica_id":"6","estado":"ENTREGADO","updated_at":"2026-10-23 17:28:48","created_at":"2026-10-23 17:28:48","id":906}	127.0.0.1	Se creó el vale de combustible N.º 303	2026-10-23 17:28:48	2026-10-23 17:28:48
+2033	3	CREAR	vales_combustible	907	\N	{"numero_vale":304,"anio":2026,"lote_vale_id":6,"periodo_id":10,"entrega_policia_id":5,"usuario_id":3,"apertura_programatica_id":"6","estado":"ENTREGADO","updated_at":"2026-10-23 17:28:48","created_at":"2026-10-23 17:28:48","id":907}	127.0.0.1	Registro creado	2026-10-23 17:28:48	2026-10-23 17:28:48
+2034	3	CREAR	vales_combustible	907	\N	{"numero_vale":304,"anio":2026,"lote_vale_id":6,"periodo_id":10,"entrega_policia_id":5,"usuario_id":3,"apertura_programatica_id":"6","estado":"ENTREGADO","updated_at":"2026-10-23 17:28:48","created_at":"2026-10-23 17:28:48","id":907}	127.0.0.1	Se creó el vale de combustible N.º 304	2026-10-23 17:28:48	2026-10-23 17:28:48
+2035	3	CREAR	vales_combustible	908	\N	{"numero_vale":305,"anio":2026,"lote_vale_id":6,"periodo_id":10,"entrega_policia_id":5,"usuario_id":3,"apertura_programatica_id":"6","estado":"ENTREGADO","updated_at":"2026-10-23 17:28:48","created_at":"2026-10-23 17:28:48","id":908}	127.0.0.1	Registro creado	2026-10-23 17:28:48	2026-10-23 17:28:48
+2036	3	CREAR	vales_combustible	908	\N	{"numero_vale":305,"anio":2026,"lote_vale_id":6,"periodo_id":10,"entrega_policia_id":5,"usuario_id":3,"apertura_programatica_id":"6","estado":"ENTREGADO","updated_at":"2026-10-23 17:28:48","created_at":"2026-10-23 17:28:48","id":908}	127.0.0.1	Se creó el vale de combustible N.º 305	2026-10-23 17:28:48	2026-10-23 17:28:48
+2037	3	CREAR	vales_combustible	909	\N	{"numero_vale":306,"anio":2026,"lote_vale_id":6,"periodo_id":10,"entrega_policia_id":5,"usuario_id":3,"apertura_programatica_id":"6","estado":"ENTREGADO","updated_at":"2026-10-23 17:28:48","created_at":"2026-10-23 17:28:48","id":909}	127.0.0.1	Registro creado	2026-10-23 17:28:48	2026-10-23 17:28:48
+2038	3	CREAR	vales_combustible	909	\N	{"numero_vale":306,"anio":2026,"lote_vale_id":6,"periodo_id":10,"entrega_policia_id":5,"usuario_id":3,"apertura_programatica_id":"6","estado":"ENTREGADO","updated_at":"2026-10-23 17:28:48","created_at":"2026-10-23 17:28:48","id":909}	127.0.0.1	Se creó el vale de combustible N.º 306	2026-10-23 17:28:48	2026-10-23 17:28:48
+2039	3	CREAR	vales_combustible	910	\N	{"numero_vale":307,"anio":2026,"lote_vale_id":6,"periodo_id":10,"entrega_policia_id":5,"usuario_id":3,"apertura_programatica_id":"6","estado":"ENTREGADO","updated_at":"2026-10-23 17:28:48","created_at":"2026-10-23 17:28:48","id":910}	127.0.0.1	Registro creado	2026-10-23 17:28:48	2026-10-23 17:28:48
+2040	3	CREAR	vales_combustible	910	\N	{"numero_vale":307,"anio":2026,"lote_vale_id":6,"periodo_id":10,"entrega_policia_id":5,"usuario_id":3,"apertura_programatica_id":"6","estado":"ENTREGADO","updated_at":"2026-10-23 17:28:48","created_at":"2026-10-23 17:28:48","id":910}	127.0.0.1	Se creó el vale de combustible N.º 307	2026-10-23 17:28:48	2026-10-23 17:28:48
+2041	3	CREAR	vales_combustible	911	\N	{"numero_vale":308,"anio":2026,"lote_vale_id":6,"periodo_id":10,"entrega_policia_id":5,"usuario_id":3,"apertura_programatica_id":"6","estado":"ENTREGADO","updated_at":"2026-10-23 17:28:48","created_at":"2026-10-23 17:28:48","id":911}	127.0.0.1	Registro creado	2026-10-23 17:28:48	2026-10-23 17:28:48
+2042	3	CREAR	vales_combustible	911	\N	{"numero_vale":308,"anio":2026,"lote_vale_id":6,"periodo_id":10,"entrega_policia_id":5,"usuario_id":3,"apertura_programatica_id":"6","estado":"ENTREGADO","updated_at":"2026-10-23 17:28:48","created_at":"2026-10-23 17:28:48","id":911}	127.0.0.1	Se creó el vale de combustible N.º 308	2026-10-23 17:28:48	2026-10-23 17:28:48
+2043	3	CREAR	vales_combustible	912	\N	{"numero_vale":309,"anio":2026,"lote_vale_id":6,"periodo_id":10,"entrega_policia_id":5,"usuario_id":3,"apertura_programatica_id":"6","estado":"ENTREGADO","updated_at":"2026-10-23 17:28:48","created_at":"2026-10-23 17:28:48","id":912}	127.0.0.1	Registro creado	2026-10-23 17:28:48	2026-10-23 17:28:48
+2044	3	CREAR	vales_combustible	912	\N	{"numero_vale":309,"anio":2026,"lote_vale_id":6,"periodo_id":10,"entrega_policia_id":5,"usuario_id":3,"apertura_programatica_id":"6","estado":"ENTREGADO","updated_at":"2026-10-23 17:28:48","created_at":"2026-10-23 17:28:48","id":912}	127.0.0.1	Se creó el vale de combustible N.º 309	2026-10-23 17:28:48	2026-10-23 17:28:48
+2045	3	CREAR	vales_combustible	913	\N	{"numero_vale":310,"anio":2026,"lote_vale_id":6,"periodo_id":10,"entrega_policia_id":5,"usuario_id":3,"apertura_programatica_id":"6","estado":"ENTREGADO","updated_at":"2026-10-23 17:28:48","created_at":"2026-10-23 17:28:48","id":913}	127.0.0.1	Registro creado	2026-10-23 17:28:48	2026-10-23 17:28:48
+2046	3	CREAR	vales_combustible	913	\N	{"numero_vale":310,"anio":2026,"lote_vale_id":6,"periodo_id":10,"entrega_policia_id":5,"usuario_id":3,"apertura_programatica_id":"6","estado":"ENTREGADO","updated_at":"2026-10-23 17:28:48","created_at":"2026-10-23 17:28:48","id":913}	127.0.0.1	Se creó el vale de combustible N.º 310	2026-10-23 17:28:48	2026-10-23 17:28:48
+2047	3	CREAR	vales_combustible	914	\N	{"numero_vale":311,"anio":2026,"lote_vale_id":6,"periodo_id":10,"entrega_policia_id":5,"usuario_id":3,"apertura_programatica_id":"6","estado":"ENTREGADO","updated_at":"2026-10-23 17:28:48","created_at":"2026-10-23 17:28:48","id":914}	127.0.0.1	Registro creado	2026-10-23 17:28:48	2026-10-23 17:28:48
+2048	3	CREAR	vales_combustible	914	\N	{"numero_vale":311,"anio":2026,"lote_vale_id":6,"periodo_id":10,"entrega_policia_id":5,"usuario_id":3,"apertura_programatica_id":"6","estado":"ENTREGADO","updated_at":"2026-10-23 17:28:48","created_at":"2026-10-23 17:28:48","id":914}	127.0.0.1	Se creó el vale de combustible N.º 311	2026-10-23 17:28:48	2026-10-23 17:28:48
+2049	3	CREAR	vales_combustible	915	\N	{"numero_vale":312,"anio":2026,"lote_vale_id":6,"periodo_id":10,"entrega_policia_id":5,"usuario_id":3,"apertura_programatica_id":"6","estado":"ENTREGADO","updated_at":"2026-10-23 17:28:48","created_at":"2026-10-23 17:28:48","id":915}	127.0.0.1	Registro creado	2026-10-23 17:28:48	2026-10-23 17:28:48
+2050	3	CREAR	vales_combustible	915	\N	{"numero_vale":312,"anio":2026,"lote_vale_id":6,"periodo_id":10,"entrega_policia_id":5,"usuario_id":3,"apertura_programatica_id":"6","estado":"ENTREGADO","updated_at":"2026-10-23 17:28:48","created_at":"2026-10-23 17:28:48","id":915}	127.0.0.1	Se creó el vale de combustible N.º 312	2026-10-23 17:28:48	2026-10-23 17:28:48
+2051	3	CREAR	vales_combustible	916	\N	{"numero_vale":313,"anio":2026,"lote_vale_id":6,"periodo_id":10,"entrega_policia_id":5,"usuario_id":3,"apertura_programatica_id":"6","estado":"ENTREGADO","updated_at":"2026-10-23 17:28:48","created_at":"2026-10-23 17:28:48","id":916}	127.0.0.1	Registro creado	2026-10-23 17:28:48	2026-10-23 17:28:48
+2052	3	CREAR	vales_combustible	916	\N	{"numero_vale":313,"anio":2026,"lote_vale_id":6,"periodo_id":10,"entrega_policia_id":5,"usuario_id":3,"apertura_programatica_id":"6","estado":"ENTREGADO","updated_at":"2026-10-23 17:28:48","created_at":"2026-10-23 17:28:48","id":916}	127.0.0.1	Se creó el vale de combustible N.º 313	2026-10-23 17:28:48	2026-10-23 17:28:48
+2053	3	CREAR	vales_combustible	917	\N	{"numero_vale":314,"anio":2026,"lote_vale_id":6,"periodo_id":10,"entrega_policia_id":5,"usuario_id":3,"apertura_programatica_id":"6","estado":"ENTREGADO","updated_at":"2026-10-23 17:28:48","created_at":"2026-10-23 17:28:48","id":917}	127.0.0.1	Registro creado	2026-10-23 17:28:48	2026-10-23 17:28:48
+2054	3	CREAR	vales_combustible	917	\N	{"numero_vale":314,"anio":2026,"lote_vale_id":6,"periodo_id":10,"entrega_policia_id":5,"usuario_id":3,"apertura_programatica_id":"6","estado":"ENTREGADO","updated_at":"2026-10-23 17:28:48","created_at":"2026-10-23 17:28:48","id":917}	127.0.0.1	Se creó el vale de combustible N.º 314	2026-10-23 17:28:48	2026-10-23 17:28:48
+2055	3	CREAR	vales_combustible	918	\N	{"numero_vale":315,"anio":2026,"lote_vale_id":6,"periodo_id":10,"entrega_policia_id":5,"usuario_id":3,"apertura_programatica_id":"6","estado":"ENTREGADO","updated_at":"2026-10-23 17:28:48","created_at":"2026-10-23 17:28:48","id":918}	127.0.0.1	Registro creado	2026-10-23 17:28:48	2026-10-23 17:28:48
+2056	3	CREAR	vales_combustible	918	\N	{"numero_vale":315,"anio":2026,"lote_vale_id":6,"periodo_id":10,"entrega_policia_id":5,"usuario_id":3,"apertura_programatica_id":"6","estado":"ENTREGADO","updated_at":"2026-10-23 17:28:48","created_at":"2026-10-23 17:28:48","id":918}	127.0.0.1	Se creó el vale de combustible N.º 315	2026-10-23 17:28:48	2026-10-23 17:28:48
+2057	3	CREAR	vales_combustible	919	\N	{"numero_vale":316,"anio":2026,"lote_vale_id":6,"periodo_id":10,"entrega_policia_id":5,"usuario_id":3,"apertura_programatica_id":"6","estado":"ENTREGADO","updated_at":"2026-10-23 17:28:48","created_at":"2026-10-23 17:28:48","id":919}	127.0.0.1	Registro creado	2026-10-23 17:28:48	2026-10-23 17:28:48
+2058	3	CREAR	vales_combustible	919	\N	{"numero_vale":316,"anio":2026,"lote_vale_id":6,"periodo_id":10,"entrega_policia_id":5,"usuario_id":3,"apertura_programatica_id":"6","estado":"ENTREGADO","updated_at":"2026-10-23 17:28:48","created_at":"2026-10-23 17:28:48","id":919}	127.0.0.1	Se creó el vale de combustible N.º 316	2026-10-23 17:28:48	2026-10-23 17:28:48
+2059	3	CREAR	vales_combustible	920	\N	{"numero_vale":317,"anio":2026,"lote_vale_id":6,"periodo_id":10,"entrega_policia_id":5,"usuario_id":3,"apertura_programatica_id":"6","estado":"ENTREGADO","updated_at":"2026-10-23 17:28:48","created_at":"2026-10-23 17:28:48","id":920}	127.0.0.1	Registro creado	2026-10-23 17:28:48	2026-10-23 17:28:48
+2060	3	CREAR	vales_combustible	920	\N	{"numero_vale":317,"anio":2026,"lote_vale_id":6,"periodo_id":10,"entrega_policia_id":5,"usuario_id":3,"apertura_programatica_id":"6","estado":"ENTREGADO","updated_at":"2026-10-23 17:28:48","created_at":"2026-10-23 17:28:48","id":920}	127.0.0.1	Se creó el vale de combustible N.º 317	2026-10-23 17:28:48	2026-10-23 17:28:48
+2061	3	CREAR	vales_combustible	921	\N	{"numero_vale":318,"anio":2026,"lote_vale_id":6,"periodo_id":10,"entrega_policia_id":5,"usuario_id":3,"apertura_programatica_id":"6","estado":"ENTREGADO","updated_at":"2026-10-23 17:28:48","created_at":"2026-10-23 17:28:48","id":921}	127.0.0.1	Registro creado	2026-10-23 17:28:48	2026-10-23 17:28:48
+2062	3	CREAR	vales_combustible	921	\N	{"numero_vale":318,"anio":2026,"lote_vale_id":6,"periodo_id":10,"entrega_policia_id":5,"usuario_id":3,"apertura_programatica_id":"6","estado":"ENTREGADO","updated_at":"2026-10-23 17:28:48","created_at":"2026-10-23 17:28:48","id":921}	127.0.0.1	Se creó el vale de combustible N.º 318	2026-10-23 17:28:48	2026-10-23 17:28:48
+2063	3	CREAR	vales_combustible	922	\N	{"numero_vale":319,"anio":2026,"lote_vale_id":6,"periodo_id":10,"entrega_policia_id":5,"usuario_id":3,"apertura_programatica_id":"6","estado":"ENTREGADO","updated_at":"2026-10-23 17:28:48","created_at":"2026-10-23 17:28:48","id":922}	127.0.0.1	Registro creado	2026-10-23 17:28:48	2026-10-23 17:28:48
+2064	3	CREAR	vales_combustible	922	\N	{"numero_vale":319,"anio":2026,"lote_vale_id":6,"periodo_id":10,"entrega_policia_id":5,"usuario_id":3,"apertura_programatica_id":"6","estado":"ENTREGADO","updated_at":"2026-10-23 17:28:48","created_at":"2026-10-23 17:28:48","id":922}	127.0.0.1	Se creó el vale de combustible N.º 319	2026-10-23 17:28:48	2026-10-23 17:28:48
+2065	3	CREAR	vales_combustible	923	\N	{"numero_vale":320,"anio":2026,"lote_vale_id":6,"periodo_id":10,"entrega_policia_id":5,"usuario_id":3,"apertura_programatica_id":"6","estado":"ENTREGADO","updated_at":"2026-10-23 17:28:48","created_at":"2026-10-23 17:28:48","id":923}	127.0.0.1	Registro creado	2026-10-23 17:28:48	2026-10-23 17:28:48
+2066	3	CREAR	vales_combustible	923	\N	{"numero_vale":320,"anio":2026,"lote_vale_id":6,"periodo_id":10,"entrega_policia_id":5,"usuario_id":3,"apertura_programatica_id":"6","estado":"ENTREGADO","updated_at":"2026-10-23 17:28:48","created_at":"2026-10-23 17:28:48","id":923}	127.0.0.1	Se creó el vale de combustible N.º 320	2026-10-23 17:28:48	2026-10-23 17:28:48
+2067	3	CREAR	vales_combustible	924	\N	{"numero_vale":321,"anio":2026,"lote_vale_id":6,"periodo_id":10,"entrega_policia_id":5,"usuario_id":3,"apertura_programatica_id":"6","estado":"ENTREGADO","updated_at":"2026-10-23 17:28:48","created_at":"2026-10-23 17:28:48","id":924}	127.0.0.1	Registro creado	2026-10-23 17:28:48	2026-10-23 17:28:48
+2068	3	CREAR	vales_combustible	924	\N	{"numero_vale":321,"anio":2026,"lote_vale_id":6,"periodo_id":10,"entrega_policia_id":5,"usuario_id":3,"apertura_programatica_id":"6","estado":"ENTREGADO","updated_at":"2026-10-23 17:28:48","created_at":"2026-10-23 17:28:48","id":924}	127.0.0.1	Se creó el vale de combustible N.º 321	2026-10-23 17:28:48	2026-10-23 17:28:48
+2069	3	CREAR	vales_combustible	925	\N	{"numero_vale":322,"anio":2026,"lote_vale_id":6,"periodo_id":10,"entrega_policia_id":5,"usuario_id":3,"apertura_programatica_id":"6","estado":"ENTREGADO","updated_at":"2026-10-23 17:28:48","created_at":"2026-10-23 17:28:48","id":925}	127.0.0.1	Registro creado	2026-10-23 17:28:48	2026-10-23 17:28:48
+2070	3	CREAR	vales_combustible	925	\N	{"numero_vale":322,"anio":2026,"lote_vale_id":6,"periodo_id":10,"entrega_policia_id":5,"usuario_id":3,"apertura_programatica_id":"6","estado":"ENTREGADO","updated_at":"2026-10-23 17:28:48","created_at":"2026-10-23 17:28:48","id":925}	127.0.0.1	Se creó el vale de combustible N.º 322	2026-10-23 17:28:48	2026-10-23 17:28:48
+2071	3	CREAR	vales_combustible	926	\N	{"numero_vale":323,"anio":2026,"lote_vale_id":6,"periodo_id":10,"entrega_policia_id":5,"usuario_id":3,"apertura_programatica_id":"6","estado":"ENTREGADO","updated_at":"2026-10-23 17:28:48","created_at":"2026-10-23 17:28:48","id":926}	127.0.0.1	Registro creado	2026-10-23 17:28:48	2026-10-23 17:28:48
+2072	3	CREAR	vales_combustible	926	\N	{"numero_vale":323,"anio":2026,"lote_vale_id":6,"periodo_id":10,"entrega_policia_id":5,"usuario_id":3,"apertura_programatica_id":"6","estado":"ENTREGADO","updated_at":"2026-10-23 17:28:48","created_at":"2026-10-23 17:28:48","id":926}	127.0.0.1	Se creó el vale de combustible N.º 323	2026-10-23 17:28:48	2026-10-23 17:28:48
+2073	3	CREAR	vales_combustible	927	\N	{"numero_vale":324,"anio":2026,"lote_vale_id":6,"periodo_id":10,"entrega_policia_id":5,"usuario_id":3,"apertura_programatica_id":"6","estado":"ENTREGADO","updated_at":"2026-10-23 17:28:48","created_at":"2026-10-23 17:28:48","id":927}	127.0.0.1	Registro creado	2026-10-23 17:28:48	2026-10-23 17:28:48
+2074	3	CREAR	vales_combustible	927	\N	{"numero_vale":324,"anio":2026,"lote_vale_id":6,"periodo_id":10,"entrega_policia_id":5,"usuario_id":3,"apertura_programatica_id":"6","estado":"ENTREGADO","updated_at":"2026-10-23 17:28:48","created_at":"2026-10-23 17:28:48","id":927}	127.0.0.1	Se creó el vale de combustible N.º 324	2026-10-23 17:28:48	2026-10-23 17:28:48
+2075	3	CREAR	vales_combustible	928	\N	{"numero_vale":325,"anio":2026,"lote_vale_id":6,"periodo_id":10,"entrega_policia_id":5,"usuario_id":3,"apertura_programatica_id":"6","estado":"ENTREGADO","updated_at":"2026-10-23 17:28:48","created_at":"2026-10-23 17:28:48","id":928}	127.0.0.1	Registro creado	2026-10-23 17:28:48	2026-10-23 17:28:48
+2076	3	CREAR	vales_combustible	928	\N	{"numero_vale":325,"anio":2026,"lote_vale_id":6,"periodo_id":10,"entrega_policia_id":5,"usuario_id":3,"apertura_programatica_id":"6","estado":"ENTREGADO","updated_at":"2026-10-23 17:28:48","created_at":"2026-10-23 17:28:48","id":928}	127.0.0.1	Se creó el vale de combustible N.º 325	2026-10-23 17:28:48	2026-10-23 17:28:48
+2077	3	CREAR	vales_combustible	929	\N	{"numero_vale":326,"anio":2026,"lote_vale_id":6,"periodo_id":10,"entrega_policia_id":5,"usuario_id":3,"apertura_programatica_id":"6","estado":"ENTREGADO","updated_at":"2026-10-23 17:28:48","created_at":"2026-10-23 17:28:48","id":929}	127.0.0.1	Registro creado	2026-10-23 17:28:48	2026-10-23 17:28:48
+2078	3	CREAR	vales_combustible	929	\N	{"numero_vale":326,"anio":2026,"lote_vale_id":6,"periodo_id":10,"entrega_policia_id":5,"usuario_id":3,"apertura_programatica_id":"6","estado":"ENTREGADO","updated_at":"2026-10-23 17:28:48","created_at":"2026-10-23 17:28:48","id":929}	127.0.0.1	Se creó el vale de combustible N.º 326	2026-10-23 17:28:48	2026-10-23 17:28:48
+2079	3	CREAR	vales_combustible	930	\N	{"numero_vale":327,"anio":2026,"lote_vale_id":6,"periodo_id":10,"entrega_policia_id":5,"usuario_id":3,"apertura_programatica_id":"6","estado":"ENTREGADO","updated_at":"2026-10-23 17:28:48","created_at":"2026-10-23 17:28:48","id":930}	127.0.0.1	Registro creado	2026-10-23 17:28:48	2026-10-23 17:28:48
+2080	3	CREAR	vales_combustible	930	\N	{"numero_vale":327,"anio":2026,"lote_vale_id":6,"periodo_id":10,"entrega_policia_id":5,"usuario_id":3,"apertura_programatica_id":"6","estado":"ENTREGADO","updated_at":"2026-10-23 17:28:48","created_at":"2026-10-23 17:28:48","id":930}	127.0.0.1	Se creó el vale de combustible N.º 327	2026-10-23 17:28:48	2026-10-23 17:28:48
+2081	3	CREAR	vales_combustible	931	\N	{"numero_vale":328,"anio":2026,"lote_vale_id":6,"periodo_id":10,"entrega_policia_id":5,"usuario_id":3,"apertura_programatica_id":"6","estado":"ENTREGADO","updated_at":"2026-10-23 17:28:48","created_at":"2026-10-23 17:28:48","id":931}	127.0.0.1	Registro creado	2026-10-23 17:28:48	2026-10-23 17:28:48
+2082	3	CREAR	vales_combustible	931	\N	{"numero_vale":328,"anio":2026,"lote_vale_id":6,"periodo_id":10,"entrega_policia_id":5,"usuario_id":3,"apertura_programatica_id":"6","estado":"ENTREGADO","updated_at":"2026-10-23 17:28:48","created_at":"2026-10-23 17:28:48","id":931}	127.0.0.1	Se creó el vale de combustible N.º 328	2026-10-23 17:28:48	2026-10-23 17:28:48
+2083	3	CREAR	vales_combustible	932	\N	{"numero_vale":329,"anio":2026,"lote_vale_id":6,"periodo_id":10,"entrega_policia_id":5,"usuario_id":3,"apertura_programatica_id":"6","estado":"ENTREGADO","updated_at":"2026-10-23 17:28:48","created_at":"2026-10-23 17:28:48","id":932}	127.0.0.1	Registro creado	2026-10-23 17:28:48	2026-10-23 17:28:48
+2084	3	CREAR	vales_combustible	932	\N	{"numero_vale":329,"anio":2026,"lote_vale_id":6,"periodo_id":10,"entrega_policia_id":5,"usuario_id":3,"apertura_programatica_id":"6","estado":"ENTREGADO","updated_at":"2026-10-23 17:28:48","created_at":"2026-10-23 17:28:48","id":932}	127.0.0.1	Se creó el vale de combustible N.º 329	2026-10-23 17:28:48	2026-10-23 17:28:48
+2085	3	CREAR	vales_combustible	933	\N	{"numero_vale":330,"anio":2026,"lote_vale_id":6,"periodo_id":10,"entrega_policia_id":5,"usuario_id":3,"apertura_programatica_id":"6","estado":"ENTREGADO","updated_at":"2026-10-23 17:28:48","created_at":"2026-10-23 17:28:48","id":933}	127.0.0.1	Registro creado	2026-10-23 17:28:48	2026-10-23 17:28:48
+2086	3	CREAR	vales_combustible	933	\N	{"numero_vale":330,"anio":2026,"lote_vale_id":6,"periodo_id":10,"entrega_policia_id":5,"usuario_id":3,"apertura_programatica_id":"6","estado":"ENTREGADO","updated_at":"2026-10-23 17:28:48","created_at":"2026-10-23 17:28:48","id":933}	127.0.0.1	Se creó el vale de combustible N.º 330	2026-10-23 17:28:48	2026-10-23 17:28:48
+2087	3	CREAR	vales_combustible	934	\N	{"numero_vale":331,"anio":2026,"lote_vale_id":6,"periodo_id":10,"entrega_policia_id":5,"usuario_id":3,"apertura_programatica_id":"6","estado":"ENTREGADO","updated_at":"2026-10-23 17:28:48","created_at":"2026-10-23 17:28:48","id":934}	127.0.0.1	Registro creado	2026-10-23 17:28:48	2026-10-23 17:28:48
+2088	3	CREAR	vales_combustible	934	\N	{"numero_vale":331,"anio":2026,"lote_vale_id":6,"periodo_id":10,"entrega_policia_id":5,"usuario_id":3,"apertura_programatica_id":"6","estado":"ENTREGADO","updated_at":"2026-10-23 17:28:48","created_at":"2026-10-23 17:28:48","id":934}	127.0.0.1	Se creó el vale de combustible N.º 331	2026-10-23 17:28:48	2026-10-23 17:28:48
+2089	3	CREAR	vales_combustible	935	\N	{"numero_vale":332,"anio":2026,"lote_vale_id":6,"periodo_id":10,"entrega_policia_id":5,"usuario_id":3,"apertura_programatica_id":"6","estado":"ENTREGADO","updated_at":"2026-10-23 17:28:48","created_at":"2026-10-23 17:28:48","id":935}	127.0.0.1	Registro creado	2026-10-23 17:28:48	2026-10-23 17:28:48
+2090	3	CREAR	vales_combustible	935	\N	{"numero_vale":332,"anio":2026,"lote_vale_id":6,"periodo_id":10,"entrega_policia_id":5,"usuario_id":3,"apertura_programatica_id":"6","estado":"ENTREGADO","updated_at":"2026-10-23 17:28:48","created_at":"2026-10-23 17:28:48","id":935}	127.0.0.1	Se creó el vale de combustible N.º 332	2026-10-23 17:28:48	2026-10-23 17:28:48
+2091	3	CREAR	vales_combustible	936	\N	{"numero_vale":333,"anio":2026,"lote_vale_id":6,"periodo_id":10,"entrega_policia_id":5,"usuario_id":3,"apertura_programatica_id":"6","estado":"ENTREGADO","updated_at":"2026-10-23 17:28:48","created_at":"2026-10-23 17:28:48","id":936}	127.0.0.1	Registro creado	2026-10-23 17:28:48	2026-10-23 17:28:48
+2092	3	CREAR	vales_combustible	936	\N	{"numero_vale":333,"anio":2026,"lote_vale_id":6,"periodo_id":10,"entrega_policia_id":5,"usuario_id":3,"apertura_programatica_id":"6","estado":"ENTREGADO","updated_at":"2026-10-23 17:28:48","created_at":"2026-10-23 17:28:48","id":936}	127.0.0.1	Se creó el vale de combustible N.º 333	2026-10-23 17:28:48	2026-10-23 17:28:48
+2093	3	CREAR	vales_combustible	937	\N	{"numero_vale":334,"anio":2026,"lote_vale_id":6,"periodo_id":10,"entrega_policia_id":5,"usuario_id":3,"apertura_programatica_id":"6","estado":"ENTREGADO","updated_at":"2026-10-23 17:28:48","created_at":"2026-10-23 17:28:48","id":937}	127.0.0.1	Registro creado	2026-10-23 17:28:48	2026-10-23 17:28:48
+2094	3	CREAR	vales_combustible	937	\N	{"numero_vale":334,"anio":2026,"lote_vale_id":6,"periodo_id":10,"entrega_policia_id":5,"usuario_id":3,"apertura_programatica_id":"6","estado":"ENTREGADO","updated_at":"2026-10-23 17:28:48","created_at":"2026-10-23 17:28:48","id":937}	127.0.0.1	Se creó el vale de combustible N.º 334	2026-10-23 17:28:48	2026-10-23 17:28:48
+2095	3	CREAR	vales_combustible	938	\N	{"numero_vale":335,"anio":2026,"lote_vale_id":6,"periodo_id":10,"entrega_policia_id":5,"usuario_id":3,"apertura_programatica_id":"6","estado":"ENTREGADO","updated_at":"2026-10-23 17:28:48","created_at":"2026-10-23 17:28:48","id":938}	127.0.0.1	Registro creado	2026-10-23 17:28:48	2026-10-23 17:28:48
+2096	3	CREAR	vales_combustible	938	\N	{"numero_vale":335,"anio":2026,"lote_vale_id":6,"periodo_id":10,"entrega_policia_id":5,"usuario_id":3,"apertura_programatica_id":"6","estado":"ENTREGADO","updated_at":"2026-10-23 17:28:48","created_at":"2026-10-23 17:28:48","id":938}	127.0.0.1	Se creó el vale de combustible N.º 335	2026-10-23 17:28:48	2026-10-23 17:28:48
+2097	3	CREAR	vales_combustible	939	\N	{"numero_vale":336,"anio":2026,"lote_vale_id":6,"periodo_id":10,"entrega_policia_id":5,"usuario_id":3,"apertura_programatica_id":"6","estado":"ENTREGADO","updated_at":"2026-10-23 17:28:48","created_at":"2026-10-23 17:28:48","id":939}	127.0.0.1	Registro creado	2026-10-23 17:28:48	2026-10-23 17:28:48
+2098	3	CREAR	vales_combustible	939	\N	{"numero_vale":336,"anio":2026,"lote_vale_id":6,"periodo_id":10,"entrega_policia_id":5,"usuario_id":3,"apertura_programatica_id":"6","estado":"ENTREGADO","updated_at":"2026-10-23 17:28:48","created_at":"2026-10-23 17:28:48","id":939}	127.0.0.1	Se creó el vale de combustible N.º 336	2026-10-23 17:28:48	2026-10-23 17:28:48
+2099	3	CREAR	vales_combustible	940	\N	{"numero_vale":337,"anio":2026,"lote_vale_id":6,"periodo_id":10,"entrega_policia_id":5,"usuario_id":3,"apertura_programatica_id":"6","estado":"ENTREGADO","updated_at":"2026-10-23 17:28:48","created_at":"2026-10-23 17:28:48","id":940}	127.0.0.1	Registro creado	2026-10-23 17:28:48	2026-10-23 17:28:48
+2100	3	CREAR	vales_combustible	940	\N	{"numero_vale":337,"anio":2026,"lote_vale_id":6,"periodo_id":10,"entrega_policia_id":5,"usuario_id":3,"apertura_programatica_id":"6","estado":"ENTREGADO","updated_at":"2026-10-23 17:28:48","created_at":"2026-10-23 17:28:48","id":940}	127.0.0.1	Se creó el vale de combustible N.º 337	2026-10-23 17:28:48	2026-10-23 17:28:48
+2101	3	CREAR	vales_combustible	941	\N	{"numero_vale":338,"anio":2026,"lote_vale_id":6,"periodo_id":10,"entrega_policia_id":5,"usuario_id":3,"apertura_programatica_id":"6","estado":"ENTREGADO","updated_at":"2026-10-23 17:28:48","created_at":"2026-10-23 17:28:48","id":941}	127.0.0.1	Registro creado	2026-10-23 17:28:48	2026-10-23 17:28:48
+2102	3	CREAR	vales_combustible	941	\N	{"numero_vale":338,"anio":2026,"lote_vale_id":6,"periodo_id":10,"entrega_policia_id":5,"usuario_id":3,"apertura_programatica_id":"6","estado":"ENTREGADO","updated_at":"2026-10-23 17:28:48","created_at":"2026-10-23 17:28:48","id":941}	127.0.0.1	Se creó el vale de combustible N.º 338	2026-10-23 17:28:48	2026-10-23 17:28:48
+2103	3	CREAR	vales_combustible	942	\N	{"numero_vale":339,"anio":2026,"lote_vale_id":6,"periodo_id":10,"entrega_policia_id":5,"usuario_id":3,"apertura_programatica_id":"6","estado":"ENTREGADO","updated_at":"2026-10-23 17:28:48","created_at":"2026-10-23 17:28:48","id":942}	127.0.0.1	Registro creado	2026-10-23 17:28:48	2026-10-23 17:28:48
+2104	3	CREAR	vales_combustible	942	\N	{"numero_vale":339,"anio":2026,"lote_vale_id":6,"periodo_id":10,"entrega_policia_id":5,"usuario_id":3,"apertura_programatica_id":"6","estado":"ENTREGADO","updated_at":"2026-10-23 17:28:48","created_at":"2026-10-23 17:28:48","id":942}	127.0.0.1	Se creó el vale de combustible N.º 339	2026-10-23 17:28:48	2026-10-23 17:28:48
+2105	3	CREAR	vales_combustible	943	\N	{"numero_vale":340,"anio":2026,"lote_vale_id":6,"periodo_id":10,"entrega_policia_id":5,"usuario_id":3,"apertura_programatica_id":"6","estado":"ENTREGADO","updated_at":"2026-10-23 17:28:48","created_at":"2026-10-23 17:28:48","id":943}	127.0.0.1	Registro creado	2026-10-23 17:28:48	2026-10-23 17:28:48
+2106	3	CREAR	vales_combustible	943	\N	{"numero_vale":340,"anio":2026,"lote_vale_id":6,"periodo_id":10,"entrega_policia_id":5,"usuario_id":3,"apertura_programatica_id":"6","estado":"ENTREGADO","updated_at":"2026-10-23 17:28:48","created_at":"2026-10-23 17:28:48","id":943}	127.0.0.1	Se creó el vale de combustible N.º 340	2026-10-23 17:28:48	2026-10-23 17:28:48
+2107	3	CREAR	vales_combustible	944	\N	{"numero_vale":341,"anio":2026,"lote_vale_id":6,"periodo_id":10,"entrega_policia_id":5,"usuario_id":3,"apertura_programatica_id":"6","estado":"ENTREGADO","updated_at":"2026-10-23 17:28:48","created_at":"2026-10-23 17:28:48","id":944}	127.0.0.1	Registro creado	2026-10-23 17:28:48	2026-10-23 17:28:48
+2108	3	CREAR	vales_combustible	944	\N	{"numero_vale":341,"anio":2026,"lote_vale_id":6,"periodo_id":10,"entrega_policia_id":5,"usuario_id":3,"apertura_programatica_id":"6","estado":"ENTREGADO","updated_at":"2026-10-23 17:28:48","created_at":"2026-10-23 17:28:48","id":944}	127.0.0.1	Se creó el vale de combustible N.º 341	2026-10-23 17:28:48	2026-10-23 17:28:48
+2109	3	CREAR	vales_combustible	945	\N	{"numero_vale":342,"anio":2026,"lote_vale_id":6,"periodo_id":10,"entrega_policia_id":5,"usuario_id":3,"apertura_programatica_id":"6","estado":"ENTREGADO","updated_at":"2026-10-23 17:28:48","created_at":"2026-10-23 17:28:48","id":945}	127.0.0.1	Registro creado	2026-10-23 17:28:48	2026-10-23 17:28:48
+2110	3	CREAR	vales_combustible	945	\N	{"numero_vale":342,"anio":2026,"lote_vale_id":6,"periodo_id":10,"entrega_policia_id":5,"usuario_id":3,"apertura_programatica_id":"6","estado":"ENTREGADO","updated_at":"2026-10-23 17:28:48","created_at":"2026-10-23 17:28:48","id":945}	127.0.0.1	Se creó el vale de combustible N.º 342	2026-10-23 17:28:48	2026-10-23 17:28:48
+2111	3	CREAR	vales_combustible	946	\N	{"numero_vale":343,"anio":2026,"lote_vale_id":6,"periodo_id":10,"entrega_policia_id":5,"usuario_id":3,"apertura_programatica_id":"6","estado":"ENTREGADO","updated_at":"2026-10-23 17:28:48","created_at":"2026-10-23 17:28:48","id":946}	127.0.0.1	Registro creado	2026-10-23 17:28:48	2026-10-23 17:28:48
+2112	3	CREAR	vales_combustible	946	\N	{"numero_vale":343,"anio":2026,"lote_vale_id":6,"periodo_id":10,"entrega_policia_id":5,"usuario_id":3,"apertura_programatica_id":"6","estado":"ENTREGADO","updated_at":"2026-10-23 17:28:48","created_at":"2026-10-23 17:28:48","id":946}	127.0.0.1	Se creó el vale de combustible N.º 343	2026-10-23 17:28:48	2026-10-23 17:28:48
+2113	3	CREAR	vales_combustible	947	\N	{"numero_vale":344,"anio":2026,"lote_vale_id":6,"periodo_id":10,"entrega_policia_id":5,"usuario_id":3,"apertura_programatica_id":"6","estado":"ENTREGADO","updated_at":"2026-10-23 17:28:48","created_at":"2026-10-23 17:28:48","id":947}	127.0.0.1	Registro creado	2026-10-23 17:28:48	2026-10-23 17:28:48
+2114	3	CREAR	vales_combustible	947	\N	{"numero_vale":344,"anio":2026,"lote_vale_id":6,"periodo_id":10,"entrega_policia_id":5,"usuario_id":3,"apertura_programatica_id":"6","estado":"ENTREGADO","updated_at":"2026-10-23 17:28:48","created_at":"2026-10-23 17:28:48","id":947}	127.0.0.1	Se creó el vale de combustible N.º 344	2026-10-23 17:28:48	2026-10-23 17:28:48
+2115	3	CREAR	vales_combustible	948	\N	{"numero_vale":345,"anio":2026,"lote_vale_id":6,"periodo_id":10,"entrega_policia_id":5,"usuario_id":3,"apertura_programatica_id":"6","estado":"ENTREGADO","updated_at":"2026-10-23 17:28:48","created_at":"2026-10-23 17:28:48","id":948}	127.0.0.1	Registro creado	2026-10-23 17:28:49	2026-10-23 17:28:49
+2116	3	CREAR	vales_combustible	948	\N	{"numero_vale":345,"anio":2026,"lote_vale_id":6,"periodo_id":10,"entrega_policia_id":5,"usuario_id":3,"apertura_programatica_id":"6","estado":"ENTREGADO","updated_at":"2026-10-23 17:28:48","created_at":"2026-10-23 17:28:48","id":948}	127.0.0.1	Se creó el vale de combustible N.º 345	2026-10-23 17:28:49	2026-10-23 17:28:49
+2117	3	CREAR	vales_combustible	949	\N	{"numero_vale":346,"anio":2026,"lote_vale_id":6,"periodo_id":10,"entrega_policia_id":5,"usuario_id":3,"apertura_programatica_id":"6","estado":"ENTREGADO","updated_at":"2026-10-23 17:28:49","created_at":"2026-10-23 17:28:49","id":949}	127.0.0.1	Registro creado	2026-10-23 17:28:49	2026-10-23 17:28:49
+2118	3	CREAR	vales_combustible	949	\N	{"numero_vale":346,"anio":2026,"lote_vale_id":6,"periodo_id":10,"entrega_policia_id":5,"usuario_id":3,"apertura_programatica_id":"6","estado":"ENTREGADO","updated_at":"2026-10-23 17:28:49","created_at":"2026-10-23 17:28:49","id":949}	127.0.0.1	Se creó el vale de combustible N.º 346	2026-10-23 17:28:49	2026-10-23 17:28:49
+2119	3	CREAR	vales_combustible	950	\N	{"numero_vale":347,"anio":2026,"lote_vale_id":6,"periodo_id":10,"entrega_policia_id":5,"usuario_id":3,"apertura_programatica_id":"6","estado":"ENTREGADO","updated_at":"2026-10-23 17:28:49","created_at":"2026-10-23 17:28:49","id":950}	127.0.0.1	Registro creado	2026-10-23 17:28:49	2026-10-23 17:28:49
+2120	3	CREAR	vales_combustible	950	\N	{"numero_vale":347,"anio":2026,"lote_vale_id":6,"periodo_id":10,"entrega_policia_id":5,"usuario_id":3,"apertura_programatica_id":"6","estado":"ENTREGADO","updated_at":"2026-10-23 17:28:49","created_at":"2026-10-23 17:28:49","id":950}	127.0.0.1	Se creó el vale de combustible N.º 347	2026-10-23 17:28:49	2026-10-23 17:28:49
+2121	3	CREAR	vales_combustible	951	\N	{"numero_vale":348,"anio":2026,"lote_vale_id":6,"periodo_id":10,"entrega_policia_id":5,"usuario_id":3,"apertura_programatica_id":"6","estado":"ENTREGADO","updated_at":"2026-10-23 17:28:49","created_at":"2026-10-23 17:28:49","id":951}	127.0.0.1	Registro creado	2026-10-23 17:28:49	2026-10-23 17:28:49
+2122	3	CREAR	vales_combustible	951	\N	{"numero_vale":348,"anio":2026,"lote_vale_id":6,"periodo_id":10,"entrega_policia_id":5,"usuario_id":3,"apertura_programatica_id":"6","estado":"ENTREGADO","updated_at":"2026-10-23 17:28:49","created_at":"2026-10-23 17:28:49","id":951}	127.0.0.1	Se creó el vale de combustible N.º 348	2026-10-23 17:28:49	2026-10-23 17:28:49
+2123	3	CREAR	vales_combustible	952	\N	{"numero_vale":349,"anio":2026,"lote_vale_id":6,"periodo_id":10,"entrega_policia_id":5,"usuario_id":3,"apertura_programatica_id":"6","estado":"ENTREGADO","updated_at":"2026-10-23 17:28:49","created_at":"2026-10-23 17:28:49","id":952}	127.0.0.1	Registro creado	2026-10-23 17:28:49	2026-10-23 17:28:49
+2124	3	CREAR	vales_combustible	952	\N	{"numero_vale":349,"anio":2026,"lote_vale_id":6,"periodo_id":10,"entrega_policia_id":5,"usuario_id":3,"apertura_programatica_id":"6","estado":"ENTREGADO","updated_at":"2026-10-23 17:28:49","created_at":"2026-10-23 17:28:49","id":952}	127.0.0.1	Se creó el vale de combustible N.º 349	2026-10-23 17:28:49	2026-10-23 17:28:49
+2125	3	CREAR	vales_combustible	953	\N	{"numero_vale":350,"anio":2026,"lote_vale_id":6,"periodo_id":10,"entrega_policia_id":5,"usuario_id":3,"apertura_programatica_id":"6","estado":"ENTREGADO","updated_at":"2026-10-23 17:28:49","created_at":"2026-10-23 17:28:49","id":953}	127.0.0.1	Registro creado	2026-10-23 17:28:49	2026-10-23 17:28:49
+2126	3	CREAR	vales_combustible	953	\N	{"numero_vale":350,"anio":2026,"lote_vale_id":6,"periodo_id":10,"entrega_policia_id":5,"usuario_id":3,"apertura_programatica_id":"6","estado":"ENTREGADO","updated_at":"2026-10-23 17:28:49","created_at":"2026-10-23 17:28:49","id":953}	127.0.0.1	Se creó el vale de combustible N.º 350	2026-10-23 17:28:49	2026-10-23 17:28:49
+2127	3	CREAR	vales_combustible	954	\N	{"numero_vale":351,"anio":2026,"lote_vale_id":6,"periodo_id":10,"entrega_policia_id":5,"usuario_id":3,"apertura_programatica_id":"6","estado":"ENTREGADO","updated_at":"2026-10-23 17:28:49","created_at":"2026-10-23 17:28:49","id":954}	127.0.0.1	Registro creado	2026-10-23 17:28:49	2026-10-23 17:28:49
+2128	3	CREAR	vales_combustible	954	\N	{"numero_vale":351,"anio":2026,"lote_vale_id":6,"periodo_id":10,"entrega_policia_id":5,"usuario_id":3,"apertura_programatica_id":"6","estado":"ENTREGADO","updated_at":"2026-10-23 17:28:49","created_at":"2026-10-23 17:28:49","id":954}	127.0.0.1	Se creó el vale de combustible N.º 351	2026-10-23 17:28:49	2026-10-23 17:28:49
+2129	3	CREAR	vales_combustible	955	\N	{"numero_vale":352,"anio":2026,"lote_vale_id":6,"periodo_id":10,"entrega_policia_id":5,"usuario_id":3,"apertura_programatica_id":"6","estado":"ENTREGADO","updated_at":"2026-10-23 17:28:49","created_at":"2026-10-23 17:28:49","id":955}	127.0.0.1	Registro creado	2026-10-23 17:28:49	2026-10-23 17:28:49
+2130	3	CREAR	vales_combustible	955	\N	{"numero_vale":352,"anio":2026,"lote_vale_id":6,"periodo_id":10,"entrega_policia_id":5,"usuario_id":3,"apertura_programatica_id":"6","estado":"ENTREGADO","updated_at":"2026-10-23 17:28:49","created_at":"2026-10-23 17:28:49","id":955}	127.0.0.1	Se creó el vale de combustible N.º 352	2026-10-23 17:28:49	2026-10-23 17:28:49
+2131	3	CREAR	vales_combustible	956	\N	{"numero_vale":353,"anio":2026,"lote_vale_id":6,"periodo_id":10,"entrega_policia_id":5,"usuario_id":3,"apertura_programatica_id":"6","estado":"ENTREGADO","updated_at":"2026-10-23 17:28:49","created_at":"2026-10-23 17:28:49","id":956}	127.0.0.1	Registro creado	2026-10-23 17:28:49	2026-10-23 17:28:49
+2132	3	CREAR	vales_combustible	956	\N	{"numero_vale":353,"anio":2026,"lote_vale_id":6,"periodo_id":10,"entrega_policia_id":5,"usuario_id":3,"apertura_programatica_id":"6","estado":"ENTREGADO","updated_at":"2026-10-23 17:28:49","created_at":"2026-10-23 17:28:49","id":956}	127.0.0.1	Se creó el vale de combustible N.º 353	2026-10-23 17:28:49	2026-10-23 17:28:49
+2133	3	CREAR	vales_combustible	957	\N	{"numero_vale":354,"anio":2026,"lote_vale_id":6,"periodo_id":10,"entrega_policia_id":5,"usuario_id":3,"apertura_programatica_id":"6","estado":"ENTREGADO","updated_at":"2026-10-23 17:28:49","created_at":"2026-10-23 17:28:49","id":957}	127.0.0.1	Registro creado	2026-10-23 17:28:49	2026-10-23 17:28:49
+2134	3	CREAR	vales_combustible	957	\N	{"numero_vale":354,"anio":2026,"lote_vale_id":6,"periodo_id":10,"entrega_policia_id":5,"usuario_id":3,"apertura_programatica_id":"6","estado":"ENTREGADO","updated_at":"2026-10-23 17:28:49","created_at":"2026-10-23 17:28:49","id":957}	127.0.0.1	Se creó el vale de combustible N.º 354	2026-10-23 17:28:49	2026-10-23 17:28:49
+2135	3	CREAR	vales_combustible	958	\N	{"numero_vale":355,"anio":2026,"lote_vale_id":6,"periodo_id":10,"entrega_policia_id":5,"usuario_id":3,"apertura_programatica_id":"6","estado":"ENTREGADO","updated_at":"2026-10-23 17:28:49","created_at":"2026-10-23 17:28:49","id":958}	127.0.0.1	Registro creado	2026-10-23 17:28:49	2026-10-23 17:28:49
+2136	3	CREAR	vales_combustible	958	\N	{"numero_vale":355,"anio":2026,"lote_vale_id":6,"periodo_id":10,"entrega_policia_id":5,"usuario_id":3,"apertura_programatica_id":"6","estado":"ENTREGADO","updated_at":"2026-10-23 17:28:49","created_at":"2026-10-23 17:28:49","id":958}	127.0.0.1	Se creó el vale de combustible N.º 355	2026-10-23 17:28:49	2026-10-23 17:28:49
+2137	3	CREAR	vales_combustible	959	\N	{"numero_vale":356,"anio":2026,"lote_vale_id":6,"periodo_id":10,"entrega_policia_id":5,"usuario_id":3,"apertura_programatica_id":"6","estado":"ENTREGADO","updated_at":"2026-10-23 17:28:49","created_at":"2026-10-23 17:28:49","id":959}	127.0.0.1	Registro creado	2026-10-23 17:28:49	2026-10-23 17:28:49
+2138	3	CREAR	vales_combustible	959	\N	{"numero_vale":356,"anio":2026,"lote_vale_id":6,"periodo_id":10,"entrega_policia_id":5,"usuario_id":3,"apertura_programatica_id":"6","estado":"ENTREGADO","updated_at":"2026-10-23 17:28:49","created_at":"2026-10-23 17:28:49","id":959}	127.0.0.1	Se creó el vale de combustible N.º 356	2026-10-23 17:28:49	2026-10-23 17:28:49
+2139	3	CREAR	vales_combustible	960	\N	{"numero_vale":357,"anio":2026,"lote_vale_id":6,"periodo_id":10,"entrega_policia_id":5,"usuario_id":3,"apertura_programatica_id":"6","estado":"ENTREGADO","updated_at":"2026-10-23 17:28:49","created_at":"2026-10-23 17:28:49","id":960}	127.0.0.1	Registro creado	2026-10-23 17:28:49	2026-10-23 17:28:49
+2140	3	CREAR	vales_combustible	960	\N	{"numero_vale":357,"anio":2026,"lote_vale_id":6,"periodo_id":10,"entrega_policia_id":5,"usuario_id":3,"apertura_programatica_id":"6","estado":"ENTREGADO","updated_at":"2026-10-23 17:28:49","created_at":"2026-10-23 17:28:49","id":960}	127.0.0.1	Se creó el vale de combustible N.º 357	2026-10-23 17:28:49	2026-10-23 17:28:49
+2141	3	CREAR	vales_combustible	961	\N	{"numero_vale":358,"anio":2026,"lote_vale_id":6,"periodo_id":10,"entrega_policia_id":5,"usuario_id":3,"apertura_programatica_id":"6","estado":"ENTREGADO","updated_at":"2026-10-23 17:28:49","created_at":"2026-10-23 17:28:49","id":961}	127.0.0.1	Registro creado	2026-10-23 17:28:49	2026-10-23 17:28:49
+2142	3	CREAR	vales_combustible	961	\N	{"numero_vale":358,"anio":2026,"lote_vale_id":6,"periodo_id":10,"entrega_policia_id":5,"usuario_id":3,"apertura_programatica_id":"6","estado":"ENTREGADO","updated_at":"2026-10-23 17:28:49","created_at":"2026-10-23 17:28:49","id":961}	127.0.0.1	Se creó el vale de combustible N.º 358	2026-10-23 17:28:49	2026-10-23 17:28:49
+2143	3	CREAR	vales_combustible	962	\N	{"numero_vale":359,"anio":2026,"lote_vale_id":6,"periodo_id":10,"entrega_policia_id":5,"usuario_id":3,"apertura_programatica_id":"6","estado":"ENTREGADO","updated_at":"2026-10-23 17:28:49","created_at":"2026-10-23 17:28:49","id":962}	127.0.0.1	Registro creado	2026-10-23 17:28:49	2026-10-23 17:28:49
+2144	3	CREAR	vales_combustible	962	\N	{"numero_vale":359,"anio":2026,"lote_vale_id":6,"periodo_id":10,"entrega_policia_id":5,"usuario_id":3,"apertura_programatica_id":"6","estado":"ENTREGADO","updated_at":"2026-10-23 17:28:49","created_at":"2026-10-23 17:28:49","id":962}	127.0.0.1	Se creó el vale de combustible N.º 359	2026-10-23 17:28:49	2026-10-23 17:28:49
+2145	3	CREAR	vales_combustible	963	\N	{"numero_vale":360,"anio":2026,"lote_vale_id":6,"periodo_id":10,"entrega_policia_id":5,"usuario_id":3,"apertura_programatica_id":"6","estado":"ENTREGADO","updated_at":"2026-10-23 17:28:49","created_at":"2026-10-23 17:28:49","id":963}	127.0.0.1	Registro creado	2026-10-23 17:28:49	2026-10-23 17:28:49
+2146	3	CREAR	vales_combustible	963	\N	{"numero_vale":360,"anio":2026,"lote_vale_id":6,"periodo_id":10,"entrega_policia_id":5,"usuario_id":3,"apertura_programatica_id":"6","estado":"ENTREGADO","updated_at":"2026-10-23 17:28:49","created_at":"2026-10-23 17:28:49","id":963}	127.0.0.1	Se creó el vale de combustible N.º 360	2026-10-23 17:28:49	2026-10-23 17:28:49
+2147	3	CREAR	vales_combustible	964	\N	{"numero_vale":361,"anio":2026,"lote_vale_id":6,"periodo_id":10,"entrega_policia_id":5,"usuario_id":3,"apertura_programatica_id":"6","estado":"ENTREGADO","updated_at":"2026-10-23 17:28:49","created_at":"2026-10-23 17:28:49","id":964}	127.0.0.1	Registro creado	2026-10-23 17:28:49	2026-10-23 17:28:49
+2148	3	CREAR	vales_combustible	964	\N	{"numero_vale":361,"anio":2026,"lote_vale_id":6,"periodo_id":10,"entrega_policia_id":5,"usuario_id":3,"apertura_programatica_id":"6","estado":"ENTREGADO","updated_at":"2026-10-23 17:28:49","created_at":"2026-10-23 17:28:49","id":964}	127.0.0.1	Se creó el vale de combustible N.º 361	2026-10-23 17:28:49	2026-10-23 17:28:49
+2149	3	CREAR	vales_combustible	965	\N	{"numero_vale":362,"anio":2026,"lote_vale_id":6,"periodo_id":10,"entrega_policia_id":5,"usuario_id":3,"apertura_programatica_id":"6","estado":"ENTREGADO","updated_at":"2026-10-23 17:28:49","created_at":"2026-10-23 17:28:49","id":965}	127.0.0.1	Registro creado	2026-10-23 17:28:49	2026-10-23 17:28:49
+2150	3	CREAR	vales_combustible	965	\N	{"numero_vale":362,"anio":2026,"lote_vale_id":6,"periodo_id":10,"entrega_policia_id":5,"usuario_id":3,"apertura_programatica_id":"6","estado":"ENTREGADO","updated_at":"2026-10-23 17:28:49","created_at":"2026-10-23 17:28:49","id":965}	127.0.0.1	Se creó el vale de combustible N.º 362	2026-10-23 17:28:49	2026-10-23 17:28:49
+2151	3	CREAR	vales_combustible	966	\N	{"numero_vale":363,"anio":2026,"lote_vale_id":6,"periodo_id":10,"entrega_policia_id":5,"usuario_id":3,"apertura_programatica_id":"6","estado":"ENTREGADO","updated_at":"2026-10-23 17:28:49","created_at":"2026-10-23 17:28:49","id":966}	127.0.0.1	Registro creado	2026-10-23 17:28:49	2026-10-23 17:28:49
+2152	3	CREAR	vales_combustible	966	\N	{"numero_vale":363,"anio":2026,"lote_vale_id":6,"periodo_id":10,"entrega_policia_id":5,"usuario_id":3,"apertura_programatica_id":"6","estado":"ENTREGADO","updated_at":"2026-10-23 17:28:49","created_at":"2026-10-23 17:28:49","id":966}	127.0.0.1	Se creó el vale de combustible N.º 363	2026-10-23 17:28:49	2026-10-23 17:28:49
+2153	3	CREAR	vales_combustible	967	\N	{"numero_vale":364,"anio":2026,"lote_vale_id":6,"periodo_id":10,"entrega_policia_id":5,"usuario_id":3,"apertura_programatica_id":"6","estado":"ENTREGADO","updated_at":"2026-10-23 17:28:49","created_at":"2026-10-23 17:28:49","id":967}	127.0.0.1	Registro creado	2026-10-23 17:28:49	2026-10-23 17:28:49
+2154	3	CREAR	vales_combustible	967	\N	{"numero_vale":364,"anio":2026,"lote_vale_id":6,"periodo_id":10,"entrega_policia_id":5,"usuario_id":3,"apertura_programatica_id":"6","estado":"ENTREGADO","updated_at":"2026-10-23 17:28:49","created_at":"2026-10-23 17:28:49","id":967}	127.0.0.1	Se creó el vale de combustible N.º 364	2026-10-23 17:28:49	2026-10-23 17:28:49
+2155	3	CREAR	vales_combustible	968	\N	{"numero_vale":365,"anio":2026,"lote_vale_id":6,"periodo_id":10,"entrega_policia_id":5,"usuario_id":3,"apertura_programatica_id":"6","estado":"ENTREGADO","updated_at":"2026-10-23 17:28:49","created_at":"2026-10-23 17:28:49","id":968}	127.0.0.1	Registro creado	2026-10-23 17:28:49	2026-10-23 17:28:49
+2156	3	CREAR	vales_combustible	968	\N	{"numero_vale":365,"anio":2026,"lote_vale_id":6,"periodo_id":10,"entrega_policia_id":5,"usuario_id":3,"apertura_programatica_id":"6","estado":"ENTREGADO","updated_at":"2026-10-23 17:28:49","created_at":"2026-10-23 17:28:49","id":968}	127.0.0.1	Se creó el vale de combustible N.º 365	2026-10-23 17:28:49	2026-10-23 17:28:49
+2157	3	CREAR	vales_combustible	969	\N	{"numero_vale":366,"anio":2026,"lote_vale_id":6,"periodo_id":10,"entrega_policia_id":5,"usuario_id":3,"apertura_programatica_id":"6","estado":"ENTREGADO","updated_at":"2026-10-23 17:28:49","created_at":"2026-10-23 17:28:49","id":969}	127.0.0.1	Registro creado	2026-10-23 17:28:49	2026-10-23 17:28:49
+2158	3	CREAR	vales_combustible	969	\N	{"numero_vale":366,"anio":2026,"lote_vale_id":6,"periodo_id":10,"entrega_policia_id":5,"usuario_id":3,"apertura_programatica_id":"6","estado":"ENTREGADO","updated_at":"2026-10-23 17:28:49","created_at":"2026-10-23 17:28:49","id":969}	127.0.0.1	Se creó el vale de combustible N.º 366	2026-10-23 17:28:49	2026-10-23 17:28:49
+2159	3	CREAR	vales_combustible	970	\N	{"numero_vale":367,"anio":2026,"lote_vale_id":6,"periodo_id":10,"entrega_policia_id":5,"usuario_id":3,"apertura_programatica_id":"6","estado":"ENTREGADO","updated_at":"2026-10-23 17:28:49","created_at":"2026-10-23 17:28:49","id":970}	127.0.0.1	Registro creado	2026-10-23 17:28:49	2026-10-23 17:28:49
+2160	3	CREAR	vales_combustible	970	\N	{"numero_vale":367,"anio":2026,"lote_vale_id":6,"periodo_id":10,"entrega_policia_id":5,"usuario_id":3,"apertura_programatica_id":"6","estado":"ENTREGADO","updated_at":"2026-10-23 17:28:49","created_at":"2026-10-23 17:28:49","id":970}	127.0.0.1	Se creó el vale de combustible N.º 367	2026-10-23 17:28:49	2026-10-23 17:28:49
+2161	3	CREAR	vales_combustible	971	\N	{"numero_vale":368,"anio":2026,"lote_vale_id":6,"periodo_id":10,"entrega_policia_id":5,"usuario_id":3,"apertura_programatica_id":"6","estado":"ENTREGADO","updated_at":"2026-10-23 17:28:49","created_at":"2026-10-23 17:28:49","id":971}	127.0.0.1	Registro creado	2026-10-23 17:28:49	2026-10-23 17:28:49
+2162	3	CREAR	vales_combustible	971	\N	{"numero_vale":368,"anio":2026,"lote_vale_id":6,"periodo_id":10,"entrega_policia_id":5,"usuario_id":3,"apertura_programatica_id":"6","estado":"ENTREGADO","updated_at":"2026-10-23 17:28:49","created_at":"2026-10-23 17:28:49","id":971}	127.0.0.1	Se creó el vale de combustible N.º 368	2026-10-23 17:28:49	2026-10-23 17:28:49
+2163	3	CREAR	vales_combustible	972	\N	{"numero_vale":369,"anio":2026,"lote_vale_id":6,"periodo_id":10,"entrega_policia_id":5,"usuario_id":3,"apertura_programatica_id":"6","estado":"ENTREGADO","updated_at":"2026-10-23 17:28:49","created_at":"2026-10-23 17:28:49","id":972}	127.0.0.1	Registro creado	2026-10-23 17:28:49	2026-10-23 17:28:49
+2164	3	CREAR	vales_combustible	972	\N	{"numero_vale":369,"anio":2026,"lote_vale_id":6,"periodo_id":10,"entrega_policia_id":5,"usuario_id":3,"apertura_programatica_id":"6","estado":"ENTREGADO","updated_at":"2026-10-23 17:28:49","created_at":"2026-10-23 17:28:49","id":972}	127.0.0.1	Se creó el vale de combustible N.º 369	2026-10-23 17:28:49	2026-10-23 17:28:49
+2165	3	CREAR	vales_combustible	973	\N	{"numero_vale":370,"anio":2026,"lote_vale_id":6,"periodo_id":10,"entrega_policia_id":5,"usuario_id":3,"apertura_programatica_id":"6","estado":"ENTREGADO","updated_at":"2026-10-23 17:28:49","created_at":"2026-10-23 17:28:49","id":973}	127.0.0.1	Registro creado	2026-10-23 17:28:49	2026-10-23 17:28:49
+2166	3	CREAR	vales_combustible	973	\N	{"numero_vale":370,"anio":2026,"lote_vale_id":6,"periodo_id":10,"entrega_policia_id":5,"usuario_id":3,"apertura_programatica_id":"6","estado":"ENTREGADO","updated_at":"2026-10-23 17:28:49","created_at":"2026-10-23 17:28:49","id":973}	127.0.0.1	Se creó el vale de combustible N.º 370	2026-10-23 17:28:49	2026-10-23 17:28:49
+2167	3	CREAR	vales_combustible	974	\N	{"numero_vale":371,"anio":2026,"lote_vale_id":6,"periodo_id":10,"entrega_policia_id":5,"usuario_id":3,"apertura_programatica_id":"6","estado":"ENTREGADO","updated_at":"2026-10-23 17:28:49","created_at":"2026-10-23 17:28:49","id":974}	127.0.0.1	Registro creado	2026-10-23 17:28:49	2026-10-23 17:28:49
+2168	3	CREAR	vales_combustible	974	\N	{"numero_vale":371,"anio":2026,"lote_vale_id":6,"periodo_id":10,"entrega_policia_id":5,"usuario_id":3,"apertura_programatica_id":"6","estado":"ENTREGADO","updated_at":"2026-10-23 17:28:49","created_at":"2026-10-23 17:28:49","id":974}	127.0.0.1	Se creó el vale de combustible N.º 371	2026-10-23 17:28:49	2026-10-23 17:28:49
+2169	3	CREAR	vales_combustible	975	\N	{"numero_vale":372,"anio":2026,"lote_vale_id":6,"periodo_id":10,"entrega_policia_id":5,"usuario_id":3,"apertura_programatica_id":"6","estado":"ENTREGADO","updated_at":"2026-10-23 17:28:49","created_at":"2026-10-23 17:28:49","id":975}	127.0.0.1	Registro creado	2026-10-23 17:28:49	2026-10-23 17:28:49
+2170	3	CREAR	vales_combustible	975	\N	{"numero_vale":372,"anio":2026,"lote_vale_id":6,"periodo_id":10,"entrega_policia_id":5,"usuario_id":3,"apertura_programatica_id":"6","estado":"ENTREGADO","updated_at":"2026-10-23 17:28:49","created_at":"2026-10-23 17:28:49","id":975}	127.0.0.1	Se creó el vale de combustible N.º 372	2026-10-23 17:28:49	2026-10-23 17:28:49
+2171	3	CREAR	vales_combustible	976	\N	{"numero_vale":373,"anio":2026,"lote_vale_id":6,"periodo_id":10,"entrega_policia_id":5,"usuario_id":3,"apertura_programatica_id":"6","estado":"ENTREGADO","updated_at":"2026-10-23 17:28:49","created_at":"2026-10-23 17:28:49","id":976}	127.0.0.1	Registro creado	2026-10-23 17:28:49	2026-10-23 17:28:49
+2172	3	CREAR	vales_combustible	976	\N	{"numero_vale":373,"anio":2026,"lote_vale_id":6,"periodo_id":10,"entrega_policia_id":5,"usuario_id":3,"apertura_programatica_id":"6","estado":"ENTREGADO","updated_at":"2026-10-23 17:28:49","created_at":"2026-10-23 17:28:49","id":976}	127.0.0.1	Se creó el vale de combustible N.º 373	2026-10-23 17:28:49	2026-10-23 17:28:49
+2173	3	CREAR	vales_combustible	977	\N	{"numero_vale":374,"anio":2026,"lote_vale_id":6,"periodo_id":10,"entrega_policia_id":5,"usuario_id":3,"apertura_programatica_id":"6","estado":"ENTREGADO","updated_at":"2026-10-23 17:28:49","created_at":"2026-10-23 17:28:49","id":977}	127.0.0.1	Registro creado	2026-10-23 17:28:49	2026-10-23 17:28:49
+2174	3	CREAR	vales_combustible	977	\N	{"numero_vale":374,"anio":2026,"lote_vale_id":6,"periodo_id":10,"entrega_policia_id":5,"usuario_id":3,"apertura_programatica_id":"6","estado":"ENTREGADO","updated_at":"2026-10-23 17:28:49","created_at":"2026-10-23 17:28:49","id":977}	127.0.0.1	Se creó el vale de combustible N.º 374	2026-10-23 17:28:49	2026-10-23 17:28:49
+2175	3	CREAR	vales_combustible	978	\N	{"numero_vale":375,"anio":2026,"lote_vale_id":6,"periodo_id":10,"entrega_policia_id":5,"usuario_id":3,"apertura_programatica_id":"6","estado":"ENTREGADO","updated_at":"2026-10-23 17:28:49","created_at":"2026-10-23 17:28:49","id":978}	127.0.0.1	Registro creado	2026-10-23 17:28:49	2026-10-23 17:28:49
+2176	3	CREAR	vales_combustible	978	\N	{"numero_vale":375,"anio":2026,"lote_vale_id":6,"periodo_id":10,"entrega_policia_id":5,"usuario_id":3,"apertura_programatica_id":"6","estado":"ENTREGADO","updated_at":"2026-10-23 17:28:49","created_at":"2026-10-23 17:28:49","id":978}	127.0.0.1	Se creó el vale de combustible N.º 375	2026-10-23 17:28:49	2026-10-23 17:28:49
+2177	3	CREAR	vales_combustible	979	\N	{"numero_vale":376,"anio":2026,"lote_vale_id":6,"periodo_id":10,"entrega_policia_id":5,"usuario_id":3,"apertura_programatica_id":"6","estado":"ENTREGADO","updated_at":"2026-10-23 17:28:49","created_at":"2026-10-23 17:28:49","id":979}	127.0.0.1	Registro creado	2026-10-23 17:28:49	2026-10-23 17:28:49
+2178	3	CREAR	vales_combustible	979	\N	{"numero_vale":376,"anio":2026,"lote_vale_id":6,"periodo_id":10,"entrega_policia_id":5,"usuario_id":3,"apertura_programatica_id":"6","estado":"ENTREGADO","updated_at":"2026-10-23 17:28:49","created_at":"2026-10-23 17:28:49","id":979}	127.0.0.1	Se creó el vale de combustible N.º 376	2026-10-23 17:28:49	2026-10-23 17:28:49
+2179	3	CREAR	vales_combustible	980	\N	{"numero_vale":377,"anio":2026,"lote_vale_id":6,"periodo_id":10,"entrega_policia_id":5,"usuario_id":3,"apertura_programatica_id":"6","estado":"ENTREGADO","updated_at":"2026-10-23 17:28:49","created_at":"2026-10-23 17:28:49","id":980}	127.0.0.1	Registro creado	2026-10-23 17:28:49	2026-10-23 17:28:49
+2180	3	CREAR	vales_combustible	980	\N	{"numero_vale":377,"anio":2026,"lote_vale_id":6,"periodo_id":10,"entrega_policia_id":5,"usuario_id":3,"apertura_programatica_id":"6","estado":"ENTREGADO","updated_at":"2026-10-23 17:28:49","created_at":"2026-10-23 17:28:49","id":980}	127.0.0.1	Se creó el vale de combustible N.º 377	2026-10-23 17:28:49	2026-10-23 17:28:49
+2181	3	CREAR	vales_combustible	981	\N	{"numero_vale":378,"anio":2026,"lote_vale_id":6,"periodo_id":10,"entrega_policia_id":5,"usuario_id":3,"apertura_programatica_id":"6","estado":"ENTREGADO","updated_at":"2026-10-23 17:28:49","created_at":"2026-10-23 17:28:49","id":981}	127.0.0.1	Registro creado	2026-10-23 17:28:49	2026-10-23 17:28:49
+2182	3	CREAR	vales_combustible	981	\N	{"numero_vale":378,"anio":2026,"lote_vale_id":6,"periodo_id":10,"entrega_policia_id":5,"usuario_id":3,"apertura_programatica_id":"6","estado":"ENTREGADO","updated_at":"2026-10-23 17:28:49","created_at":"2026-10-23 17:28:49","id":981}	127.0.0.1	Se creó el vale de combustible N.º 378	2026-10-23 17:28:49	2026-10-23 17:28:49
+2183	3	CREAR	vales_combustible	982	\N	{"numero_vale":379,"anio":2026,"lote_vale_id":6,"periodo_id":10,"entrega_policia_id":5,"usuario_id":3,"apertura_programatica_id":"6","estado":"ENTREGADO","updated_at":"2026-10-23 17:28:49","created_at":"2026-10-23 17:28:49","id":982}	127.0.0.1	Registro creado	2026-10-23 17:28:49	2026-10-23 17:28:49
+2184	3	CREAR	vales_combustible	982	\N	{"numero_vale":379,"anio":2026,"lote_vale_id":6,"periodo_id":10,"entrega_policia_id":5,"usuario_id":3,"apertura_programatica_id":"6","estado":"ENTREGADO","updated_at":"2026-10-23 17:28:49","created_at":"2026-10-23 17:28:49","id":982}	127.0.0.1	Se creó el vale de combustible N.º 379	2026-10-23 17:28:49	2026-10-23 17:28:49
+2185	3	CREAR	vales_combustible	983	\N	{"numero_vale":380,"anio":2026,"lote_vale_id":6,"periodo_id":10,"entrega_policia_id":5,"usuario_id":3,"apertura_programatica_id":"6","estado":"ENTREGADO","updated_at":"2026-10-23 17:28:49","created_at":"2026-10-23 17:28:49","id":983}	127.0.0.1	Registro creado	2026-10-23 17:28:49	2026-10-23 17:28:49
+2186	3	CREAR	vales_combustible	983	\N	{"numero_vale":380,"anio":2026,"lote_vale_id":6,"periodo_id":10,"entrega_policia_id":5,"usuario_id":3,"apertura_programatica_id":"6","estado":"ENTREGADO","updated_at":"2026-10-23 17:28:49","created_at":"2026-10-23 17:28:49","id":983}	127.0.0.1	Se creó el vale de combustible N.º 380	2026-10-23 17:28:49	2026-10-23 17:28:49
+2187	3	CREAR	vales_combustible	984	\N	{"numero_vale":381,"anio":2026,"lote_vale_id":6,"periodo_id":10,"entrega_policia_id":5,"usuario_id":3,"apertura_programatica_id":"6","estado":"ENTREGADO","updated_at":"2026-10-23 17:28:49","created_at":"2026-10-23 17:28:49","id":984}	127.0.0.1	Registro creado	2026-10-23 17:28:49	2026-10-23 17:28:49
+2188	3	CREAR	vales_combustible	984	\N	{"numero_vale":381,"anio":2026,"lote_vale_id":6,"periodo_id":10,"entrega_policia_id":5,"usuario_id":3,"apertura_programatica_id":"6","estado":"ENTREGADO","updated_at":"2026-10-23 17:28:49","created_at":"2026-10-23 17:28:49","id":984}	127.0.0.1	Se creó el vale de combustible N.º 381	2026-10-23 17:28:49	2026-10-23 17:28:49
+2189	3	CREAR	vales_combustible	985	\N	{"numero_vale":382,"anio":2026,"lote_vale_id":6,"periodo_id":10,"entrega_policia_id":5,"usuario_id":3,"apertura_programatica_id":"6","estado":"ENTREGADO","updated_at":"2026-10-23 17:28:49","created_at":"2026-10-23 17:28:49","id":985}	127.0.0.1	Registro creado	2026-10-23 17:28:49	2026-10-23 17:28:49
+2190	3	CREAR	vales_combustible	985	\N	{"numero_vale":382,"anio":2026,"lote_vale_id":6,"periodo_id":10,"entrega_policia_id":5,"usuario_id":3,"apertura_programatica_id":"6","estado":"ENTREGADO","updated_at":"2026-10-23 17:28:49","created_at":"2026-10-23 17:28:49","id":985}	127.0.0.1	Se creó el vale de combustible N.º 382	2026-10-23 17:28:49	2026-10-23 17:28:49
+2191	3	CREAR	vales_combustible	986	\N	{"numero_vale":383,"anio":2026,"lote_vale_id":6,"periodo_id":10,"entrega_policia_id":5,"usuario_id":3,"apertura_programatica_id":"6","estado":"ENTREGADO","updated_at":"2026-10-23 17:28:49","created_at":"2026-10-23 17:28:49","id":986}	127.0.0.1	Registro creado	2026-10-23 17:28:49	2026-10-23 17:28:49
+2192	3	CREAR	vales_combustible	986	\N	{"numero_vale":383,"anio":2026,"lote_vale_id":6,"periodo_id":10,"entrega_policia_id":5,"usuario_id":3,"apertura_programatica_id":"6","estado":"ENTREGADO","updated_at":"2026-10-23 17:28:49","created_at":"2026-10-23 17:28:49","id":986}	127.0.0.1	Se creó el vale de combustible N.º 383	2026-10-23 17:28:49	2026-10-23 17:28:49
+2193	3	CREAR	vales_combustible	987	\N	{"numero_vale":384,"anio":2026,"lote_vale_id":6,"periodo_id":10,"entrega_policia_id":5,"usuario_id":3,"apertura_programatica_id":"6","estado":"ENTREGADO","updated_at":"2026-10-23 17:28:49","created_at":"2026-10-23 17:28:49","id":987}	127.0.0.1	Registro creado	2026-10-23 17:28:49	2026-10-23 17:28:49
+2194	3	CREAR	vales_combustible	987	\N	{"numero_vale":384,"anio":2026,"lote_vale_id":6,"periodo_id":10,"entrega_policia_id":5,"usuario_id":3,"apertura_programatica_id":"6","estado":"ENTREGADO","updated_at":"2026-10-23 17:28:49","created_at":"2026-10-23 17:28:49","id":987}	127.0.0.1	Se creó el vale de combustible N.º 384	2026-10-23 17:28:49	2026-10-23 17:28:49
+2195	3	CREAR	vales_combustible	988	\N	{"numero_vale":385,"anio":2026,"lote_vale_id":6,"periodo_id":10,"entrega_policia_id":5,"usuario_id":3,"apertura_programatica_id":"6","estado":"ENTREGADO","updated_at":"2026-10-23 17:28:49","created_at":"2026-10-23 17:28:49","id":988}	127.0.0.1	Registro creado	2026-10-23 17:28:49	2026-10-23 17:28:49
+2196	3	CREAR	vales_combustible	988	\N	{"numero_vale":385,"anio":2026,"lote_vale_id":6,"periodo_id":10,"entrega_policia_id":5,"usuario_id":3,"apertura_programatica_id":"6","estado":"ENTREGADO","updated_at":"2026-10-23 17:28:49","created_at":"2026-10-23 17:28:49","id":988}	127.0.0.1	Se creó el vale de combustible N.º 385	2026-10-23 17:28:49	2026-10-23 17:28:49
+2197	3	CREAR	vales_combustible	989	\N	{"numero_vale":386,"anio":2026,"lote_vale_id":6,"periodo_id":10,"entrega_policia_id":5,"usuario_id":3,"apertura_programatica_id":"6","estado":"ENTREGADO","updated_at":"2026-10-23 17:28:49","created_at":"2026-10-23 17:28:49","id":989}	127.0.0.1	Registro creado	2026-10-23 17:28:49	2026-10-23 17:28:49
+2198	3	CREAR	vales_combustible	989	\N	{"numero_vale":386,"anio":2026,"lote_vale_id":6,"periodo_id":10,"entrega_policia_id":5,"usuario_id":3,"apertura_programatica_id":"6","estado":"ENTREGADO","updated_at":"2026-10-23 17:28:49","created_at":"2026-10-23 17:28:49","id":989}	127.0.0.1	Se creó el vale de combustible N.º 386	2026-10-23 17:28:49	2026-10-23 17:28:49
+2199	3	CREAR	vales_combustible	990	\N	{"numero_vale":387,"anio":2026,"lote_vale_id":6,"periodo_id":10,"entrega_policia_id":5,"usuario_id":3,"apertura_programatica_id":"6","estado":"ENTREGADO","updated_at":"2026-10-23 17:28:49","created_at":"2026-10-23 17:28:49","id":990}	127.0.0.1	Registro creado	2026-10-23 17:28:49	2026-10-23 17:28:49
+2200	3	CREAR	vales_combustible	990	\N	{"numero_vale":387,"anio":2026,"lote_vale_id":6,"periodo_id":10,"entrega_policia_id":5,"usuario_id":3,"apertura_programatica_id":"6","estado":"ENTREGADO","updated_at":"2026-10-23 17:28:49","created_at":"2026-10-23 17:28:49","id":990}	127.0.0.1	Se creó el vale de combustible N.º 387	2026-10-23 17:28:49	2026-10-23 17:28:49
+2201	3	CREAR	vales_combustible	991	\N	{"numero_vale":388,"anio":2026,"lote_vale_id":6,"periodo_id":10,"entrega_policia_id":5,"usuario_id":3,"apertura_programatica_id":"6","estado":"ENTREGADO","updated_at":"2026-10-23 17:28:49","created_at":"2026-10-23 17:28:49","id":991}	127.0.0.1	Registro creado	2026-10-23 17:28:49	2026-10-23 17:28:49
+2202	3	CREAR	vales_combustible	991	\N	{"numero_vale":388,"anio":2026,"lote_vale_id":6,"periodo_id":10,"entrega_policia_id":5,"usuario_id":3,"apertura_programatica_id":"6","estado":"ENTREGADO","updated_at":"2026-10-23 17:28:49","created_at":"2026-10-23 17:28:49","id":991}	127.0.0.1	Se creó el vale de combustible N.º 388	2026-10-23 17:28:49	2026-10-23 17:28:49
+2203	3	CREAR	vales_combustible	992	\N	{"numero_vale":389,"anio":2026,"lote_vale_id":6,"periodo_id":10,"entrega_policia_id":5,"usuario_id":3,"apertura_programatica_id":"6","estado":"ENTREGADO","updated_at":"2026-10-23 17:28:49","created_at":"2026-10-23 17:28:49","id":992}	127.0.0.1	Registro creado	2026-10-23 17:28:49	2026-10-23 17:28:49
+2204	3	CREAR	vales_combustible	992	\N	{"numero_vale":389,"anio":2026,"lote_vale_id":6,"periodo_id":10,"entrega_policia_id":5,"usuario_id":3,"apertura_programatica_id":"6","estado":"ENTREGADO","updated_at":"2026-10-23 17:28:49","created_at":"2026-10-23 17:28:49","id":992}	127.0.0.1	Se creó el vale de combustible N.º 389	2026-10-23 17:28:49	2026-10-23 17:28:49
+2205	3	CREAR	vales_combustible	993	\N	{"numero_vale":390,"anio":2026,"lote_vale_id":6,"periodo_id":10,"entrega_policia_id":5,"usuario_id":3,"apertura_programatica_id":"6","estado":"ENTREGADO","updated_at":"2026-10-23 17:28:49","created_at":"2026-10-23 17:28:49","id":993}	127.0.0.1	Registro creado	2026-10-23 17:28:49	2026-10-23 17:28:49
+2206	3	CREAR	vales_combustible	993	\N	{"numero_vale":390,"anio":2026,"lote_vale_id":6,"periodo_id":10,"entrega_policia_id":5,"usuario_id":3,"apertura_programatica_id":"6","estado":"ENTREGADO","updated_at":"2026-10-23 17:28:49","created_at":"2026-10-23 17:28:49","id":993}	127.0.0.1	Se creó el vale de combustible N.º 390	2026-10-23 17:28:49	2026-10-23 17:28:49
+2207	3	CREAR	vales_combustible	994	\N	{"numero_vale":391,"anio":2026,"lote_vale_id":6,"periodo_id":10,"entrega_policia_id":5,"usuario_id":3,"apertura_programatica_id":"6","estado":"ENTREGADO","updated_at":"2026-10-23 17:28:49","created_at":"2026-10-23 17:28:49","id":994}	127.0.0.1	Registro creado	2026-10-23 17:28:49	2026-10-23 17:28:49
+2208	3	CREAR	vales_combustible	994	\N	{"numero_vale":391,"anio":2026,"lote_vale_id":6,"periodo_id":10,"entrega_policia_id":5,"usuario_id":3,"apertura_programatica_id":"6","estado":"ENTREGADO","updated_at":"2026-10-23 17:28:49","created_at":"2026-10-23 17:28:49","id":994}	127.0.0.1	Se creó el vale de combustible N.º 391	2026-10-23 17:28:49	2026-10-23 17:28:49
+2209	3	CREAR	vales_combustible	995	\N	{"numero_vale":392,"anio":2026,"lote_vale_id":6,"periodo_id":10,"entrega_policia_id":5,"usuario_id":3,"apertura_programatica_id":"6","estado":"ENTREGADO","updated_at":"2026-10-23 17:28:49","created_at":"2026-10-23 17:28:49","id":995}	127.0.0.1	Registro creado	2026-10-23 17:28:49	2026-10-23 17:28:49
+2210	3	CREAR	vales_combustible	995	\N	{"numero_vale":392,"anio":2026,"lote_vale_id":6,"periodo_id":10,"entrega_policia_id":5,"usuario_id":3,"apertura_programatica_id":"6","estado":"ENTREGADO","updated_at":"2026-10-23 17:28:49","created_at":"2026-10-23 17:28:49","id":995}	127.0.0.1	Se creó el vale de combustible N.º 392	2026-10-23 17:28:49	2026-10-23 17:28:49
+2211	3	CREAR	vales_combustible	996	\N	{"numero_vale":393,"anio":2026,"lote_vale_id":6,"periodo_id":10,"entrega_policia_id":5,"usuario_id":3,"apertura_programatica_id":"6","estado":"ENTREGADO","updated_at":"2026-10-23 17:28:49","created_at":"2026-10-23 17:28:49","id":996}	127.0.0.1	Registro creado	2026-10-23 17:28:49	2026-10-23 17:28:49
+2212	3	CREAR	vales_combustible	996	\N	{"numero_vale":393,"anio":2026,"lote_vale_id":6,"periodo_id":10,"entrega_policia_id":5,"usuario_id":3,"apertura_programatica_id":"6","estado":"ENTREGADO","updated_at":"2026-10-23 17:28:49","created_at":"2026-10-23 17:28:49","id":996}	127.0.0.1	Se creó el vale de combustible N.º 393	2026-10-23 17:28:49	2026-10-23 17:28:49
+2213	3	CREAR	vales_combustible	997	\N	{"numero_vale":394,"anio":2026,"lote_vale_id":6,"periodo_id":10,"entrega_policia_id":5,"usuario_id":3,"apertura_programatica_id":"6","estado":"ENTREGADO","updated_at":"2026-10-23 17:28:49","created_at":"2026-10-23 17:28:49","id":997}	127.0.0.1	Registro creado	2026-10-23 17:28:49	2026-10-23 17:28:49
+2214	3	CREAR	vales_combustible	997	\N	{"numero_vale":394,"anio":2026,"lote_vale_id":6,"periodo_id":10,"entrega_policia_id":5,"usuario_id":3,"apertura_programatica_id":"6","estado":"ENTREGADO","updated_at":"2026-10-23 17:28:49","created_at":"2026-10-23 17:28:49","id":997}	127.0.0.1	Se creó el vale de combustible N.º 394	2026-10-23 17:28:49	2026-10-23 17:28:49
+2215	3	CREAR	vales_combustible	998	\N	{"numero_vale":395,"anio":2026,"lote_vale_id":6,"periodo_id":10,"entrega_policia_id":5,"usuario_id":3,"apertura_programatica_id":"6","estado":"ENTREGADO","updated_at":"2026-10-23 17:28:49","created_at":"2026-10-23 17:28:49","id":998}	127.0.0.1	Registro creado	2026-10-23 17:28:49	2026-10-23 17:28:49
+2216	3	CREAR	vales_combustible	998	\N	{"numero_vale":395,"anio":2026,"lote_vale_id":6,"periodo_id":10,"entrega_policia_id":5,"usuario_id":3,"apertura_programatica_id":"6","estado":"ENTREGADO","updated_at":"2026-10-23 17:28:49","created_at":"2026-10-23 17:28:49","id":998}	127.0.0.1	Se creó el vale de combustible N.º 395	2026-10-23 17:28:49	2026-10-23 17:28:49
+2217	3	CREAR	vales_combustible	999	\N	{"numero_vale":396,"anio":2026,"lote_vale_id":6,"periodo_id":10,"entrega_policia_id":5,"usuario_id":3,"apertura_programatica_id":"6","estado":"ENTREGADO","updated_at":"2026-10-23 17:28:49","created_at":"2026-10-23 17:28:49","id":999}	127.0.0.1	Registro creado	2026-10-23 17:28:49	2026-10-23 17:28:49
+2218	3	CREAR	vales_combustible	999	\N	{"numero_vale":396,"anio":2026,"lote_vale_id":6,"periodo_id":10,"entrega_policia_id":5,"usuario_id":3,"apertura_programatica_id":"6","estado":"ENTREGADO","updated_at":"2026-10-23 17:28:49","created_at":"2026-10-23 17:28:49","id":999}	127.0.0.1	Se creó el vale de combustible N.º 396	2026-10-23 17:28:49	2026-10-23 17:28:49
+2219	3	CREAR	vales_combustible	1000	\N	{"numero_vale":397,"anio":2026,"lote_vale_id":6,"periodo_id":10,"entrega_policia_id":5,"usuario_id":3,"apertura_programatica_id":"6","estado":"ENTREGADO","updated_at":"2026-10-23 17:28:49","created_at":"2026-10-23 17:28:49","id":1000}	127.0.0.1	Registro creado	2026-10-23 17:28:49	2026-10-23 17:28:49
+2220	3	CREAR	vales_combustible	1000	\N	{"numero_vale":397,"anio":2026,"lote_vale_id":6,"periodo_id":10,"entrega_policia_id":5,"usuario_id":3,"apertura_programatica_id":"6","estado":"ENTREGADO","updated_at":"2026-10-23 17:28:49","created_at":"2026-10-23 17:28:49","id":1000}	127.0.0.1	Se creó el vale de combustible N.º 397	2026-10-23 17:28:49	2026-10-23 17:28:49
+2221	3	CREAR	vales_combustible	1001	\N	{"numero_vale":398,"anio":2026,"lote_vale_id":6,"periodo_id":10,"entrega_policia_id":5,"usuario_id":3,"apertura_programatica_id":"6","estado":"ENTREGADO","updated_at":"2026-10-23 17:28:49","created_at":"2026-10-23 17:28:49","id":1001}	127.0.0.1	Registro creado	2026-10-23 17:28:49	2026-10-23 17:28:49
+2222	3	CREAR	vales_combustible	1001	\N	{"numero_vale":398,"anio":2026,"lote_vale_id":6,"periodo_id":10,"entrega_policia_id":5,"usuario_id":3,"apertura_programatica_id":"6","estado":"ENTREGADO","updated_at":"2026-10-23 17:28:49","created_at":"2026-10-23 17:28:49","id":1001}	127.0.0.1	Se creó el vale de combustible N.º 398	2026-10-23 17:28:49	2026-10-23 17:28:49
+2223	3	CREAR	vales_combustible	1002	\N	{"numero_vale":399,"anio":2026,"lote_vale_id":6,"periodo_id":10,"entrega_policia_id":5,"usuario_id":3,"apertura_programatica_id":"6","estado":"ENTREGADO","updated_at":"2026-10-23 17:28:49","created_at":"2026-10-23 17:28:49","id":1002}	127.0.0.1	Registro creado	2026-10-23 17:28:49	2026-10-23 17:28:49
+2224	3	CREAR	vales_combustible	1002	\N	{"numero_vale":399,"anio":2026,"lote_vale_id":6,"periodo_id":10,"entrega_policia_id":5,"usuario_id":3,"apertura_programatica_id":"6","estado":"ENTREGADO","updated_at":"2026-10-23 17:28:49","created_at":"2026-10-23 17:28:49","id":1002}	127.0.0.1	Se creó el vale de combustible N.º 399	2026-10-23 17:28:49	2026-10-23 17:28:49
+2225	3	CREAR	vales_combustible	1003	\N	{"numero_vale":400,"anio":2026,"lote_vale_id":6,"periodo_id":10,"entrega_policia_id":5,"usuario_id":3,"apertura_programatica_id":"6","estado":"ENTREGADO","updated_at":"2026-10-23 17:28:49","created_at":"2026-10-23 17:28:49","id":1003}	127.0.0.1	Registro creado	2026-10-23 17:28:49	2026-10-23 17:28:49
+2226	3	CREAR	vales_combustible	1003	\N	{"numero_vale":400,"anio":2026,"lote_vale_id":6,"periodo_id":10,"entrega_policia_id":5,"usuario_id":3,"apertura_programatica_id":"6","estado":"ENTREGADO","updated_at":"2026-10-23 17:28:49","created_at":"2026-10-23 17:28:49","id":1003}	127.0.0.1	Se creó el vale de combustible N.º 400	2026-10-23 17:28:49	2026-10-23 17:28:49
+2227	3	ACTUALIZAR	vales_combustible	803	{"fecha":null,"vehiculo_id":null,"apertura_programatica_id":6,"numero_factura":null,"cantidad_litros":null,"precio_unitario":null,"total":null,"kilometraje":null,"updated_at":"2026-10-23T21:28:47.000000Z","estacion_servicio_id":null,"tipo_combustible_id":null,"estado":"ENTREGADO"}	{"fecha":"2026-10-23 00:00:00","vehiculo_id":2,"apertura_programatica_id":1,"numero_factura":"123243","cantidad_litros":"2343","precio_unitario":"6","total":"14058.00","kilometraje":"2343","updated_at":"2026-10-23 17:31:16","estacion_servicio_id":"1","tipo_combustible_id":"2","estado":"UTILIZADO"}	127.0.0.1	Registro actualizado	2026-10-23 17:31:16	2026-10-23 17:31:16
+2228	3	MODIFICAR	vales_combustible	803	{"fecha":null,"vehiculo_id":null,"apertura_programatica_id":6,"numero_factura":null,"cantidad_litros":null,"precio_unitario":null,"total":null,"kilometraje":null,"estacion_servicio_id":null,"tipo_combustible_id":null,"estado":"ENTREGADO"}	{"fecha":"2026-10-23 00:00:00","vehiculo_id":2,"apertura_programatica_id":1,"numero_factura":"123243","cantidad_litros":"2343","precio_unitario":"6","total":"14058.00","kilometraje":"2343","estacion_servicio_id":"1","tipo_combustible_id":"2","estado":"UTILIZADO"}	127.0.0.1	Se modificó el vale de combustible N.º 200	2026-10-23 17:31:16	2026-10-23 17:31:16
+2229	3	ELIMINAR	lotes_vales	6	{"id":6,"numero_inicial":200,"numero_final":400,"fecha_recepcion":"2026-10-23T04:00:00.000000Z","periodo_id":10,"estado":true,"created_at":"2026-10-23T21:17:19.000000Z","updated_at":"2026-10-23T21:17:19.000000Z"}	\N	127.0.0.1	Registro eliminado	2026-10-23 18:10:33	2026-10-23 18:10:33
+2230	3	CREAR	lotes_vales	7	\N	{"numero_inicial":"2434","numero_final":"2566","fecha_recepcion":"2026-10-23 00:00:00","periodo_id":"10","estado":true,"updated_at":"2026-10-23 18:16:03","created_at":"2026-10-23 18:16:03","id":7}	127.0.0.1	Registro creado	2026-10-23 18:16:03	2026-10-23 18:16:03
+2231	3	ELIMINAR	lotes_vales	7	{"id":7,"numero_inicial":2434,"numero_final":2566,"fecha_recepcion":"2026-10-23T04:00:00.000000Z","periodo_id":10,"estado":true,"created_at":"2026-10-23T22:16:03.000000Z","updated_at":"2026-10-23T22:16:03.000000Z"}	\N	127.0.0.1	Registro eliminado	2026-10-23 18:16:14	2026-10-23 18:16:14
+2232	3	CREAR	lotes_vales	8	\N	{"numero_inicial":"200","numero_final":"300","fecha_recepcion":"2026-10-23 00:00:00","periodo_id":"10","estado":true,"updated_at":"2026-10-23 18:17:23","created_at":"2026-10-23 18:17:23","id":8}	127.0.0.1	Registro creado	2026-10-23 18:17:23	2026-10-23 18:17:23
+2233	3	CREAR	lotes_vales	9	\N	{"numero_inicial":"24343","numero_final":"32434","fecha_recepcion":"2026-10-23 00:00:00","periodo_id":"10","estado":true,"updated_at":"2026-10-23 18:24:04","created_at":"2026-10-23 18:24:04","id":9}	127.0.0.1	Registro creado	2026-10-23 18:24:04	2026-10-23 18:24:04
+2234	3	ELIMINAR	lotes_vales	9	{"id":9,"numero_inicial":24343,"numero_final":32434,"fecha_recepcion":"2026-10-23T04:00:00.000000Z","periodo_id":10,"estado":true,"created_at":"2026-10-23T22:24:04.000000Z","updated_at":"2026-10-23T22:24:04.000000Z"}	\N	127.0.0.1	Registro eliminado	2026-10-23 18:24:14	2026-10-23 18:24:14
+2235	3	ELIMINAR	lotes_vales	8	{"id":8,"numero_inicial":200,"numero_final":300,"fecha_recepcion":"2026-10-23T04:00:00.000000Z","periodo_id":10,"estado":true,"created_at":"2026-10-23T22:17:23.000000Z","updated_at":"2026-10-23T22:17:23.000000Z"}	\N	127.0.0.1	Registro eliminado	2026-10-23 18:24:18	2026-10-23 18:24:18
+2236	3	CREAR	lotes_vales	10	\N	{"numero_inicial":"200","numero_final":"300","fecha_recepcion":"2026-10-23 00:00:00","periodo_id":"10","estado":true,"updated_at":"2026-10-23 18:25:46","created_at":"2026-10-23 18:25:46","id":10}	127.0.0.1	Registro creado	2026-10-23 18:25:46	2026-10-23 18:25:46
+2237	3	CREAR	lotes_vales	11	\N	{"numero_inicial":"45556","numero_final":"435678","fecha_recepcion":"2026-10-23 00:00:00","periodo_id":"11","estado":true,"updated_at":"2026-10-23 18:32:46","created_at":"2026-10-23 18:32:46","id":11}	127.0.0.1	Registro creado	2026-10-23 18:32:46	2026-10-23 18:32:46
+2238	3	ELIMINAR	lotes_vales	10	{"id":10,"numero_inicial":200,"numero_final":300,"fecha_recepcion":"2026-10-23T04:00:00.000000Z","periodo_id":10,"estado":true,"created_at":"2026-10-23T22:25:46.000000Z","updated_at":"2026-10-23T22:25:46.000000Z"}	\N	127.0.0.1	Registro eliminado	2026-10-23 18:38:12	2026-10-23 18:38:12
+2239	3	ACTUALIZAR	lotes_vales	11	{"periodo_id":11,"updated_at":"2026-10-23T22:32:46.000000Z"}	{"periodo_id":"10","updated_at":"2026-10-23 18:40:09"}	127.0.0.1	Registro actualizado	2026-10-23 18:40:09	2026-10-23 18:40:09
+17709	3	CREAR	lotes_vales	12	\N	{"numero_inicial":"200","numero_final":"300","fecha_recepcion":"2026-10-23 00:00:00","periodo_id":"10","estado":true,"updated_at":"2026-10-23 19:00:31","created_at":"2026-10-23 19:00:31","id":12}	127.0.0.1	Registro creado	2026-10-23 19:00:31	2026-10-23 19:00:31
+17711	3	CREAR	lotes_vales	13	\N	{"numero_inicial":"2273","numero_final":"2472","fecha_recepcion":"2026-10-24 00:00:00","periodo_id":"10","estado":true,"updated_at":"2026-10-24 01:33:28","created_at":"2026-10-24 01:33:28","id":13}	127.0.0.1	Registro creado	2026-10-24 01:33:28	2026-10-24 01:33:28
+17713	3	CREAR	vales_combustible	189040	\N	{"serie_vale_id":1,"numero_vale":2273,"anio":2026,"fecha":"2026-10-24 00:00:00","vehiculo_id":"5","apertura_programatica_id":2,"kilometraje":"2134","observacion":null,"usuario_id":3,"estado":"EMITIDO","updated_at":"2026-10-24 08:55:32","created_at":"2026-10-24 08:55:32","id":189040}	127.0.0.1	Registro creado	2026-10-24 08:55:32	2026-10-24 08:55:32
+17714	3	CREAR	vales_combustible	189040	\N	{"serie_vale_id":1,"numero_vale":2273,"anio":2026,"fecha":"2026-10-24 00:00:00","vehiculo_id":"5","apertura_programatica_id":2,"kilometraje":"2134","observacion":null,"usuario_id":3,"estado":"EMITIDO","updated_at":"2026-10-24 08:55:32","created_at":"2026-10-24 08:55:32","id":189040}	127.0.0.1	Se creó el vale de combustible N.º 2273	2026-10-24 08:55:32	2026-10-24 08:55:32
+17722	3	ACTUALIZAR	vehiculos	3	{"industria":null,"marca":null,"color":null,"updated_at":"2026-10-22T16:20:11.000000Z"}	{"industria":"JAPONESA","marca":"NISSAN","color":"BLANCO","updated_at":"2026-10-24 12:02:46"}	127.0.0.1	Registro actualizado	2026-10-24 12:02:46	2026-10-24 12:02:46
+17723	3	ACTUALIZAR	vehiculos	4	{"industria":null,"marca":null,"color":null,"updated_at":"2026-10-22T16:20:11.000000Z"}	{"industria":"JAPONESA","marca":"NISSAN","color":"ROJO","updated_at":"2026-10-24 12:03:24"}	127.0.0.1	Registro actualizado	2026-10-24 12:03:24	2026-10-24 12:03:24
+17724	3	ACTUALIZAR	vehiculos	5	{"industria":null,"marca":null,"color":null,"updated_at":"2026-10-22T16:20:11.000000Z"}	{"industria":"JAPONESA","marca":"TOYOTA","color":"PLOMO","updated_at":"2026-10-24 12:04:09"}	127.0.0.1	Registro actualizado	2026-10-24 12:04:09	2026-10-24 12:04:09
+17725	3	ACTUALIZAR	vehiculos	6	{"industria":null,"marca":null,"color":null,"updated_at":"2026-10-22T16:20:11.000000Z"}	{"industria":"JAPONESA","marca":"TOYOTA","color":"CAFE PLOMO","updated_at":"2026-10-24 12:05:39"}	127.0.0.1	Registro actualizado	2026-10-24 12:05:39	2026-10-24 12:05:39
+17726	3	ACTUALIZAR	vehiculos	7	{"industria":null,"marca":null,"color":null,"updated_at":"2026-10-22T16:20:11.000000Z"}	{"industria":"JAPONESA","marca":"TOYOTA","color":"BLANCO","updated_at":"2026-10-24 12:06:12"}	127.0.0.1	Registro actualizado	2026-10-24 12:06:12	2026-10-24 12:06:12
+17727	3	ACTUALIZAR	vehiculos	8	{"industria":null,"marca":null,"color":null,"updated_at":"2026-10-22T16:20:11.000000Z"}	{"industria":"JAPONESA","marca":"TOYOTA","color":"BLANCO","updated_at":"2026-10-24 20:38:31"}	127.0.0.1	Registro actualizado	2026-10-24 20:38:31	2026-10-24 20:38:31
+17728	3	ACTUALIZAR	vehiculos	9	{"industria":null,"marca":null,"color":null,"updated_at":"2026-10-22T16:20:11.000000Z"}	{"industria":"JAPONESA","marca":"TOYOTA","color":"GRIS","updated_at":"2026-10-24 20:39:28"}	127.0.0.1	Registro actualizado	2026-10-24 20:39:28	2026-10-24 20:39:28
+17729	3	ACTUALIZAR	vehiculos	10	{"industria":null,"marca":null,"color":null,"updated_at":"2026-10-22T16:20:11.000000Z"}	{"industria":"JAPONESA","marca":"NISSAN","color":"DORADA","updated_at":"2026-10-24 20:40:14"}	127.0.0.1	Registro actualizado	2026-10-24 20:40:14	2026-10-24 20:40:14
+17730	3	ACTUALIZAR	vehiculos	11	{"industria":null,"marca":null,"color":null,"updated_at":"2026-10-22T16:20:11.000000Z"}	{"industria":"JAPONESA","marca":"NISSAN","color":"AZUL","updated_at":"2026-10-24 20:41:40"}	127.0.0.1	Registro actualizado	2026-10-24 20:41:40	2026-10-24 20:41:40
+17731	3	ACTUALIZAR	vehiculos	12	{"industria":null,"marca":null,"color":null,"updated_at":"2026-10-22T16:20:11.000000Z"}	{"industria":"JAPONESA","marca":"NISSAN","color":"AZUL","updated_at":"2026-10-24 20:44:11"}	127.0.0.1	Registro actualizado	2026-10-24 20:44:11	2026-10-24 20:44:11
+17732	3	ACTUALIZAR	vehiculos	13	{"industria":null,"marca":null,"color":null,"updated_at":"2026-10-22T16:20:11.000000Z"}	{"industria":"JAPONESA","marca":"NISSAN","color":"GUINDA","updated_at":"2026-10-24 20:44:49"}	127.0.0.1	Registro actualizado	2026-10-24 20:44:49	2026-10-24 20:44:49
+17733	3	ACTUALIZAR	vehiculos	14	{"industria":null,"marca":null,"color":null,"updated_at":"2026-10-22T16:20:11.000000Z"}	{"industria":"JAPONESA","marca":"NISSAN","color":"AZUL","updated_at":"2026-10-24 20:45:22"}	127.0.0.1	Registro actualizado	2026-10-24 20:45:23	2026-10-24 20:45:23
+17734	3	ACTUALIZAR	vehiculos	15	{"industria":null,"marca":null,"color":null,"updated_at":"2026-10-22T16:20:11.000000Z"}	{"industria":"JAPONESA","marca":"TOYOTA","color":"AZUL","updated_at":"2026-10-24 20:45:52"}	127.0.0.1	Registro actualizado	2026-10-24 20:45:52	2026-10-24 20:45:52
+17735	3	ACTUALIZAR	vehiculos	16	{"industria":null,"marca":null,"color":null,"updated_at":"2026-10-22T16:20:11.000000Z"}	{"industria":"JAPONESA","marca":"TOYOTA","color":"BLANCO","updated_at":"2026-10-24 20:46:20"}	127.0.0.1	Registro actualizado	2026-10-24 20:46:20	2026-10-24 20:46:20
+17736	3	ACTUALIZAR	vehiculos	17	{"industria":null,"marca":null,"color":null,"updated_at":"2026-10-22T16:20:11.000000Z"}	{"industria":"JAPONESA","marca":"TOYOTA","color":"PLATA META","updated_at":"2026-10-24 20:46:53"}	127.0.0.1	Registro actualizado	2026-10-24 20:46:53	2026-10-24 20:46:53
+17737	3	ACTUALIZAR	vehiculos	18	{"industria":null,"marca":null,"color":null,"updated_at":"2026-10-22T16:20:12.000000Z"}	{"industria":"JAPONESA","marca":"NISSAN","color":"BLANCO","updated_at":"2026-10-24 20:47:26"}	127.0.0.1	Registro actualizado	2026-10-24 20:47:26	2026-10-24 20:47:26
+17738	3	ACTUALIZAR	vehiculos	19	{"industria":null,"marca":null,"color":null,"updated_at":"2026-10-22T16:20:12.000000Z"}	{"industria":"JAPONESA","marca":"NISSAN","color":"AZUL","updated_at":"2026-10-24 20:48:09"}	127.0.0.1	Registro actualizado	2026-10-24 20:48:09	2026-10-24 20:48:09
+17739	3	ACTUALIZAR	vehiculos	20	{"industria":null,"marca":null,"color":null,"updated_at":"2026-10-22T16:20:12.000000Z"}	{"industria":"JAPONESA","marca":"NISSAN","color":"AZUL","updated_at":"2026-10-24 20:48:39"}	127.0.0.1	Registro actualizado	2026-10-24 20:48:39	2026-10-24 20:48:39
+17740	3	ACTUALIZAR	vehiculos	21	{"industria":null,"marca":null,"color":null,"updated_at":"2026-10-22T16:20:12.000000Z"}	{"industria":"JAPONESA","marca":"TOYOTA","color":"BLANCO","updated_at":"2026-10-24 20:49:05"}	127.0.0.1	Registro actualizado	2026-10-24 20:49:05	2026-10-24 20:49:05
+17741	3	ACTUALIZAR	vehiculos	22	{"industria":null,"marca":null,"color":null,"updated_at":"2026-10-22T16:20:12.000000Z"}	{"industria":"JAPONESA","marca":"TOYOTA","color":"ROJO","updated_at":"2026-10-24 20:49:34"}	127.0.0.1	Registro actualizado	2026-10-24 20:49:34	2026-10-24 20:49:34
+17742	3	ACTUALIZAR	vehiculos	23	{"industria":null,"marca":null,"color":null,"updated_at":"2026-10-22T16:20:12.000000Z"}	{"industria":"JAPONESA","marca":"NISSAN","color":"BLANCO","updated_at":"2026-10-24 20:50:05"}	127.0.0.1	Registro actualizado	2026-10-24 20:50:05	2026-10-24 20:50:05
+17743	3	ACTUALIZAR	vehiculos	24	{"industria":null,"marca":null,"color":null,"updated_at":"2026-10-22T16:20:12.000000Z"}	{"industria":"JAPONESA","marca":"NISSAN","color":"BLANCO","updated_at":"2026-10-24 20:50:29"}	127.0.0.1	Registro actualizado	2026-10-24 20:50:29	2026-10-24 20:50:29
+17744	3	ACTUALIZAR	vehiculos	25	{"industria":null,"marca":null,"color":null,"updated_at":"2026-10-22T16:20:12.000000Z"}	{"industria":"JAPONESA","marca":"GREAT WALL","color":"BLANCO","updated_at":"2026-10-24 20:50:57"}	127.0.0.1	Registro actualizado	2026-10-24 20:50:57	2026-10-24 20:50:57
+17745	3	ACTUALIZAR	vehiculos	26	{"industria":null,"marca":null,"color":null,"updated_at":"2026-10-22T16:20:12.000000Z"}	{"industria":"CHINA","marca":"GREAT WALL","color":"BLANCO","updated_at":"2026-10-24 20:51:23"}	127.0.0.1	Registro actualizado	2026-10-24 20:51:23	2026-10-24 20:51:23
+17746	3	ACTUALIZAR	vehiculos	27	{"industria":null,"marca":null,"color":null,"updated_at":"2026-10-22T16:20:12.000000Z"}	{"industria":"MEXICANA","marca":"NISSAN","color":"BLANCO","updated_at":"2026-10-24 20:52:01"}	127.0.0.1	Registro actualizado	2026-10-24 20:52:01	2026-10-24 20:52:01
+17747	3	ACTUALIZAR	vehiculos	28	{"industria":null,"marca":null,"color":null,"updated_at":"2026-10-22T16:20:12.000000Z"}	{"industria":"TAILANDIA","marca":"TOYOTA","color":"PLATA METAL","updated_at":"2026-10-24 20:52:42"}	127.0.0.1	Registro actualizado	2026-10-24 20:52:42	2026-10-24 20:52:42
+17749	3	ACTUALIZAR	vehiculos	29	{"industria":null,"marca":null,"color":null,"updated_at":"2026-10-22T16:20:12.000000Z"}	{"industria":"MEXICANA","marca":"TOYOTA","color":"PLATA METAL","updated_at":"2026-10-24 20:54:29"}	127.0.0.1	Registro actualizado	2026-10-24 20:54:29	2026-10-24 20:54:29
+17750	3	ACTUALIZAR	vehiculos	30	{"industria":null,"marca":null,"color":null,"updated_at":"2026-10-22T16:20:12.000000Z"}	{"industria":"TAILANDIA","marca":"TOYOTA","color":"PLATA METAL","updated_at":"2026-10-24 20:55:00"}	127.0.0.1	Registro actualizado	2026-10-24 20:55:00	2026-10-24 20:55:00
+17751	3	ACTUALIZAR	vehiculos	31	{"industria":null,"marca":null,"color":null,"updated_at":"2026-10-22T16:20:12.000000Z"}	{"industria":"TAILANDIA","marca":"TOYOTA","color":"PLATA METAL","updated_at":"2026-10-24 20:55:31"}	127.0.0.1	Registro actualizado	2026-10-24 20:55:31	2026-10-24 20:55:31
+17752	3	ACTUALIZAR	vehiculos	32	{"industria":null,"marca":null,"color":null,"updated_at":"2026-10-22T16:20:12.000000Z"}	{"industria":"JAPONESA","marca":"TOYOTA","color":"NEGRO","updated_at":"2026-10-24 20:55:55"}	127.0.0.1	Registro actualizado	2026-10-24 20:55:55	2026-10-24 20:55:55
+17753	3	ACTUALIZAR	vehiculos	33	{"industria":null,"marca":null,"color":null,"updated_at":"2026-10-22T16:20:12.000000Z"}	{"industria":"JAPONESA","marca":"TOYOTA","color":"ROJO","updated_at":"2026-10-24 20:56:27"}	127.0.0.1	Registro actualizado	2026-10-24 20:56:27	2026-10-24 20:56:27
+17754	3	ACTUALIZAR	vehiculos	34	{"industria":null,"marca":null,"color":null,"updated_at":"2026-10-22T16:20:12.000000Z"}	{"industria":"JAPONESA","marca":"TOYOTA","color":"PLATEADO","updated_at":"2026-10-24 20:57:09"}	127.0.0.1	Registro actualizado	2026-10-24 20:57:09	2026-10-24 20:57:09
+17755	3	ACTUALIZAR	vehiculos	35	{"industria":null,"marca":null,"color":null,"updated_at":"2026-10-22T16:20:12.000000Z"}	{"industria":"JAPONESA","marca":"TOYOTA","color":"BLANCO","updated_at":"2026-10-24 20:57:43"}	127.0.0.1	Registro actualizado	2026-10-24 20:57:43	2026-10-24 20:57:43
+17756	3	ACTUALIZAR	vehiculos	36	{"industria":null,"marca":null,"color":null,"updated_at":"2026-10-22T16:20:12.000000Z"}	{"industria":"JAPONESA","marca":"SUZUKI","color":"PLATEADO","updated_at":"2026-10-24 20:59:09"}	127.0.0.1	Registro actualizado	2026-10-24 20:59:09	2026-10-24 20:59:09
+17757	3	ACTUALIZAR	vehiculos	37	{"industria":null,"marca":null,"color":null,"updated_at":"2026-10-22T16:20:12.000000Z"}	{"industria":"JAPONESA","marca":"SUZUKI","color":"AZUL","updated_at":"2026-10-24 20:59:44"}	127.0.0.1	Registro actualizado	2026-10-24 20:59:45	2026-10-24 20:59:45
+17758	3	ACTUALIZAR	vehiculos	38	{"tipo":"FURGONETA (CARRY)","industria":null,"marca":null,"color":null,"updated_at":"2026-10-22T16:20:12.000000Z"}	{"tipo":"FURGONETA","industria":"JAPONESA","marca":"SUZUKI","color":"BLANCO","updated_at":"2026-10-24 21:00:35"}	127.0.0.1	Registro actualizado	2026-10-24 21:00:35	2026-10-24 21:00:35
+17759	3	ACTUALIZAR	vehiculos	39	{"industria":null,"marca":null,"color":null,"updated_at":"2026-10-22T16:20:12.000000Z"}	{"industria":"JAPONESA","marca":"HONDA","color":"ROJO","updated_at":"2026-10-24 21:01:40"}	127.0.0.1	Registro actualizado	2026-10-24 21:01:40	2026-10-24 21:01:40
+17760	3	ACTUALIZAR	vehiculos	40	{"industria":null,"marca":null,"color":null,"updated_at":"2026-10-22T16:20:12.000000Z"}	{"industria":"JAPONESA","marca":"HONDA","color":"NEGRO","updated_at":"2026-10-24 21:02:19"}	127.0.0.1	Registro actualizado	2026-10-24 21:02:19	2026-10-24 21:02:19
+17761	3	ACTUALIZAR	vehiculos	41	{"industria":null,"marca":null,"color":null,"updated_at":"2026-10-22T16:20:12.000000Z"}	{"industria":"JAPONESA","marca":"HONDA","color":"NEGRO","updated_at":"2026-10-24 21:02:43"}	127.0.0.1	Registro actualizado	2026-10-24 21:02:43	2026-10-24 21:02:43
+17762	3	ACTUALIZAR	vehiculos	42	{"industria":null,"marca":null,"color":null,"updated_at":"2026-10-22T16:20:12.000000Z"}	{"industria":"JAPONESA","marca":"ROJO","color":"HONDA","updated_at":"2026-10-24 21:03:17"}	127.0.0.1	Registro actualizado	2026-10-24 21:03:17	2026-10-24 21:03:17
+17763	3	ACTUALIZAR	vehiculos	43	{"industria":null,"marca":null,"color":null,"updated_at":"2026-10-22T16:20:12.000000Z"}	{"industria":"JAPONESA","marca":"HONDA","color":"BLANCO","updated_at":"2026-10-24 21:03:47"}	127.0.0.1	Registro actualizado	2026-10-24 21:03:47	2026-10-24 21:03:47
+17764	3	ACTUALIZAR	vehiculos	44	{"industria":null,"marca":null,"color":null,"updated_at":"2026-10-22T16:20:12.000000Z"}	{"industria":"JAPONESA","marca":"HONDA","color":"ROJO","updated_at":"2026-10-24 21:04:17"}	127.0.0.1	Registro actualizado	2026-10-24 21:04:17	2026-10-24 21:04:17
+17765	3	ACTUALIZAR	vehiculos	45	{"industria":null,"marca":null,"color":null,"updated_at":"2026-10-22T16:20:12.000000Z"}	{"industria":"JAPONESA","marca":"HONDA","color":"BLANCO","updated_at":"2026-10-24 21:04:45"}	127.0.0.1	Registro actualizado	2026-10-24 21:04:45	2026-10-24 21:04:45
+17766	3	ACTUALIZAR	vehiculos	46	{"industria":null,"marca":null,"color":null,"updated_at":"2026-10-22T16:20:12.000000Z"}	{"industria":"JAPONESA","marca":"HONDA","color":"BLANCO","updated_at":"2026-10-24 21:05:29"}	127.0.0.1	Registro actualizado	2026-10-24 21:05:29	2026-10-24 21:05:29
+17767	3	ACTUALIZAR	vehiculos	48	{"industria":null,"marca":null,"color":null,"updated_at":"2026-10-22T16:20:12.000000Z"}	{"industria":"JAPONESA","marca":"HONDA","color":"ROJO","updated_at":"2026-10-24 21:05:59"}	127.0.0.1	Registro actualizado	2026-10-24 21:05:59	2026-10-24 21:05:59
+17768	3	ACTUALIZAR	vehiculos	47	{"industria":null,"marca":null,"color":null,"updated_at":"2026-10-22T16:20:12.000000Z"}	{"industria":"JAPONESA","marca":"HONDA","color":"AZUL","updated_at":"2026-10-24 21:06:26"}	127.0.0.1	Registro actualizado	2026-10-24 21:06:26	2026-10-24 21:06:26
+17769	3	ACTUALIZAR	vehiculos	49	{"industria":null,"marca":null,"color":null,"updated_at":"2026-10-22T16:20:12.000000Z"}	{"industria":"JAPONESA","marca":"HONDA","color":"ROJO","updated_at":"2026-10-24 21:07:21"}	127.0.0.1	Registro actualizado	2026-10-24 21:07:21	2026-10-24 21:07:21
+17770	3	ACTUALIZAR	vehiculos	50	{"industria":null,"marca":null,"color":null,"updated_at":"2026-10-22T16:20:12.000000Z"}	{"industria":"JAPONESA","marca":"HONDA","color":"ROJO","updated_at":"2026-10-24 21:07:55"}	127.0.0.1	Registro actualizado	2026-10-24 21:07:55	2026-10-24 21:07:55
+17771	3	ACTUALIZAR	vehiculos	51	{"industria":null,"marca":null,"color":null,"updated_at":"2026-10-22T16:20:12.000000Z"}	{"industria":"JAPONESA","marca":"HONDA","color":"ROJO","updated_at":"2026-10-24 21:08:30"}	127.0.0.1	Registro actualizado	2026-10-24 21:08:30	2026-10-24 21:08:30
+17772	3	ACTUALIZAR	vehiculos	52	{"industria":null,"marca":null,"color":null,"updated_at":"2026-10-22T16:20:12.000000Z"}	{"industria":"JAPONESA","marca":"HONDA","color":"ROJO","updated_at":"2026-10-24 21:09:03"}	127.0.0.1	Registro actualizado	2026-10-24 21:09:03	2026-10-24 21:09:03
+17773	3	ACTUALIZAR	vehiculos	53	{"industria":null,"marca":null,"color":null,"updated_at":"2026-10-22T16:20:12.000000Z"}	{"industria":"JAPONESA","marca":"HONDA","color":"ROJO","updated_at":"2026-10-24 21:09:32"}	127.0.0.1	Registro actualizado	2026-10-24 21:09:32	2026-10-24 21:09:32
+17774	3	ACTUALIZAR	vehiculos	54	{"industria":null,"marca":null,"color":null,"updated_at":"2026-10-22T16:20:12.000000Z"}	{"industria":"JAPONESA","marca":"HONDA","color":"ROJO","updated_at":"2026-10-24 21:09:58"}	127.0.0.1	Registro actualizado	2026-10-24 21:09:58	2026-10-24 21:09:58
+17775	3	ACTUALIZAR	vehiculos	55	{"industria":null,"marca":null,"color":null,"updated_at":"2026-10-22T16:20:12.000000Z"}	{"industria":"JAPONESA","marca":"HONDA","color":"ROJO","updated_at":"2026-10-24 21:10:41"}	127.0.0.1	Registro actualizado	2026-10-24 21:10:41	2026-10-24 21:10:41
+17776	3	ACTUALIZAR	vehiculos	56	{"industria":null,"marca":null,"color":null,"updated_at":"2026-10-22T16:20:12.000000Z"}	{"industria":"JAPONESA","marca":"HONDA","color":"ROJO","updated_at":"2026-10-24 21:11:19"}	127.0.0.1	Registro actualizado	2026-10-24 21:11:19	2026-10-24 21:11:19
+17777	3	ACTUALIZAR	vehiculos	57	{"industria":null,"marca":null,"color":null,"updated_at":"2026-10-22T16:20:12.000000Z"}	{"industria":"JAPONESA","marca":"HONDA","color":"BLANCO","updated_at":"2026-10-24 21:11:52"}	127.0.0.1	Registro actualizado	2026-10-24 21:11:52	2026-10-24 21:11:52
+17778	3	ACTUALIZAR	vehiculos	58	{"industria":null,"marca":null,"color":null,"updated_at":"2026-10-22T16:20:12.000000Z"}	{"industria":"JAPONESA","marca":"HONDA","color":"BLANCO","updated_at":"2026-10-24 21:12:30"}	127.0.0.1	Registro actualizado	2026-10-24 21:12:30	2026-10-24 21:12:30
+17779	3	ACTUALIZAR	vehiculos	59	{"industria":null,"marca":null,"color":null,"updated_at":"2026-10-22T16:20:12.000000Z"}	{"industria":"JAPONESA","marca":"HONDA","color":"ROJO","updated_at":"2026-10-24 21:12:57"}	127.0.0.1	Registro actualizado	2026-10-24 21:12:57	2026-10-24 21:12:57
+17780	3	ACTUALIZAR	vehiculos	60	{"industria":null,"marca":null,"color":null,"updated_at":"2026-10-22T16:20:12.000000Z"}	{"industria":"JAPONESA","marca":"HONDA","color":"ROJO","updated_at":"2026-10-24 21:13:25"}	127.0.0.1	Registro actualizado	2026-10-24 21:13:25	2026-10-24 21:13:25
+17781	3	ACTUALIZAR	vehiculos	61	{"industria":null,"marca":null,"color":null,"updated_at":"2026-10-22T16:20:12.000000Z"}	{"industria":"JAPONESA","marca":"HONDA","color":"ROJA","updated_at":"2026-10-24 21:13:55"}	127.0.0.1	Registro actualizado	2026-10-24 21:13:55	2026-10-24 21:13:55
+17782	3	ACTUALIZAR	vehiculos	62	{"industria":null,"marca":null,"color":null,"updated_at":"2026-10-22T16:20:12.000000Z"}	{"industria":"JAPONESA","marca":"HONDA","color":"ROJO","updated_at":"2026-10-24 21:14:20"}	127.0.0.1	Registro actualizado	2026-10-24 21:14:20	2026-10-24 21:14:20
+17783	3	ACTUALIZAR	vehiculos	63	{"industria":null,"marca":null,"color":null,"updated_at":"2026-10-22T16:20:12.000000Z"}	{"industria":"JAPONESA","marca":"HONDA","color":"ROJO","updated_at":"2026-10-24 21:15:10"}	127.0.0.1	Registro actualizado	2026-10-24 21:15:10	2026-10-24 21:15:10
+17784	3	ACTUALIZAR	vehiculos	64	{"industria":null,"marca":null,"color":null,"updated_at":"2026-10-22T16:20:12.000000Z"}	{"industria":"JAPONESA","marca":"HONDA","color":"ROJO","updated_at":"2026-10-24 21:15:34"}	127.0.0.1	Registro actualizado	2026-10-24 21:15:34	2026-10-24 21:15:34
+17785	3	ACTUALIZAR	vehiculos	65	{"industria":null,"marca":null,"color":null,"updated_at":"2026-10-22T16:20:12.000000Z"}	{"industria":"JAPONESA","marca":"HONDA","color":"NEGRO","updated_at":"2026-10-24 21:16:06"}	127.0.0.1	Registro actualizado	2026-10-24 21:16:06	2026-10-24 21:16:06
+17786	3	ACTUALIZAR	vehiculos	66	{"industria":null,"marca":null,"color":null,"updated_at":"2026-10-22T16:20:12.000000Z"}	{"industria":"JAPONESA","marca":"HONDA","color":"NEGRO","updated_at":"2026-10-24 21:16:38"}	127.0.0.1	Registro actualizado	2026-10-24 21:16:38	2026-10-24 21:16:38
+17787	3	ACTUALIZAR	vehiculos	67	{"industria":null,"marca":null,"color":null,"updated_at":"2026-10-22T16:20:12.000000Z"}	{"industria":"JAPONESA","marca":"HONDA","color":"NEGRO","updated_at":"2026-10-24 21:17:09"}	127.0.0.1	Registro actualizado	2026-10-24 21:17:09	2026-10-24 21:17:09
+17788	3	ACTUALIZAR	vehiculos	68	{"industria":null,"marca":null,"color":null,"updated_at":"2026-10-22T16:20:12.000000Z"}	{"industria":"JAPONESA","marca":"HIMALAYA","color":"ROJO","updated_at":"2026-10-24 21:17:37"}	127.0.0.1	Registro actualizado	2026-10-24 21:17:37	2026-10-24 21:17:37
+17789	3	ACTUALIZAR	vehiculos	69	{"industria":null,"marca":null,"color":null,"updated_at":"2026-10-22T16:20:12.000000Z"}	{"industria":"JAPONESA","marca":"HONDA","color":"ROJO","updated_at":"2026-10-24 21:18:15"}	127.0.0.1	Registro actualizado	2026-10-24 21:18:15	2026-10-24 21:18:15
+17790	3	ACTUALIZAR	vehiculos	70	{"industria":null,"marca":null,"color":null,"updated_at":"2026-10-22T16:20:12.000000Z"}	{"industria":"JAPONESA","marca":"HONDA","color":"ROJO","updated_at":"2026-10-24 21:18:40"}	127.0.0.1	Registro actualizado	2026-10-24 21:18:40	2026-10-24 21:18:40
+17791	3	ACTUALIZAR	vehiculos	71	{"industria":null,"marca":null,"color":null,"updated_at":"2026-10-22T16:20:12.000000Z"}	{"industria":"JAPONESA","marca":"HONDA","color":"BLANCO","updated_at":"2026-10-24 21:19:04"}	127.0.0.1	Registro actualizado	2026-10-24 21:19:04	2026-10-24 21:19:04
+17792	3	ACTUALIZAR	vehiculos	72	{"industria":null,"marca":null,"color":null,"updated_at":"2026-10-22T16:20:12.000000Z"}	{"industria":"JAPONESA","marca":"HONDA","color":"BLANCO","updated_at":"2026-10-24 21:20:13"}	127.0.0.1	Registro actualizado	2026-10-24 21:20:13	2026-10-24 21:20:13
+17793	3	ACTUALIZAR	vehiculos	73	{"industria":null,"marca":null,"color":null,"updated_at":"2026-10-22T16:20:12.000000Z"}	{"industria":"JAPONESA","marca":"HONDA","color":"BLANCO","updated_at":"2026-10-24 21:20:39"}	127.0.0.1	Registro actualizado	2026-10-24 21:20:39	2026-10-24 21:20:39
+17794	3	ACTUALIZAR	vehiculos	74	{"industria":null,"marca":null,"color":null,"updated_at":"2026-10-22T16:20:12.000000Z"}	{"industria":"JAPONESA","marca":"HONDA","color":"BLANCO","updated_at":"2026-10-24 21:21:07"}	127.0.0.1	Registro actualizado	2026-10-24 21:21:07	2026-10-24 21:21:07
+17795	3	ACTUALIZAR	vehiculos	75	{"industria":null,"marca":null,"color":null,"updated_at":"2026-10-22T16:20:12.000000Z"}	{"industria":"JAPONESA","marca":"HONDA","color":"NEGRO","updated_at":"2026-10-24 21:21:32"}	127.0.0.1	Registro actualizado	2026-10-24 21:21:32	2026-10-24 21:21:32
+17796	3	ACTUALIZAR	vehiculos	76	{"industria":null,"marca":null,"color":null,"updated_at":"2026-10-22T16:20:12.000000Z"}	{"industria":"JAPONESA","marca":"HONDA","color":"AZUL","updated_at":"2026-10-24 21:21:57"}	127.0.0.1	Registro actualizado	2026-10-24 21:21:57	2026-10-24 21:21:57
+17797	3	ACTUALIZAR	vehiculos	77	{"industria":null,"marca":null,"color":null,"updated_at":"2026-10-22T16:20:12.000000Z"}	{"industria":"JAPONESA","marca":"TOYOTA","color":"PLOMO","updated_at":"2026-10-24 21:22:24"}	127.0.0.1	Registro actualizado	2026-10-24 21:22:24	2026-10-24 21:22:24
+17798	3	ACTUALIZAR	vehiculos	78	{"industria":null,"marca":null,"color":null,"updated_at":"2026-10-22T16:20:12.000000Z"}	{"industria":"JAPONESA","marca":"TOYOTA","color":"NEGRO","updated_at":"2026-10-24 21:22:49"}	127.0.0.1	Registro actualizado	2026-10-24 21:22:49	2026-10-24 21:22:49
+17799	3	ACTUALIZAR	vehiculos	79	{"industria":null,"marca":null,"color":null,"updated_at":"2026-10-22T16:20:12.000000Z"}	{"industria":"JAPONESA","marca":"TOYOTA","color":"DORADO","updated_at":"2026-10-24 21:23:27"}	127.0.0.1	Registro actualizado	2026-10-24 21:23:27	2026-10-24 21:23:27
+17800	3	ACTUALIZAR	vehiculos	80	{"industria":null,"marca":null,"color":null,"updated_at":"2026-10-22T16:20:12.000000Z"}	{"industria":"JAPONESA","marca":"TOYOTA","color":"PLOMO","updated_at":"2026-10-24 21:23:51"}	127.0.0.1	Registro actualizado	2026-10-24 21:23:51	2026-10-24 21:23:51
+17801	3	ACTUALIZAR	vehiculos	81	{"industria":null,"marca":null,"color":null,"updated_at":"2026-10-22T16:20:12.000000Z"}	{"industria":"JAPONESA","marca":"TOYOTA","color":"VERDE","updated_at":"2026-10-24 21:24:21"}	127.0.0.1	Registro actualizado	2026-10-24 21:24:21	2026-10-24 21:24:21
+17802	3	ACTUALIZAR	vehiculos	82	{"industria":null,"marca":null,"color":null,"updated_at":"2026-10-22T16:20:12.000000Z"}	{"industria":"CHINA","marca":"FOTON","color":"PLOMO","updated_at":"2026-10-24 21:24:55"}	127.0.0.1	Registro actualizado	2026-10-24 21:24:55	2026-10-24 21:24:55
+17803	3	ACTUALIZAR	vehiculos	83	{"industria":null,"marca":null,"color":null,"updated_at":"2026-10-22T16:20:12.000000Z"}	{"industria":"CHINA","marca":"FOTON","color":"PLOMO","updated_at":"2026-10-24 21:25:33"}	127.0.0.1	Registro actualizado	2026-10-24 21:25:33	2026-10-24 21:25:33
+17804	3	ACTUALIZAR	vehiculos	84	{"industria":null,"marca":null,"color":null,"updated_at":"2026-10-22T16:20:12.000000Z"}	{"industria":"JAPONESA","marca":"MITSUBISHI","color":"PERLA","updated_at":"2026-10-24 21:26:19"}	127.0.0.1	Registro actualizado	2026-10-24 21:26:19	2026-10-24 21:26:19
+17805	3	ACTUALIZAR	vehiculos	85	{"industria":null,"marca":null,"color":null,"updated_at":"2026-10-22T16:20:12.000000Z"}	{"industria":"COREANA","marca":"KIA","color":"BLANCO","updated_at":"2026-10-24 21:26:56"}	127.0.0.1	Registro actualizado	2026-10-24 21:26:56	2026-10-24 21:26:56
+17806	3	ACTUALIZAR	vehiculos	86	{"industria":null,"marca":null,"color":null,"updated_at":"2026-10-22T16:20:12.000000Z"}	{"industria":"COREANA","marca":"KIA","color":"PLATEADO","updated_at":"2026-10-24 21:27:28"}	127.0.0.1	Registro actualizado	2026-10-24 21:27:28	2026-10-24 21:27:28
+17807	3	ACTUALIZAR	vehiculos	87	{"industria":null,"marca":null,"color":null,"updated_at":"2026-10-22T16:20:12.000000Z"}	{"industria":"JAPONESA","marca":"TOYOTA","color":"PLOMO","updated_at":"2026-10-24 21:28:17"}	127.0.0.1	Registro actualizado	2026-10-24 21:28:17	2026-10-24 21:28:17
+17808	3	ACTUALIZAR	vehiculos	88	{"industria":null,"marca":null,"color":null,"updated_at":"2026-10-22T16:20:12.000000Z"}	{"industria":"COREANA","marca":"KIA","color":"PLATEADO","updated_at":"2026-10-24 21:28:49"}	127.0.0.1	Registro actualizado	2026-10-24 21:28:49	2026-10-24 21:28:49
+17809	3	ACTUALIZAR	vehiculos	89	{"industria":null,"marca":null,"color":null,"updated_at":"2026-10-22T16:20:12.000000Z"}	{"industria":"JAPONESA","marca":"TOYOTA","color":"PLOMO","updated_at":"2026-10-24 21:29:39"}	127.0.0.1	Registro actualizado	2026-10-24 21:29:39	2026-10-24 21:29:39
+17810	3	ACTUALIZAR	vehiculos	90	{"industria":null,"marca":null,"color":null,"updated_at":"2026-10-22T16:20:12.000000Z"}	{"industria":"AMERICANA","marca":"TOYOTA","color":"PLOMO","updated_at":"2026-10-24 21:30:17"}	127.0.0.1	Registro actualizado	2026-10-24 21:30:17	2026-10-24 21:30:17
+17811	3	ACTUALIZAR	vehiculos	91	{"industria":null,"marca":null,"color":null,"updated_at":"2026-10-22T16:20:12.000000Z"}	{"industria":"COREA","marca":"KIA","color":"ROJO","updated_at":"2026-10-24 21:31:13"}	127.0.0.1	Registro actualizado	2026-10-24 21:31:13	2026-10-24 21:31:13
+17812	3	ACTUALIZAR	vehiculos	92	{"industria":null,"marca":null,"color":null,"updated_at":"2026-10-22T16:20:12.000000Z"}	{"industria":"JAPONESA","marca":"TOYOTA","color":"ROJO","updated_at":"2026-10-24 21:33:21"}	127.0.0.1	Registro actualizado	2026-10-24 21:33:21	2026-10-24 21:33:21
+17813	3	ACTUALIZAR	vehiculos	93	{"industria":null,"marca":null,"color":null,"updated_at":"2026-10-22T16:20:12.000000Z"}	{"industria":"JAPONESA","marca":"HONDA","color":"ROJO","updated_at":"2026-10-24 21:36:26"}	127.0.0.1	Registro actualizado	2026-10-24 21:36:26	2026-10-24 21:36:26
+17814	3	ACTUALIZAR	vehiculos	94	{"industria":null,"marca":null,"color":null,"updated_at":"2026-10-22T16:20:12.000000Z"}	{"industria":"","marca":"TOYOTA","color":"BLANCO","updated_at":"2026-10-24 21:37:39"}	127.0.0.1	Registro actualizado	2026-10-24 21:37:39	2026-10-24 21:37:39
+17815	3	ACTUALIZAR	vehiculos	95	{"industria":null,"marca":null,"color":null,"updated_at":"2026-10-22T16:20:12.000000Z"}	{"industria":"","marca":"NISSAN","color":"BLANCO","updated_at":"2026-10-24 21:38:05"}	127.0.0.1	Registro actualizado	2026-10-24 21:38:05	2026-10-24 21:38:05
+17816	3	ACTUALIZAR	vehiculos	96	{"industria":null,"marca":null,"color":null,"updated_at":"2026-10-22T16:20:12.000000Z"}	{"industria":"","marca":"NISSAN","color":"BLANCO","updated_at":"2026-10-24 21:38:50"}	127.0.0.1	Registro actualizado	2026-10-24 21:38:50	2026-10-24 21:38:50
+17817	3	ACTUALIZAR	vehiculos	97	{"industria":null,"marca":null,"color":null,"updated_at":"2026-10-22T16:20:12.000000Z"}	{"industria":"","marca":"NISSAN","color":"BLANCO","updated_at":"2026-10-24 21:39:33"}	127.0.0.1	Registro actualizado	2026-10-24 21:39:33	2026-10-24 21:39:33
+17818	3	ACTUALIZAR	vehiculos	98	{"industria":null,"marca":null,"color":null,"updated_at":"2026-10-22T16:20:12.000000Z"}	{"industria":"","marca":"NISSAN","color":"BLANCO","updated_at":"2026-10-24 21:40:02"}	127.0.0.1	Registro actualizado	2026-10-24 21:40:02	2026-10-24 21:40:02
+17819	3	ACTUALIZAR	vehiculos	99	{"industria":null,"marca":null,"color":null,"updated_at":"2026-10-22T16:20:12.000000Z"}	{"industria":"","marca":"NISSAN","color":"BLANCO","updated_at":"2026-10-24 21:40:33"}	127.0.0.1	Registro actualizado	2026-10-24 21:40:33	2026-10-24 21:40:33
+17820	3	ACTUALIZAR	vehiculos	100	{"industria":null,"marca":null,"color":null,"updated_at":"2026-10-22T16:20:12.000000Z"}	{"industria":"","marca":"NISSAN","color":"BLANCO","updated_at":"2026-10-24 21:41:05"}	127.0.0.1	Registro actualizado	2026-10-24 21:41:05	2026-10-24 21:41:05
+17821	3	ACTUALIZAR	vehiculos	101	{"industria":null,"marca":null,"color":null,"updated_at":"2026-10-22T16:20:12.000000Z"}	{"industria":"","marca":"NISSAN","color":"BLANCO","updated_at":"2026-10-24 21:41:27"}	127.0.0.1	Registro actualizado	2026-10-24 21:41:27	2026-10-24 21:41:27
+17822	3	ACTUALIZAR	vehiculos	102	{"industria":null,"marca":null,"color":null,"updated_at":"2026-10-22T16:20:12.000000Z"}	{"industria":"","marca":"NISSAN","color":"BLANCO","updated_at":"2026-10-24 21:42:16"}	127.0.0.1	Registro actualizado	2026-10-24 21:42:16	2026-10-24 21:42:16
+17823	3	ACTUALIZAR	vehiculos	103	{"industria":null,"marca":null,"color":null,"updated_at":"2026-10-22T16:20:12.000000Z"}	{"industria":"","marca":"NISSAN","color":"BLANCO","updated_at":"2026-10-24 21:42:36"}	127.0.0.1	Registro actualizado	2026-10-24 21:42:36	2026-10-24 21:42:36
+17824	3	ACTUALIZAR	vehiculos	104	{"industria":null,"marca":null,"color":null,"updated_at":"2026-10-22T16:20:12.000000Z"}	{"industria":"","marca":"NISSAN","color":"BLANCO","updated_at":"2026-10-24 21:43:11"}	127.0.0.1	Registro actualizado	2026-10-24 21:43:11	2026-10-24 21:43:11
+17825	3	ACTUALIZAR	vehiculos	105	{"industria":null,"marca":null,"color":null,"updated_at":"2026-10-22T16:20:12.000000Z"}	{"industria":"","marca":"TOYOTA","color":"BLANCO","updated_at":"2026-10-24 21:43:51"}	127.0.0.1	Registro actualizado	2026-10-24 21:43:51	2026-10-24 21:43:51
+17826	3	ACTUALIZAR	vehiculos	106	{"industria":null,"marca":null,"color":null,"updated_at":"2026-10-22T16:20:12.000000Z"}	{"industria":"","marca":"TOYOTA","color":"BLANCO","updated_at":"2026-10-24 21:44:20"}	127.0.0.1	Registro actualizado	2026-10-24 21:44:20	2026-10-24 21:44:20
+17827	3	ACTUALIZAR	vehiculos	107	{"industria":null,"marca":null,"color":null,"updated_at":"2026-10-22T16:20:12.000000Z"}	{"industria":"","marca":"TOYOTA","color":"BLANCO","updated_at":"2026-10-24 21:44:45"}	127.0.0.1	Registro actualizado	2026-10-24 21:44:45	2026-10-24 21:44:45
+17828	3	ACTUALIZAR	vehiculos	108	{"industria":null,"marca":null,"color":null,"updated_at":"2026-10-22T16:20:12.000000Z"}	{"industria":"","marca":"TOYOTA","color":"BLANCO","updated_at":"2026-10-24 21:45:06"}	127.0.0.1	Registro actualizado	2026-10-24 21:45:06	2026-10-24 21:45:06
+17829	3	ACTUALIZAR	vehiculos	109	{"industria":null,"marca":null,"color":null,"updated_at":"2026-10-22T16:20:12.000000Z"}	{"industria":"","marca":"TOYOTA","color":"BLANCO","updated_at":"2026-10-24 21:45:38"}	127.0.0.1	Registro actualizado	2026-10-24 21:45:38	2026-10-24 21:45:38
+17830	3	ACTUALIZAR	vehiculos	110	{"industria":null,"marca":null,"color":null,"updated_at":"2026-10-22T16:20:12.000000Z"}	{"industria":"","marca":"TOYOTA","color":"BLANCO","updated_at":"2026-10-24 21:46:05"}	127.0.0.1	Registro actualizado	2026-10-24 21:46:05	2026-10-24 21:46:05
+17831	3	ACTUALIZAR	vehiculos	111	{"industria":null,"marca":null,"color":null,"updated_at":"2026-10-22T16:20:12.000000Z"}	{"industria":"","marca":"KIA","color":"BLANCO","updated_at":"2026-10-24 21:46:28"}	127.0.0.1	Registro actualizado	2026-10-24 21:46:28	2026-10-24 21:46:28
+17832	3	ACTUALIZAR	vehiculos	112	{"industria":null,"marca":null,"color":null,"updated_at":"2026-10-22T16:20:12.000000Z"}	{"industria":"","marca":"TOYOTA","color":"BLANCO","updated_at":"2026-10-24 21:46:52"}	127.0.0.1	Registro actualizado	2026-10-24 21:46:52	2026-10-24 21:46:52
+17833	3	ACTUALIZAR	vehiculos	113	{"industria":null,"marca":null,"color":null,"updated_at":"2026-10-22T16:20:12.000000Z"}	{"industria":"","marca":"TOYOTA","color":"BLANCO","updated_at":"2026-10-24 21:47:26"}	127.0.0.1	Registro actualizado	2026-10-24 21:47:26	2026-10-24 21:47:26
+17834	3	ACTUALIZAR	vehiculos	114	{"industria":null,"marca":null,"color":null,"updated_at":"2026-10-22T16:20:12.000000Z"}	{"industria":"","marca":"TOYOTA","color":"BLANCO","updated_at":"2026-10-24 21:47:48"}	127.0.0.1	Registro actualizado	2026-10-24 21:47:48	2026-10-24 21:47:48
+17835	3	ACTUALIZAR	vehiculos	115	{"industria":null,"marca":null,"color":null,"updated_at":"2026-10-22T16:20:12.000000Z"}	{"industria":"JAPONESA","marca":"HONDA","color":"BLANCO","updated_at":"2026-10-24 21:48:40"}	127.0.0.1	Registro actualizado	2026-10-24 21:48:40	2026-10-24 21:48:40
+17836	3	ACTUALIZAR	vehiculos	116	{"industria":null,"marca":null,"color":null,"updated_at":"2026-10-22T16:20:12.000000Z"}	{"industria":"JAPONESA","marca":"HONDA","color":"ROJO","updated_at":"2026-10-24 21:49:04"}	127.0.0.1	Registro actualizado	2026-10-24 21:49:04	2026-10-24 21:49:04
+17837	3	ACTUALIZAR	vehiculos	117	{"industria":null,"marca":null,"color":null,"updated_at":"2026-10-22T16:20:12.000000Z"}	{"industria":"JAPONESA","marca":"HONDA","color":"ROJO","updated_at":"2026-10-24 21:49:35"}	127.0.0.1	Registro actualizado	2026-10-24 21:49:35	2026-10-24 21:49:35
+17838	3	ACTUALIZAR	vehiculos	118	{"industria":null,"marca":null,"color":null,"updated_at":"2026-10-22T16:20:12.000000Z"}	{"industria":"JAPONESA","marca":"HONDA","color":"ROJO","updated_at":"2026-10-24 21:50:53"}	127.0.0.1	Registro actualizado	2026-10-24 21:50:53	2026-10-24 21:50:53
+17839	3	ACTUALIZAR	vehiculos	119	{"industria":null,"marca":null,"color":null,"updated_at":"2026-10-22T16:20:12.000000Z"}	{"industria":"JAPONESA","marca":"HONDA","color":"BLANCO","updated_at":"2026-10-24 21:51:26"}	127.0.0.1	Registro actualizado	2026-10-24 21:51:26	2026-10-24 21:51:26
+17840	3	ACTUALIZAR	vehiculos	120	{"industria":null,"marca":null,"color":null,"updated_at":"2026-10-22T16:20:12.000000Z"}	{"industria":"JAPONESA","marca":"HONDA","color":"BLANCO","updated_at":"2026-10-24 21:51:52"}	127.0.0.1	Registro actualizado	2026-10-24 21:51:52	2026-10-24 21:51:52
+17841	3	ACTUALIZAR	vehiculos	121	{"industria":null,"marca":null,"color":null,"updated_at":"2026-10-22T16:20:12.000000Z"}	{"industria":"JAPONESA","marca":"HONDA","color":"BLANCO","updated_at":"2026-10-24 21:52:16"}	127.0.0.1	Registro actualizado	2026-10-24 21:52:16	2026-10-24 21:52:16
+17842	3	ACTUALIZAR	vehiculos	122	{"industria":null,"marca":null,"color":null,"updated_at":"2026-10-22T16:20:12.000000Z"}	{"industria":"JAPONESA","marca":"HONDA","color":"BLANCO","updated_at":"2026-10-24 21:52:42"}	127.0.0.1	Registro actualizado	2026-10-24 21:52:42	2026-10-24 21:52:42
+17843	3	ACTUALIZAR	vehiculos	123	{"industria":null,"marca":null,"color":null,"updated_at":"2026-10-22T16:20:12.000000Z"}	{"industria":"JAPONESA","marca":"HONDA","color":"BLANCO","updated_at":"2026-10-24 21:53:04"}	127.0.0.1	Registro actualizado	2026-10-24 21:53:04	2026-10-24 21:53:04
+17844	3	ACTUALIZAR	vehiculos	124	{"industria":null,"marca":null,"color":null,"updated_at":"2026-10-22T16:20:12.000000Z"}	{"industria":"JAPONESA","marca":"HONDA","color":"ROJO","updated_at":"2026-10-24 21:53:35"}	127.0.0.1	Registro actualizado	2026-10-24 21:53:35	2026-10-24 21:53:35
+17845	3	ACTUALIZAR	vehiculos	125	{"industria":null,"marca":null,"color":null,"updated_at":"2026-10-22T16:20:12.000000Z"}	{"industria":"JAPONESA","marca":"HONDA","color":"BLANCO","updated_at":"2026-10-24 21:54:01"}	127.0.0.1	Registro actualizado	2026-10-24 21:54:01	2026-10-24 21:54:01
+17846	3	ACTUALIZAR	vehiculos	126	{"industria":null,"marca":null,"color":null,"updated_at":"2026-10-22T16:20:12.000000Z"}	{"industria":"JAPONESA","marca":"HONDA","color":"BLANCO","updated_at":"2026-10-24 21:54:23"}	127.0.0.1	Registro actualizado	2026-10-24 21:54:23	2026-10-24 21:54:23
+17847	3	ACTUALIZAR	vehiculos	127	{"industria":null,"marca":null,"color":null,"updated_at":"2026-10-22T16:20:12.000000Z"}	{"industria":"JAPONESA","marca":"HONDA","color":"BLANCO","updated_at":"2026-10-24 21:54:45"}	127.0.0.1	Registro actualizado	2026-10-24 21:54:45	2026-10-24 21:54:45
+17848	3	ACTUALIZAR	vehiculos	128	{"industria":null,"marca":null,"color":null,"updated_at":"2026-10-22T16:20:12.000000Z"}	{"industria":"JAPONESA","marca":"HONDA","color":"BLANCO","updated_at":"2026-10-24 21:55:07"}	127.0.0.1	Registro actualizado	2026-10-24 21:55:07	2026-10-24 21:55:07
+17849	3	ACTUALIZAR	vehiculos	129	{"industria":null,"marca":null,"color":null,"updated_at":"2026-10-22T16:20:12.000000Z"}	{"industria":"JAPONESA","marca":"HONDA","color":"BLANCO","updated_at":"2026-10-24 21:55:34"}	127.0.0.1	Registro actualizado	2026-10-24 21:55:34	2026-10-24 21:55:34
+17850	3	ACTUALIZAR	vehiculos	130	{"industria":null,"marca":null,"color":null,"updated_at":"2026-10-22T16:20:12.000000Z"}	{"industria":"JAPONESA","marca":"HONDA","color":"BLANCO","updated_at":"2026-10-24 21:55:58"}	127.0.0.1	Registro actualizado	2026-10-24 21:55:58	2026-10-24 21:55:58
+17851	3	ACTUALIZAR	vehiculos	131	{"industria":null,"marca":null,"color":null,"updated_at":"2026-10-22T16:20:12.000000Z"}	{"industria":"JAPONESA","marca":"HONDA","color":"BLANCO","updated_at":"2026-10-24 21:56:31"}	127.0.0.1	Registro actualizado	2026-10-24 21:56:31	2026-10-24 21:56:31
+17852	3	ACTUALIZAR	vehiculos	132	{"industria":null,"marca":null,"color":null,"updated_at":"2026-10-22T16:20:12.000000Z"}	{"industria":"JAPONESA","marca":"HONDA","color":"NEGRO","updated_at":"2026-10-24 21:57:10"}	127.0.0.1	Registro actualizado	2026-10-24 21:57:10	2026-10-24 21:57:10
+17853	3	ACTUALIZAR	vehiculos	133	{"industria":null,"marca":null,"color":null,"updated_at":"2026-10-22T16:20:12.000000Z"}	{"industria":"JAPONESA","marca":"HONDA","color":"NEGRO","updated_at":"2026-10-24 21:57:34"}	127.0.0.1	Registro actualizado	2026-10-24 21:57:34	2026-10-24 21:57:34
+17854	3	ACTUALIZAR	vehiculos	134	{"industria":null,"marca":null,"color":null,"updated_at":"2026-10-22T16:20:12.000000Z"}	{"industria":"JAPONESA","marca":"HONDA","color":"NEGRO","updated_at":"2026-10-24 21:58:18"}	127.0.0.1	Registro actualizado	2026-10-24 21:58:18	2026-10-24 21:58:18
+17855	3	ACTUALIZAR	vehiculos	135	{"industria":null,"marca":null,"color":null,"updated_at":"2026-10-22T16:20:12.000000Z"}	{"industria":"JAPONESA","marca":"HONDA","color":"NEGRO","updated_at":"2026-10-24 21:58:41"}	127.0.0.1	Registro actualizado	2026-10-24 21:58:41	2026-10-24 21:58:41
+17856	3	ACTUALIZAR	vehiculos	136	{"industria":null,"marca":null,"color":null,"updated_at":"2026-10-22T16:20:12.000000Z"}	{"industria":"JAPONESA","marca":"HONDA","color":"BLANCO","updated_at":"2026-10-24 22:01:41"}	127.0.0.1	Registro actualizado	2026-10-24 22:01:41	2026-10-24 22:01:41
+17857	3	ACTUALIZAR	vehiculos	137	{"industria":null,"marca":null,"color":null,"updated_at":"2026-10-22T16:20:12.000000Z"}	{"industria":"JAPONESA","marca":"HONDA","color":"BLANCO","updated_at":"2026-10-24 22:02:05"}	127.0.0.1	Registro actualizado	2026-10-24 22:02:05	2026-10-24 22:02:05
+17858	3	ACTUALIZAR	vehiculos	138	{"industria":null,"marca":null,"color":null,"updated_at":"2026-10-22T16:20:12.000000Z"}	{"industria":"JAPONESA","marca":"HONDA","color":"BLANCO","updated_at":"2026-10-24 22:02:56"}	127.0.0.1	Registro actualizado	2026-10-24 22:02:56	2026-10-24 22:02:56
+17859	3	ACTUALIZAR	vehiculos	139	{"industria":null,"marca":null,"color":null,"updated_at":"2026-10-22T16:20:12.000000Z"}	{"industria":"JAPONESA","marca":"HONDA","color":"BLANCO","updated_at":"2026-10-24 22:03:27"}	127.0.0.1	Registro actualizado	2026-10-24 22:03:27	2026-10-24 22:03:27
+17860	3	ACTUALIZAR	vehiculos	140	{"industria":null,"marca":null,"color":null,"updated_at":"2026-10-22T16:20:12.000000Z"}	{"industria":"JAPONESA","marca":"HONDA","color":"BLANCO","updated_at":"2026-10-24 22:03:48"}	127.0.0.1	Registro actualizado	2026-10-24 22:03:48	2026-10-24 22:03:48
+17861	3	ACTUALIZAR	vehiculos	141	{"industria":null,"marca":null,"color":null,"updated_at":"2026-10-22T16:20:12.000000Z"}	{"industria":"JAPONESA","marca":"HONDA","color":"BLANCO","updated_at":"2026-10-24 22:04:15"}	127.0.0.1	Registro actualizado	2026-10-24 22:04:15	2026-10-24 22:04:15
+17862	3	ACTUALIZAR	vehiculos	142	{"industria":null,"marca":null,"color":null,"updated_at":"2026-10-22T16:20:12.000000Z"}	{"industria":"JAPONESA","marca":"NISSAN","color":"BLANCO","updated_at":"2026-10-24 22:04:51"}	127.0.0.1	Registro actualizado	2026-10-24 22:04:51	2026-10-24 22:04:51
+17863	3	ACTUALIZAR	vehiculos	143	{"tipo":"VAGONETA POLICIAL","industria":null,"marca":null,"color":null,"updated_at":"2026-10-22T16:20:12.000000Z"}	{"tipo":"VAGONETA","industria":"JAPONESA","marca":"TOYOTA","color":"BLANCO","updated_at":"2026-10-24 22:05:44"}	127.0.0.1	Registro actualizado	2026-10-24 22:05:44	2026-10-24 22:05:44
+17864	3	ELIMINAR	lotes_vales	14	{"id":14,"numero_inicial":1,"numero_final":10,"fecha_recepcion":"2026-10-24T04:00:00.000000Z","periodo_id":10,"estado":true,"created_at":"2026-10-24T15:08:18.000000Z","updated_at":"2026-10-24T15:08:18.000000Z","serie_vale_id":2}	\N	127.0.0.1	Registro eliminado	2026-10-24 22:15:46	2026-10-24 22:15:46
+17865	3	CREAR	lotes_vales	15	\N	{"numero_inicial":"2070","numero_final":"2269","fecha_recepcion":"2026-10-24 00:00:00","periodo_id":"10","estado":true,"serie_vale_id":2,"updated_at":"2026-10-24 22:20:31","created_at":"2026-10-24 22:20:31","id":15}	127.0.0.1	Registro creado	2026-10-24 22:20:31	2026-10-24 22:20:31
+17866	3	ACTUALIZAR	vales_combustible	189052	{"fecha":null,"vehiculo_id":null,"apertura_programatica_id":4,"numero_factura":null,"cantidad_litros":null,"precio_unitario":null,"total":null,"kilometraje":null,"updated_at":"2026-10-25T02:32:40.000000Z","estacion_servicio_id":null,"tipo_combustible_id":null,"estado":"ENTREGADO"}	{"fecha":"2026-10-24 00:00:00","vehiculo_id":4,"apertura_programatica_id":1,"numero_factura":"123213","cantidad_litros":"55","precio_unitario":"8","total":"440.00","kilometraje":"2134","updated_at":"2026-10-24 22:41:46","estacion_servicio_id":"2","tipo_combustible_id":"2","estado":"UTILIZADO"}	127.0.0.1	Registro actualizado	2026-10-24 22:41:46	2026-10-24 22:41:46
+17867	3	MODIFICAR	vales_combustible	189052	{"fecha":null,"vehiculo_id":null,"apertura_programatica_id":4,"numero_factura":null,"cantidad_litros":null,"precio_unitario":null,"total":null,"kilometraje":null,"estacion_servicio_id":null,"tipo_combustible_id":null,"estado":"ENTREGADO"}	{"fecha":"2026-10-24 00:00:00","vehiculo_id":4,"apertura_programatica_id":1,"numero_factura":"123213","cantidad_litros":"55","precio_unitario":"8","total":"440.00","kilometraje":"2134","estacion_servicio_id":"2","tipo_combustible_id":"2","estado":"UTILIZADO"}	127.0.0.1	Se modificó el vale de combustible N.º 2070	2026-10-24 22:41:46	2026-10-24 22:41:46
+17868	3	ELIMINAR	lotes_vales	15	{"id":15,"numero_inicial":2070,"numero_final":2269,"fecha_recepcion":"2026-10-24T04:00:00.000000Z","periodo_id":10,"estado":true,"created_at":"2026-10-25T02:20:31.000000Z","updated_at":"2026-10-25T02:20:31.000000Z","serie_vale_id":2}	\N	127.0.0.1	Registro eliminado	2026-10-24 22:46:43	2026-10-24 22:46:43
+17869	3	CREAR	lotes_vales	16	\N	{"numero_inicial":"2270","numero_final":"2469","fecha_recepcion":"2026-10-24 00:00:00","periodo_id":"10","estado":true,"serie_vale_id":2,"updated_at":"2026-10-24 22:51:06","created_at":"2026-10-24 22:51:06","id":16}	127.0.0.1	Registro creado	2026-10-24 22:51:06	2026-10-24 22:51:06
+17870	3	ACTUALIZAR	vales_combustible	801	{"precio_unitario":"8.0000","total":"2752.00","updated_at":"2026-10-22T17:43:17.000000Z"}	{"precio_unitario":"6.9","total":"2373.60","updated_at":"2026-10-25 08:22:34"}	127.0.0.1	Registro actualizado	2026-10-25 08:22:34	2026-10-25 08:22:34
+17871	3	MODIFICAR	vales_combustible	801	{"precio_unitario":"8.0000","total":"2752.00"}	{"precio_unitario":"6.9","total":"2373.60"}	127.0.0.1	Se modificó el vale de combustible N.º 2271	2026-10-25 08:22:34	2026-10-25 08:22:34
+17874	3	ACTUALIZAR	usuarios	4	{"correo":"katerin@gmail.com","contrasena":"[PROTEGIDO]","updated_at":"2026-10-23T16:59:19.000000Z"}	{"correo":"auxiliar@gmail.com","contrasena":"[PROTEGIDO]","updated_at":"2026-10-25 09:49:33"}	127.0.0.1	Registro actualizado	2026-10-25 09:49:33	2026-10-25 09:49:33
+17875	3	ACTUALIZAR	usuarios	3	{"correo":"maytezurita2019@gmail.com","contrasena":"[PROTEGIDO]","updated_at":"2026-10-23T16:49:47.000000Z"}	{"correo":"admin@gmail.com","contrasena":"[PROTEGIDO]","updated_at":"2026-10-25 09:51:48"}	127.0.0.1	Registro actualizado	2026-10-25 09:51:48	2026-10-25 09:51:48
 \.
 
 
@@ -1511,7 +2122,7 @@ COPY public.auditorias (id, usuario_id, accion, tabla, registro_id, datos_anteri
 --
 
 COPY public.entregas_policia (id, lote_vale_id, contrato, dependencia, recibido_por, fecha_entrega, cantidad, numero_inicial, numero_final, solicitud_token, usuario_id, created_at, updated_at) FROM stdin;
-4	3	356	Comando Regional de Policía de Sacaba	comandante Luis Gomez	2026-10-22	200	2071	2270	bed24515-37e7-4d83-8e71-3dc8785fce1f	3	2026-10-22 12:56:37	2026-10-22 12:56:37
+13	16	CD-02/2026	Comando Regional de Policía de Sacaba	comandante Luis Gomez	2026-10-24	200	2270	2469	7ffa0e60-8457-42bc-903f-c945c93e026f	3	2026-10-24 22:52:48	2026-10-24 22:52:48
 \.
 
 
@@ -1539,8 +2150,8 @@ COPY public.fuentes_financiamiento (id, codigo, nombre, estado, created_at, upda
 -- Data for Name: lotes_vales; Type: TABLE DATA; Schema: public; Owner: postgres
 --
 
-COPY public.lotes_vales (id, numero_inicial, numero_final, fecha_recepcion, periodo_id, estado, created_at, updated_at) FROM stdin;
-3	2071	2270	2026-10-22	10	t	2026-10-22 12:48:18	2026-10-22 12:48:18
+COPY public.lotes_vales (id, numero_inicial, numero_final, fecha_recepcion, periodo_id, estado, created_at, updated_at, serie_vale_id) FROM stdin;
+16	2270	2469	2026-10-24	10	t	2026-10-24 22:51:06	2026-10-24 22:51:06	2
 \.
 
 
@@ -1584,6 +2195,8 @@ COPY public.migrations (id, migration, batch) FROM stdin;
 33	2026_10_21_091329_agregar_apertura_programatica_id_a_vehiculos	20
 34	2026_10_21_175821_create_parte_diarios_table	21
 35	2026_10_22_112207_cambiar_kilometraje_a_texto_en_vales_combustible	22
+36	2026_10_22_200019_agregar_telefono_a_usuarios_table	23
+37	2026_10_24_101527_agregar_serie_vale_id_a_lotes_vales	24
 \.
 
 
@@ -1650,7 +2263,8 @@ COPY public.roles (id, nombre, descripcion, estado, created_at, updated_at) FROM
 --
 
 COPY public.series_vales (id, nombre, numero_inicial, ultimo_numero, estado, motivo, created_at, updated_at) FROM stdin;
-1	SERIE GENERAL SIGECOM	1	2272	t	Continuación de numeración histórica. Último vale anterior: 000200.	2026-10-22 12:38:41	2026-10-22 13:02:14
+1	SERIE GENERAL SIGECOM	1	2274	f	Continuación de numeración histórica. Último vale anterior: 000200.	2026-10-22 12:38:41	2026-10-24 11:08:18
+2	Serie iniciada 24/10/2026 11:08	1	2469	t	Nueva serie iniciada manualmente desde el registro de un lote de vales.	2026-10-24 11:08:18	2026-10-24 22:52:48
 \.
 
 
@@ -1659,6 +2273,9 @@ COPY public.series_vales (id, nombre, numero_inicial, ultimo_numero, estado, mot
 --
 
 COPY public.solicitudes_contrasena (id, usuario_id, estado, fecha_atencion, atendido_por, ip_solicitud, created_at, updated_at) FROM stdin;
+1	4	atendida	2026-10-23 12:52:02	3	127.0.0.1	2026-10-23 12:50:34	2026-10-23 12:52:02
+2	4	atendida	2026-10-23 12:59:19	3	127.0.0.1	2026-10-23 12:57:58	2026-10-23 12:59:19
+3	4	pendiente	\N	\N	127.0.0.1	2026-10-23 13:01:23	2026-10-23 13:01:23
 \.
 
 
@@ -1692,10 +2309,9 @@ COPY public.unidades (id, nombre, sigla, tipo, descripcion, estado, created_at, 
 -- Data for Name: usuarios; Type: TABLE DATA; Schema: public; Owner: postgres
 --
 
-COPY public.usuarios (id, nombre, apellido, ci, correo, contrasena, rol_id, estado, remember_token, created_at, updated_at) FROM stdin;
-10	katerin	zuritaa	1234567	katerin16@gmail.com	$2y$12$SpUsdJWA3doX2OizXIhxveNvPMRqxq0K7XkwOpNV.XQ0GDmHPZbpK	2	t	\N	2026-10-16 15:54:27	2026-10-16 16:52:05
-4	Katerin	Zrita	123456	katerin@gmail.com	$2y$12$.tr0Ek/5LJT2xy5GJAxHMen9B7EmLgFQj2qeiG/S9jMmluG8jOUim	2	t	n7ZIjyiC1sHvJbapQFaEJPCZApLvsANqe3HuziBWcDtO5wISLT0C3Fqklr1b	2026-09-18 05:42:12	2026-10-16 16:52:13
-3	mayte	zurita	67890	mayte@gmail.com	$2y$12$ixiRUHJDq/DwzrVG39GgJeWSj3.YVv8WOvSaQMwYQFYb3kQmWtgAq	1	t	oahRYg9p2KmwxAjN6bZ4ppdP4l4YZ5fhPas0WNqqOVKG5fjoVgD6e1NwzGds	2026-09-17 04:00:07	2026-09-17 04:00:07
+COPY public.usuarios (id, nombre, apellido, correo, contrasena, rol_id, estado, remember_token, created_at, updated_at, telefono) FROM stdin;
+4	Katerin	Zrita	auxiliar@gmail.com	$2y$12$KsesEYKpZbG0dPL8XlD/iOUMwunf4SjDiCFUszPo7qravsejd6nT2	2	t	31Jk3t2EiqzdSdX1a8OIwREmqTHOSnSqCTZd04dDbi8hejyLEqwqsJ476en5	2026-09-18 05:42:12	2026-10-25 09:49:33	234343543
+3	mayte	zurita	admin@gmail.com	$2y$12$5N8aLyFtJu7trUnQg0ulGukFrRZzsYaDSG.UQcx6EM4c9c4T7EsK.	1	t	TrYOlcDXlPornCrAAOCr8a1ULMwnuRTVP0aOC2soYD0Uu9oMJiK5poLRfA4h	2026-09-17 04:00:07	2026-10-25 09:51:48	1324324
 \.
 
 
@@ -1704,208 +2320,208 @@ COPY public.usuarios (id, nombre, apellido, ci, correo, contrasena, rol_id, esta
 --
 
 COPY public.vales_combustible (id, numero_vale, fecha, lote_vale_id, vehiculo_id, apertura_programatica_id, usuario_id, numero_factura, cantidad_litros, precio_unitario, total, kilometraje, observacion, created_at, updated_at, estacion_servicio_id, tipo_combustible_id, periodo_id, estado, motivo_anulacion, fecha_anulacion, documento_respaldo, anio, entrega_policia_id, serie_vale_id) FROM stdin;
-601	2071	\N	3	\N	9	3	\N	\N	\N	\N	\N	\N	2026-10-22 12:56:37	2026-10-22 12:56:37	\N	\N	10	ENTREGADO	\N	\N	\N	2026	4	\N
-602	2072	\N	3	\N	9	3	\N	\N	\N	\N	\N	\N	2026-10-22 12:56:37	2026-10-22 12:56:37	\N	\N	10	ENTREGADO	\N	\N	\N	2026	4	\N
-603	2073	\N	3	\N	9	3	\N	\N	\N	\N	\N	\N	2026-10-22 12:56:37	2026-10-22 12:56:37	\N	\N	10	ENTREGADO	\N	\N	\N	2026	4	\N
-604	2074	\N	3	\N	9	3	\N	\N	\N	\N	\N	\N	2026-10-22 12:56:37	2026-10-22 12:56:37	\N	\N	10	ENTREGADO	\N	\N	\N	2026	4	\N
-605	2075	\N	3	\N	9	3	\N	\N	\N	\N	\N	\N	2026-10-22 12:56:37	2026-10-22 12:56:37	\N	\N	10	ENTREGADO	\N	\N	\N	2026	4	\N
-606	2076	\N	3	\N	9	3	\N	\N	\N	\N	\N	\N	2026-10-22 12:56:37	2026-10-22 12:56:37	\N	\N	10	ENTREGADO	\N	\N	\N	2026	4	\N
-607	2077	\N	3	\N	9	3	\N	\N	\N	\N	\N	\N	2026-10-22 12:56:37	2026-10-22 12:56:37	\N	\N	10	ENTREGADO	\N	\N	\N	2026	4	\N
-608	2078	\N	3	\N	9	3	\N	\N	\N	\N	\N	\N	2026-10-22 12:56:37	2026-10-22 12:56:37	\N	\N	10	ENTREGADO	\N	\N	\N	2026	4	\N
-609	2079	\N	3	\N	9	3	\N	\N	\N	\N	\N	\N	2026-10-22 12:56:37	2026-10-22 12:56:37	\N	\N	10	ENTREGADO	\N	\N	\N	2026	4	\N
-610	2080	\N	3	\N	9	3	\N	\N	\N	\N	\N	\N	2026-10-22 12:56:37	2026-10-22 12:56:37	\N	\N	10	ENTREGADO	\N	\N	\N	2026	4	\N
-611	2081	\N	3	\N	9	3	\N	\N	\N	\N	\N	\N	2026-10-22 12:56:37	2026-10-22 12:56:37	\N	\N	10	ENTREGADO	\N	\N	\N	2026	4	\N
-612	2082	\N	3	\N	9	3	\N	\N	\N	\N	\N	\N	2026-10-22 12:56:37	2026-10-22 12:56:37	\N	\N	10	ENTREGADO	\N	\N	\N	2026	4	\N
-613	2083	\N	3	\N	9	3	\N	\N	\N	\N	\N	\N	2026-10-22 12:56:37	2026-10-22 12:56:37	\N	\N	10	ENTREGADO	\N	\N	\N	2026	4	\N
-614	2084	\N	3	\N	9	3	\N	\N	\N	\N	\N	\N	2026-10-22 12:56:37	2026-10-22 12:56:37	\N	\N	10	ENTREGADO	\N	\N	\N	2026	4	\N
-615	2085	\N	3	\N	9	3	\N	\N	\N	\N	\N	\N	2026-10-22 12:56:38	2026-10-22 12:56:38	\N	\N	10	ENTREGADO	\N	\N	\N	2026	4	\N
-616	2086	\N	3	\N	9	3	\N	\N	\N	\N	\N	\N	2026-10-22 12:56:38	2026-10-22 12:56:38	\N	\N	10	ENTREGADO	\N	\N	\N	2026	4	\N
-617	2087	\N	3	\N	9	3	\N	\N	\N	\N	\N	\N	2026-10-22 12:56:38	2026-10-22 12:56:38	\N	\N	10	ENTREGADO	\N	\N	\N	2026	4	\N
-618	2088	\N	3	\N	9	3	\N	\N	\N	\N	\N	\N	2026-10-22 12:56:38	2026-10-22 12:56:38	\N	\N	10	ENTREGADO	\N	\N	\N	2026	4	\N
-619	2089	\N	3	\N	9	3	\N	\N	\N	\N	\N	\N	2026-10-22 12:56:38	2026-10-22 12:56:38	\N	\N	10	ENTREGADO	\N	\N	\N	2026	4	\N
-620	2090	\N	3	\N	9	3	\N	\N	\N	\N	\N	\N	2026-10-22 12:56:38	2026-10-22 12:56:38	\N	\N	10	ENTREGADO	\N	\N	\N	2026	4	\N
-621	2091	\N	3	\N	9	3	\N	\N	\N	\N	\N	\N	2026-10-22 12:56:38	2026-10-22 12:56:38	\N	\N	10	ENTREGADO	\N	\N	\N	2026	4	\N
-622	2092	\N	3	\N	9	3	\N	\N	\N	\N	\N	\N	2026-10-22 12:56:38	2026-10-22 12:56:38	\N	\N	10	ENTREGADO	\N	\N	\N	2026	4	\N
-623	2093	\N	3	\N	9	3	\N	\N	\N	\N	\N	\N	2026-10-22 12:56:38	2026-10-22 12:56:38	\N	\N	10	ENTREGADO	\N	\N	\N	2026	4	\N
-624	2094	\N	3	\N	9	3	\N	\N	\N	\N	\N	\N	2026-10-22 12:56:38	2026-10-22 12:56:38	\N	\N	10	ENTREGADO	\N	\N	\N	2026	4	\N
-625	2095	\N	3	\N	9	3	\N	\N	\N	\N	\N	\N	2026-10-22 12:56:38	2026-10-22 12:56:38	\N	\N	10	ENTREGADO	\N	\N	\N	2026	4	\N
-626	2096	\N	3	\N	9	3	\N	\N	\N	\N	\N	\N	2026-10-22 12:56:38	2026-10-22 12:56:38	\N	\N	10	ENTREGADO	\N	\N	\N	2026	4	\N
-627	2097	\N	3	\N	9	3	\N	\N	\N	\N	\N	\N	2026-10-22 12:56:38	2026-10-22 12:56:38	\N	\N	10	ENTREGADO	\N	\N	\N	2026	4	\N
-628	2098	\N	3	\N	9	3	\N	\N	\N	\N	\N	\N	2026-10-22 12:56:38	2026-10-22 12:56:38	\N	\N	10	ENTREGADO	\N	\N	\N	2026	4	\N
-629	2099	\N	3	\N	9	3	\N	\N	\N	\N	\N	\N	2026-10-22 12:56:38	2026-10-22 12:56:38	\N	\N	10	ENTREGADO	\N	\N	\N	2026	4	\N
-630	2100	\N	3	\N	9	3	\N	\N	\N	\N	\N	\N	2026-10-22 12:56:38	2026-10-22 12:56:38	\N	\N	10	ENTREGADO	\N	\N	\N	2026	4	\N
-631	2101	\N	3	\N	9	3	\N	\N	\N	\N	\N	\N	2026-10-22 12:56:38	2026-10-22 12:56:38	\N	\N	10	ENTREGADO	\N	\N	\N	2026	4	\N
-632	2102	\N	3	\N	9	3	\N	\N	\N	\N	\N	\N	2026-10-22 12:56:38	2026-10-22 12:56:38	\N	\N	10	ENTREGADO	\N	\N	\N	2026	4	\N
-633	2103	\N	3	\N	9	3	\N	\N	\N	\N	\N	\N	2026-10-22 12:56:38	2026-10-22 12:56:38	\N	\N	10	ENTREGADO	\N	\N	\N	2026	4	\N
-634	2104	\N	3	\N	9	3	\N	\N	\N	\N	\N	\N	2026-10-22 12:56:38	2026-10-22 12:56:38	\N	\N	10	ENTREGADO	\N	\N	\N	2026	4	\N
-635	2105	\N	3	\N	9	3	\N	\N	\N	\N	\N	\N	2026-10-22 12:56:38	2026-10-22 12:56:38	\N	\N	10	ENTREGADO	\N	\N	\N	2026	4	\N
-636	2106	\N	3	\N	9	3	\N	\N	\N	\N	\N	\N	2026-10-22 12:56:38	2026-10-22 12:56:38	\N	\N	10	ENTREGADO	\N	\N	\N	2026	4	\N
-637	2107	\N	3	\N	9	3	\N	\N	\N	\N	\N	\N	2026-10-22 12:56:38	2026-10-22 12:56:38	\N	\N	10	ENTREGADO	\N	\N	\N	2026	4	\N
-638	2108	\N	3	\N	9	3	\N	\N	\N	\N	\N	\N	2026-10-22 12:56:38	2026-10-22 12:56:38	\N	\N	10	ENTREGADO	\N	\N	\N	2026	4	\N
-639	2109	\N	3	\N	9	3	\N	\N	\N	\N	\N	\N	2026-10-22 12:56:38	2026-10-22 12:56:38	\N	\N	10	ENTREGADO	\N	\N	\N	2026	4	\N
-640	2110	\N	3	\N	9	3	\N	\N	\N	\N	\N	\N	2026-10-22 12:56:38	2026-10-22 12:56:38	\N	\N	10	ENTREGADO	\N	\N	\N	2026	4	\N
-641	2111	\N	3	\N	9	3	\N	\N	\N	\N	\N	\N	2026-10-22 12:56:38	2026-10-22 12:56:38	\N	\N	10	ENTREGADO	\N	\N	\N	2026	4	\N
-642	2112	\N	3	\N	9	3	\N	\N	\N	\N	\N	\N	2026-10-22 12:56:38	2026-10-22 12:56:38	\N	\N	10	ENTREGADO	\N	\N	\N	2026	4	\N
-643	2113	\N	3	\N	9	3	\N	\N	\N	\N	\N	\N	2026-10-22 12:56:38	2026-10-22 12:56:38	\N	\N	10	ENTREGADO	\N	\N	\N	2026	4	\N
-644	2114	\N	3	\N	9	3	\N	\N	\N	\N	\N	\N	2026-10-22 12:56:38	2026-10-22 12:56:38	\N	\N	10	ENTREGADO	\N	\N	\N	2026	4	\N
-645	2115	\N	3	\N	9	3	\N	\N	\N	\N	\N	\N	2026-10-22 12:56:38	2026-10-22 12:56:38	\N	\N	10	ENTREGADO	\N	\N	\N	2026	4	\N
-646	2116	\N	3	\N	9	3	\N	\N	\N	\N	\N	\N	2026-10-22 12:56:38	2026-10-22 12:56:38	\N	\N	10	ENTREGADO	\N	\N	\N	2026	4	\N
-647	2117	\N	3	\N	9	3	\N	\N	\N	\N	\N	\N	2026-10-22 12:56:38	2026-10-22 12:56:38	\N	\N	10	ENTREGADO	\N	\N	\N	2026	4	\N
-648	2118	\N	3	\N	9	3	\N	\N	\N	\N	\N	\N	2026-10-22 12:56:38	2026-10-22 12:56:38	\N	\N	10	ENTREGADO	\N	\N	\N	2026	4	\N
-649	2119	\N	3	\N	9	3	\N	\N	\N	\N	\N	\N	2026-10-22 12:56:38	2026-10-22 12:56:38	\N	\N	10	ENTREGADO	\N	\N	\N	2026	4	\N
-650	2120	\N	3	\N	9	3	\N	\N	\N	\N	\N	\N	2026-10-22 12:56:38	2026-10-22 12:56:38	\N	\N	10	ENTREGADO	\N	\N	\N	2026	4	\N
-651	2121	\N	3	\N	9	3	\N	\N	\N	\N	\N	\N	2026-10-22 12:56:38	2026-10-22 12:56:38	\N	\N	10	ENTREGADO	\N	\N	\N	2026	4	\N
-652	2122	\N	3	\N	9	3	\N	\N	\N	\N	\N	\N	2026-10-22 12:56:38	2026-10-22 12:56:38	\N	\N	10	ENTREGADO	\N	\N	\N	2026	4	\N
-653	2123	\N	3	\N	9	3	\N	\N	\N	\N	\N	\N	2026-10-22 12:56:38	2026-10-22 12:56:38	\N	\N	10	ENTREGADO	\N	\N	\N	2026	4	\N
-654	2124	\N	3	\N	9	3	\N	\N	\N	\N	\N	\N	2026-10-22 12:56:38	2026-10-22 12:56:38	\N	\N	10	ENTREGADO	\N	\N	\N	2026	4	\N
-655	2125	\N	3	\N	9	3	\N	\N	\N	\N	\N	\N	2026-10-22 12:56:38	2026-10-22 12:56:38	\N	\N	10	ENTREGADO	\N	\N	\N	2026	4	\N
-656	2126	\N	3	\N	9	3	\N	\N	\N	\N	\N	\N	2026-10-22 12:56:38	2026-10-22 12:56:38	\N	\N	10	ENTREGADO	\N	\N	\N	2026	4	\N
-657	2127	\N	3	\N	9	3	\N	\N	\N	\N	\N	\N	2026-10-22 12:56:38	2026-10-22 12:56:38	\N	\N	10	ENTREGADO	\N	\N	\N	2026	4	\N
-658	2128	\N	3	\N	9	3	\N	\N	\N	\N	\N	\N	2026-10-22 12:56:38	2026-10-22 12:56:38	\N	\N	10	ENTREGADO	\N	\N	\N	2026	4	\N
-659	2129	\N	3	\N	9	3	\N	\N	\N	\N	\N	\N	2026-10-22 12:56:38	2026-10-22 12:56:38	\N	\N	10	ENTREGADO	\N	\N	\N	2026	4	\N
-660	2130	\N	3	\N	9	3	\N	\N	\N	\N	\N	\N	2026-10-22 12:56:38	2026-10-22 12:56:38	\N	\N	10	ENTREGADO	\N	\N	\N	2026	4	\N
-661	2131	\N	3	\N	9	3	\N	\N	\N	\N	\N	\N	2026-10-22 12:56:38	2026-10-22 12:56:38	\N	\N	10	ENTREGADO	\N	\N	\N	2026	4	\N
-662	2132	\N	3	\N	9	3	\N	\N	\N	\N	\N	\N	2026-10-22 12:56:38	2026-10-22 12:56:38	\N	\N	10	ENTREGADO	\N	\N	\N	2026	4	\N
-663	2133	\N	3	\N	9	3	\N	\N	\N	\N	\N	\N	2026-10-22 12:56:38	2026-10-22 12:56:38	\N	\N	10	ENTREGADO	\N	\N	\N	2026	4	\N
-664	2134	\N	3	\N	9	3	\N	\N	\N	\N	\N	\N	2026-10-22 12:56:38	2026-10-22 12:56:38	\N	\N	10	ENTREGADO	\N	\N	\N	2026	4	\N
-665	2135	\N	3	\N	9	3	\N	\N	\N	\N	\N	\N	2026-10-22 12:56:38	2026-10-22 12:56:38	\N	\N	10	ENTREGADO	\N	\N	\N	2026	4	\N
-666	2136	\N	3	\N	9	3	\N	\N	\N	\N	\N	\N	2026-10-22 12:56:38	2026-10-22 12:56:38	\N	\N	10	ENTREGADO	\N	\N	\N	2026	4	\N
-667	2137	\N	3	\N	9	3	\N	\N	\N	\N	\N	\N	2026-10-22 12:56:38	2026-10-22 12:56:38	\N	\N	10	ENTREGADO	\N	\N	\N	2026	4	\N
-668	2138	\N	3	\N	9	3	\N	\N	\N	\N	\N	\N	2026-10-22 12:56:38	2026-10-22 12:56:38	\N	\N	10	ENTREGADO	\N	\N	\N	2026	4	\N
-669	2139	\N	3	\N	9	3	\N	\N	\N	\N	\N	\N	2026-10-22 12:56:38	2026-10-22 12:56:38	\N	\N	10	ENTREGADO	\N	\N	\N	2026	4	\N
-670	2140	\N	3	\N	9	3	\N	\N	\N	\N	\N	\N	2026-10-22 12:56:38	2026-10-22 12:56:38	\N	\N	10	ENTREGADO	\N	\N	\N	2026	4	\N
-671	2141	\N	3	\N	9	3	\N	\N	\N	\N	\N	\N	2026-10-22 12:56:38	2026-10-22 12:56:38	\N	\N	10	ENTREGADO	\N	\N	\N	2026	4	\N
-672	2142	\N	3	\N	9	3	\N	\N	\N	\N	\N	\N	2026-10-22 12:56:38	2026-10-22 12:56:38	\N	\N	10	ENTREGADO	\N	\N	\N	2026	4	\N
-673	2143	\N	3	\N	9	3	\N	\N	\N	\N	\N	\N	2026-10-22 12:56:38	2026-10-22 12:56:38	\N	\N	10	ENTREGADO	\N	\N	\N	2026	4	\N
-674	2144	\N	3	\N	9	3	\N	\N	\N	\N	\N	\N	2026-10-22 12:56:38	2026-10-22 12:56:38	\N	\N	10	ENTREGADO	\N	\N	\N	2026	4	\N
-675	2145	\N	3	\N	9	3	\N	\N	\N	\N	\N	\N	2026-10-22 12:56:38	2026-10-22 12:56:38	\N	\N	10	ENTREGADO	\N	\N	\N	2026	4	\N
-676	2146	\N	3	\N	9	3	\N	\N	\N	\N	\N	\N	2026-10-22 12:56:38	2026-10-22 12:56:38	\N	\N	10	ENTREGADO	\N	\N	\N	2026	4	\N
-677	2147	\N	3	\N	9	3	\N	\N	\N	\N	\N	\N	2026-10-22 12:56:38	2026-10-22 12:56:38	\N	\N	10	ENTREGADO	\N	\N	\N	2026	4	\N
-678	2148	\N	3	\N	9	3	\N	\N	\N	\N	\N	\N	2026-10-22 12:56:38	2026-10-22 12:56:38	\N	\N	10	ENTREGADO	\N	\N	\N	2026	4	\N
-679	2149	\N	3	\N	9	3	\N	\N	\N	\N	\N	\N	2026-10-22 12:56:38	2026-10-22 12:56:38	\N	\N	10	ENTREGADO	\N	\N	\N	2026	4	\N
-680	2150	\N	3	\N	9	3	\N	\N	\N	\N	\N	\N	2026-10-22 12:56:38	2026-10-22 12:56:38	\N	\N	10	ENTREGADO	\N	\N	\N	2026	4	\N
-681	2151	\N	3	\N	9	3	\N	\N	\N	\N	\N	\N	2026-10-22 12:56:38	2026-10-22 12:56:38	\N	\N	10	ENTREGADO	\N	\N	\N	2026	4	\N
-682	2152	\N	3	\N	9	3	\N	\N	\N	\N	\N	\N	2026-10-22 12:56:38	2026-10-22 12:56:38	\N	\N	10	ENTREGADO	\N	\N	\N	2026	4	\N
-683	2153	\N	3	\N	9	3	\N	\N	\N	\N	\N	\N	2026-10-22 12:56:38	2026-10-22 12:56:38	\N	\N	10	ENTREGADO	\N	\N	\N	2026	4	\N
-684	2154	\N	3	\N	9	3	\N	\N	\N	\N	\N	\N	2026-10-22 12:56:38	2026-10-22 12:56:38	\N	\N	10	ENTREGADO	\N	\N	\N	2026	4	\N
-685	2155	\N	3	\N	9	3	\N	\N	\N	\N	\N	\N	2026-10-22 12:56:38	2026-10-22 12:56:38	\N	\N	10	ENTREGADO	\N	\N	\N	2026	4	\N
-686	2156	\N	3	\N	9	3	\N	\N	\N	\N	\N	\N	2026-10-22 12:56:38	2026-10-22 12:56:38	\N	\N	10	ENTREGADO	\N	\N	\N	2026	4	\N
-687	2157	\N	3	\N	9	3	\N	\N	\N	\N	\N	\N	2026-10-22 12:56:38	2026-10-22 12:56:38	\N	\N	10	ENTREGADO	\N	\N	\N	2026	4	\N
-688	2158	\N	3	\N	9	3	\N	\N	\N	\N	\N	\N	2026-10-22 12:56:38	2026-10-22 12:56:38	\N	\N	10	ENTREGADO	\N	\N	\N	2026	4	\N
-689	2159	\N	3	\N	9	3	\N	\N	\N	\N	\N	\N	2026-10-22 12:56:38	2026-10-22 12:56:38	\N	\N	10	ENTREGADO	\N	\N	\N	2026	4	\N
-690	2160	\N	3	\N	9	3	\N	\N	\N	\N	\N	\N	2026-10-22 12:56:38	2026-10-22 12:56:38	\N	\N	10	ENTREGADO	\N	\N	\N	2026	4	\N
-691	2161	\N	3	\N	9	3	\N	\N	\N	\N	\N	\N	2026-10-22 12:56:38	2026-10-22 12:56:38	\N	\N	10	ENTREGADO	\N	\N	\N	2026	4	\N
-692	2162	\N	3	\N	9	3	\N	\N	\N	\N	\N	\N	2026-10-22 12:56:38	2026-10-22 12:56:38	\N	\N	10	ENTREGADO	\N	\N	\N	2026	4	\N
-693	2163	\N	3	\N	9	3	\N	\N	\N	\N	\N	\N	2026-10-22 12:56:38	2026-10-22 12:56:38	\N	\N	10	ENTREGADO	\N	\N	\N	2026	4	\N
-694	2164	\N	3	\N	9	3	\N	\N	\N	\N	\N	\N	2026-10-22 12:56:38	2026-10-22 12:56:38	\N	\N	10	ENTREGADO	\N	\N	\N	2026	4	\N
-695	2165	\N	3	\N	9	3	\N	\N	\N	\N	\N	\N	2026-10-22 12:56:38	2026-10-22 12:56:38	\N	\N	10	ENTREGADO	\N	\N	\N	2026	4	\N
-696	2166	\N	3	\N	9	3	\N	\N	\N	\N	\N	\N	2026-10-22 12:56:38	2026-10-22 12:56:38	\N	\N	10	ENTREGADO	\N	\N	\N	2026	4	\N
-697	2167	\N	3	\N	9	3	\N	\N	\N	\N	\N	\N	2026-10-22 12:56:38	2026-10-22 12:56:38	\N	\N	10	ENTREGADO	\N	\N	\N	2026	4	\N
-698	2168	\N	3	\N	9	3	\N	\N	\N	\N	\N	\N	2026-10-22 12:56:38	2026-10-22 12:56:38	\N	\N	10	ENTREGADO	\N	\N	\N	2026	4	\N
-699	2169	\N	3	\N	9	3	\N	\N	\N	\N	\N	\N	2026-10-22 12:56:38	2026-10-22 12:56:38	\N	\N	10	ENTREGADO	\N	\N	\N	2026	4	\N
-700	2170	\N	3	\N	9	3	\N	\N	\N	\N	\N	\N	2026-10-22 12:56:38	2026-10-22 12:56:38	\N	\N	10	ENTREGADO	\N	\N	\N	2026	4	\N
-701	2171	\N	3	\N	9	3	\N	\N	\N	\N	\N	\N	2026-10-22 12:56:38	2026-10-22 12:56:38	\N	\N	10	ENTREGADO	\N	\N	\N	2026	4	\N
-702	2172	\N	3	\N	9	3	\N	\N	\N	\N	\N	\N	2026-10-22 12:56:38	2026-10-22 12:56:38	\N	\N	10	ENTREGADO	\N	\N	\N	2026	4	\N
-703	2173	\N	3	\N	9	3	\N	\N	\N	\N	\N	\N	2026-10-22 12:56:38	2026-10-22 12:56:38	\N	\N	10	ENTREGADO	\N	\N	\N	2026	4	\N
-704	2174	\N	3	\N	9	3	\N	\N	\N	\N	\N	\N	2026-10-22 12:56:38	2026-10-22 12:56:38	\N	\N	10	ENTREGADO	\N	\N	\N	2026	4	\N
-705	2175	\N	3	\N	9	3	\N	\N	\N	\N	\N	\N	2026-10-22 12:56:38	2026-10-22 12:56:38	\N	\N	10	ENTREGADO	\N	\N	\N	2026	4	\N
-706	2176	\N	3	\N	9	3	\N	\N	\N	\N	\N	\N	2026-10-22 12:56:38	2026-10-22 12:56:38	\N	\N	10	ENTREGADO	\N	\N	\N	2026	4	\N
-707	2177	\N	3	\N	9	3	\N	\N	\N	\N	\N	\N	2026-10-22 12:56:38	2026-10-22 12:56:38	\N	\N	10	ENTREGADO	\N	\N	\N	2026	4	\N
-708	2178	\N	3	\N	9	3	\N	\N	\N	\N	\N	\N	2026-10-22 12:56:38	2026-10-22 12:56:38	\N	\N	10	ENTREGADO	\N	\N	\N	2026	4	\N
-709	2179	\N	3	\N	9	3	\N	\N	\N	\N	\N	\N	2026-10-22 12:56:38	2026-10-22 12:56:38	\N	\N	10	ENTREGADO	\N	\N	\N	2026	4	\N
-710	2180	\N	3	\N	9	3	\N	\N	\N	\N	\N	\N	2026-10-22 12:56:38	2026-10-22 12:56:38	\N	\N	10	ENTREGADO	\N	\N	\N	2026	4	\N
-711	2181	\N	3	\N	9	3	\N	\N	\N	\N	\N	\N	2026-10-22 12:56:38	2026-10-22 12:56:38	\N	\N	10	ENTREGADO	\N	\N	\N	2026	4	\N
-712	2182	\N	3	\N	9	3	\N	\N	\N	\N	\N	\N	2026-10-22 12:56:38	2026-10-22 12:56:38	\N	\N	10	ENTREGADO	\N	\N	\N	2026	4	\N
-713	2183	\N	3	\N	9	3	\N	\N	\N	\N	\N	\N	2026-10-22 12:56:38	2026-10-22 12:56:38	\N	\N	10	ENTREGADO	\N	\N	\N	2026	4	\N
-714	2184	\N	3	\N	9	3	\N	\N	\N	\N	\N	\N	2026-10-22 12:56:38	2026-10-22 12:56:38	\N	\N	10	ENTREGADO	\N	\N	\N	2026	4	\N
-715	2185	\N	3	\N	9	3	\N	\N	\N	\N	\N	\N	2026-10-22 12:56:38	2026-10-22 12:56:38	\N	\N	10	ENTREGADO	\N	\N	\N	2026	4	\N
-716	2186	\N	3	\N	9	3	\N	\N	\N	\N	\N	\N	2026-10-22 12:56:38	2026-10-22 12:56:38	\N	\N	10	ENTREGADO	\N	\N	\N	2026	4	\N
-717	2187	\N	3	\N	9	3	\N	\N	\N	\N	\N	\N	2026-10-22 12:56:38	2026-10-22 12:56:38	\N	\N	10	ENTREGADO	\N	\N	\N	2026	4	\N
-718	2188	\N	3	\N	9	3	\N	\N	\N	\N	\N	\N	2026-10-22 12:56:38	2026-10-22 12:56:38	\N	\N	10	ENTREGADO	\N	\N	\N	2026	4	\N
-719	2189	\N	3	\N	9	3	\N	\N	\N	\N	\N	\N	2026-10-22 12:56:38	2026-10-22 12:56:38	\N	\N	10	ENTREGADO	\N	\N	\N	2026	4	\N
-720	2190	\N	3	\N	9	3	\N	\N	\N	\N	\N	\N	2026-10-22 12:56:38	2026-10-22 12:56:38	\N	\N	10	ENTREGADO	\N	\N	\N	2026	4	\N
-721	2191	\N	3	\N	9	3	\N	\N	\N	\N	\N	\N	2026-10-22 12:56:38	2026-10-22 12:56:38	\N	\N	10	ENTREGADO	\N	\N	\N	2026	4	\N
-722	2192	\N	3	\N	9	3	\N	\N	\N	\N	\N	\N	2026-10-22 12:56:38	2026-10-22 12:56:38	\N	\N	10	ENTREGADO	\N	\N	\N	2026	4	\N
-723	2193	\N	3	\N	9	3	\N	\N	\N	\N	\N	\N	2026-10-22 12:56:38	2026-10-22 12:56:38	\N	\N	10	ENTREGADO	\N	\N	\N	2026	4	\N
-724	2194	\N	3	\N	9	3	\N	\N	\N	\N	\N	\N	2026-10-22 12:56:38	2026-10-22 12:56:38	\N	\N	10	ENTREGADO	\N	\N	\N	2026	4	\N
-725	2195	\N	3	\N	9	3	\N	\N	\N	\N	\N	\N	2026-10-22 12:56:38	2026-10-22 12:56:38	\N	\N	10	ENTREGADO	\N	\N	\N	2026	4	\N
-726	2196	\N	3	\N	9	3	\N	\N	\N	\N	\N	\N	2026-10-22 12:56:38	2026-10-22 12:56:38	\N	\N	10	ENTREGADO	\N	\N	\N	2026	4	\N
-727	2197	\N	3	\N	9	3	\N	\N	\N	\N	\N	\N	2026-10-22 12:56:38	2026-10-22 12:56:38	\N	\N	10	ENTREGADO	\N	\N	\N	2026	4	\N
-728	2198	\N	3	\N	9	3	\N	\N	\N	\N	\N	\N	2026-10-22 12:56:38	2026-10-22 12:56:38	\N	\N	10	ENTREGADO	\N	\N	\N	2026	4	\N
-729	2199	\N	3	\N	9	3	\N	\N	\N	\N	\N	\N	2026-10-22 12:56:38	2026-10-22 12:56:38	\N	\N	10	ENTREGADO	\N	\N	\N	2026	4	\N
-730	2200	\N	3	\N	9	3	\N	\N	\N	\N	\N	\N	2026-10-22 12:56:38	2026-10-22 12:56:38	\N	\N	10	ENTREGADO	\N	\N	\N	2026	4	\N
-731	2201	\N	3	\N	9	3	\N	\N	\N	\N	\N	\N	2026-10-22 12:56:38	2026-10-22 12:56:38	\N	\N	10	ENTREGADO	\N	\N	\N	2026	4	\N
-732	2202	\N	3	\N	9	3	\N	\N	\N	\N	\N	\N	2026-10-22 12:56:38	2026-10-22 12:56:38	\N	\N	10	ENTREGADO	\N	\N	\N	2026	4	\N
-733	2203	\N	3	\N	9	3	\N	\N	\N	\N	\N	\N	2026-10-22 12:56:38	2026-10-22 12:56:38	\N	\N	10	ENTREGADO	\N	\N	\N	2026	4	\N
-734	2204	\N	3	\N	9	3	\N	\N	\N	\N	\N	\N	2026-10-22 12:56:38	2026-10-22 12:56:38	\N	\N	10	ENTREGADO	\N	\N	\N	2026	4	\N
-735	2205	\N	3	\N	9	3	\N	\N	\N	\N	\N	\N	2026-10-22 12:56:38	2026-10-22 12:56:38	\N	\N	10	ENTREGADO	\N	\N	\N	2026	4	\N
-736	2206	\N	3	\N	9	3	\N	\N	\N	\N	\N	\N	2026-10-22 12:56:38	2026-10-22 12:56:38	\N	\N	10	ENTREGADO	\N	\N	\N	2026	4	\N
-737	2207	\N	3	\N	9	3	\N	\N	\N	\N	\N	\N	2026-10-22 12:56:38	2026-10-22 12:56:38	\N	\N	10	ENTREGADO	\N	\N	\N	2026	4	\N
-738	2208	\N	3	\N	9	3	\N	\N	\N	\N	\N	\N	2026-10-22 12:56:38	2026-10-22 12:56:38	\N	\N	10	ENTREGADO	\N	\N	\N	2026	4	\N
-739	2209	\N	3	\N	9	3	\N	\N	\N	\N	\N	\N	2026-10-22 12:56:38	2026-10-22 12:56:38	\N	\N	10	ENTREGADO	\N	\N	\N	2026	4	\N
-740	2210	\N	3	\N	9	3	\N	\N	\N	\N	\N	\N	2026-10-22 12:56:38	2026-10-22 12:56:38	\N	\N	10	ENTREGADO	\N	\N	\N	2026	4	\N
-741	2211	\N	3	\N	9	3	\N	\N	\N	\N	\N	\N	2026-10-22 12:56:38	2026-10-22 12:56:38	\N	\N	10	ENTREGADO	\N	\N	\N	2026	4	\N
-742	2212	\N	3	\N	9	3	\N	\N	\N	\N	\N	\N	2026-10-22 12:56:38	2026-10-22 12:56:38	\N	\N	10	ENTREGADO	\N	\N	\N	2026	4	\N
-743	2213	\N	3	\N	9	3	\N	\N	\N	\N	\N	\N	2026-10-22 12:56:38	2026-10-22 12:56:38	\N	\N	10	ENTREGADO	\N	\N	\N	2026	4	\N
-744	2214	\N	3	\N	9	3	\N	\N	\N	\N	\N	\N	2026-10-22 12:56:38	2026-10-22 12:56:38	\N	\N	10	ENTREGADO	\N	\N	\N	2026	4	\N
-745	2215	\N	3	\N	9	3	\N	\N	\N	\N	\N	\N	2026-10-22 12:56:38	2026-10-22 12:56:38	\N	\N	10	ENTREGADO	\N	\N	\N	2026	4	\N
-746	2216	\N	3	\N	9	3	\N	\N	\N	\N	\N	\N	2026-10-22 12:56:38	2026-10-22 12:56:38	\N	\N	10	ENTREGADO	\N	\N	\N	2026	4	\N
-747	2217	\N	3	\N	9	3	\N	\N	\N	\N	\N	\N	2026-10-22 12:56:38	2026-10-22 12:56:38	\N	\N	10	ENTREGADO	\N	\N	\N	2026	4	\N
-748	2218	\N	3	\N	9	3	\N	\N	\N	\N	\N	\N	2026-10-22 12:56:38	2026-10-22 12:56:38	\N	\N	10	ENTREGADO	\N	\N	\N	2026	4	\N
-749	2219	\N	3	\N	9	3	\N	\N	\N	\N	\N	\N	2026-10-22 12:56:38	2026-10-22 12:56:38	\N	\N	10	ENTREGADO	\N	\N	\N	2026	4	\N
-750	2220	\N	3	\N	9	3	\N	\N	\N	\N	\N	\N	2026-10-22 12:56:38	2026-10-22 12:56:38	\N	\N	10	ENTREGADO	\N	\N	\N	2026	4	\N
-751	2221	\N	3	\N	9	3	\N	\N	\N	\N	\N	\N	2026-10-22 12:56:38	2026-10-22 12:56:38	\N	\N	10	ENTREGADO	\N	\N	\N	2026	4	\N
-752	2222	\N	3	\N	9	3	\N	\N	\N	\N	\N	\N	2026-10-22 12:56:38	2026-10-22 12:56:38	\N	\N	10	ENTREGADO	\N	\N	\N	2026	4	\N
-753	2223	\N	3	\N	9	3	\N	\N	\N	\N	\N	\N	2026-10-22 12:56:38	2026-10-22 12:56:38	\N	\N	10	ENTREGADO	\N	\N	\N	2026	4	\N
-754	2224	\N	3	\N	9	3	\N	\N	\N	\N	\N	\N	2026-10-22 12:56:38	2026-10-22 12:56:38	\N	\N	10	ENTREGADO	\N	\N	\N	2026	4	\N
-755	2225	\N	3	\N	9	3	\N	\N	\N	\N	\N	\N	2026-10-22 12:56:38	2026-10-22 12:56:38	\N	\N	10	ENTREGADO	\N	\N	\N	2026	4	\N
-756	2226	\N	3	\N	9	3	\N	\N	\N	\N	\N	\N	2026-10-22 12:56:38	2026-10-22 12:56:38	\N	\N	10	ENTREGADO	\N	\N	\N	2026	4	\N
-757	2227	\N	3	\N	9	3	\N	\N	\N	\N	\N	\N	2026-10-22 12:56:38	2026-10-22 12:56:38	\N	\N	10	ENTREGADO	\N	\N	\N	2026	4	\N
-758	2228	\N	3	\N	9	3	\N	\N	\N	\N	\N	\N	2026-10-22 12:56:38	2026-10-22 12:56:38	\N	\N	10	ENTREGADO	\N	\N	\N	2026	4	\N
-759	2229	\N	3	\N	9	3	\N	\N	\N	\N	\N	\N	2026-10-22 12:56:38	2026-10-22 12:56:38	\N	\N	10	ENTREGADO	\N	\N	\N	2026	4	\N
-760	2230	\N	3	\N	9	3	\N	\N	\N	\N	\N	\N	2026-10-22 12:56:38	2026-10-22 12:56:38	\N	\N	10	ENTREGADO	\N	\N	\N	2026	4	\N
-761	2231	\N	3	\N	9	3	\N	\N	\N	\N	\N	\N	2026-10-22 12:56:38	2026-10-22 12:56:38	\N	\N	10	ENTREGADO	\N	\N	\N	2026	4	\N
-762	2232	\N	3	\N	9	3	\N	\N	\N	\N	\N	\N	2026-10-22 12:56:38	2026-10-22 12:56:38	\N	\N	10	ENTREGADO	\N	\N	\N	2026	4	\N
-763	2233	\N	3	\N	9	3	\N	\N	\N	\N	\N	\N	2026-10-22 12:56:38	2026-10-22 12:56:38	\N	\N	10	ENTREGADO	\N	\N	\N	2026	4	\N
-764	2234	\N	3	\N	9	3	\N	\N	\N	\N	\N	\N	2026-10-22 12:56:38	2026-10-22 12:56:38	\N	\N	10	ENTREGADO	\N	\N	\N	2026	4	\N
-765	2235	\N	3	\N	9	3	\N	\N	\N	\N	\N	\N	2026-10-22 12:56:38	2026-10-22 12:56:38	\N	\N	10	ENTREGADO	\N	\N	\N	2026	4	\N
-766	2236	\N	3	\N	9	3	\N	\N	\N	\N	\N	\N	2026-10-22 12:56:38	2026-10-22 12:56:38	\N	\N	10	ENTREGADO	\N	\N	\N	2026	4	\N
-767	2237	\N	3	\N	9	3	\N	\N	\N	\N	\N	\N	2026-10-22 12:56:38	2026-10-22 12:56:38	\N	\N	10	ENTREGADO	\N	\N	\N	2026	4	\N
-768	2238	\N	3	\N	9	3	\N	\N	\N	\N	\N	\N	2026-10-22 12:56:39	2026-10-22 12:56:39	\N	\N	10	ENTREGADO	\N	\N	\N	2026	4	\N
-769	2239	\N	3	\N	9	3	\N	\N	\N	\N	\N	\N	2026-10-22 12:56:39	2026-10-22 12:56:39	\N	\N	10	ENTREGADO	\N	\N	\N	2026	4	\N
-770	2240	\N	3	\N	9	3	\N	\N	\N	\N	\N	\N	2026-10-22 12:56:39	2026-10-22 12:56:39	\N	\N	10	ENTREGADO	\N	\N	\N	2026	4	\N
-771	2241	\N	3	\N	9	3	\N	\N	\N	\N	\N	\N	2026-10-22 12:56:39	2026-10-22 12:56:39	\N	\N	10	ENTREGADO	\N	\N	\N	2026	4	\N
-772	2242	\N	3	\N	9	3	\N	\N	\N	\N	\N	\N	2026-10-22 12:56:39	2026-10-22 12:56:39	\N	\N	10	ENTREGADO	\N	\N	\N	2026	4	\N
-773	2243	\N	3	\N	9	3	\N	\N	\N	\N	\N	\N	2026-10-22 12:56:39	2026-10-22 12:56:39	\N	\N	10	ENTREGADO	\N	\N	\N	2026	4	\N
-774	2244	\N	3	\N	9	3	\N	\N	\N	\N	\N	\N	2026-10-22 12:56:39	2026-10-22 12:56:39	\N	\N	10	ENTREGADO	\N	\N	\N	2026	4	\N
-775	2245	\N	3	\N	9	3	\N	\N	\N	\N	\N	\N	2026-10-22 12:56:39	2026-10-22 12:56:39	\N	\N	10	ENTREGADO	\N	\N	\N	2026	4	\N
-776	2246	\N	3	\N	9	3	\N	\N	\N	\N	\N	\N	2026-10-22 12:56:39	2026-10-22 12:56:39	\N	\N	10	ENTREGADO	\N	\N	\N	2026	4	\N
-777	2247	\N	3	\N	9	3	\N	\N	\N	\N	\N	\N	2026-10-22 12:56:39	2026-10-22 12:56:39	\N	\N	10	ENTREGADO	\N	\N	\N	2026	4	\N
-778	2248	\N	3	\N	9	3	\N	\N	\N	\N	\N	\N	2026-10-22 12:56:39	2026-10-22 12:56:39	\N	\N	10	ENTREGADO	\N	\N	\N	2026	4	\N
-779	2249	\N	3	\N	9	3	\N	\N	\N	\N	\N	\N	2026-10-22 12:56:39	2026-10-22 12:56:39	\N	\N	10	ENTREGADO	\N	\N	\N	2026	4	\N
-780	2250	\N	3	\N	9	3	\N	\N	\N	\N	\N	\N	2026-10-22 12:56:39	2026-10-22 12:56:39	\N	\N	10	ENTREGADO	\N	\N	\N	2026	4	\N
-781	2251	\N	3	\N	9	3	\N	\N	\N	\N	\N	\N	2026-10-22 12:56:39	2026-10-22 12:56:39	\N	\N	10	ENTREGADO	\N	\N	\N	2026	4	\N
-782	2252	\N	3	\N	9	3	\N	\N	\N	\N	\N	\N	2026-10-22 12:56:39	2026-10-22 12:56:39	\N	\N	10	ENTREGADO	\N	\N	\N	2026	4	\N
-783	2253	\N	3	\N	9	3	\N	\N	\N	\N	\N	\N	2026-10-22 12:56:39	2026-10-22 12:56:39	\N	\N	10	ENTREGADO	\N	\N	\N	2026	4	\N
-784	2254	\N	3	\N	9	3	\N	\N	\N	\N	\N	\N	2026-10-22 12:56:39	2026-10-22 12:56:39	\N	\N	10	ENTREGADO	\N	\N	\N	2026	4	\N
-785	2255	\N	3	\N	9	3	\N	\N	\N	\N	\N	\N	2026-10-22 12:56:39	2026-10-22 12:56:39	\N	\N	10	ENTREGADO	\N	\N	\N	2026	4	\N
-786	2256	\N	3	\N	9	3	\N	\N	\N	\N	\N	\N	2026-10-22 12:56:39	2026-10-22 12:56:39	\N	\N	10	ENTREGADO	\N	\N	\N	2026	4	\N
-787	2257	\N	3	\N	9	3	\N	\N	\N	\N	\N	\N	2026-10-22 12:56:39	2026-10-22 12:56:39	\N	\N	10	ENTREGADO	\N	\N	\N	2026	4	\N
-788	2258	\N	3	\N	9	3	\N	\N	\N	\N	\N	\N	2026-10-22 12:56:39	2026-10-22 12:56:39	\N	\N	10	ENTREGADO	\N	\N	\N	2026	4	\N
-789	2259	\N	3	\N	9	3	\N	\N	\N	\N	\N	\N	2026-10-22 12:56:39	2026-10-22 12:56:39	\N	\N	10	ENTREGADO	\N	\N	\N	2026	4	\N
-790	2260	\N	3	\N	9	3	\N	\N	\N	\N	\N	\N	2026-10-22 12:56:39	2026-10-22 12:56:39	\N	\N	10	ENTREGADO	\N	\N	\N	2026	4	\N
-791	2261	\N	3	\N	9	3	\N	\N	\N	\N	\N	\N	2026-10-22 12:56:39	2026-10-22 12:56:39	\N	\N	10	ENTREGADO	\N	\N	\N	2026	4	\N
-792	2262	\N	3	\N	9	3	\N	\N	\N	\N	\N	\N	2026-10-22 12:56:39	2026-10-22 12:56:39	\N	\N	10	ENTREGADO	\N	\N	\N	2026	4	\N
-793	2263	\N	3	\N	9	3	\N	\N	\N	\N	\N	\N	2026-10-22 12:56:39	2026-10-22 12:56:39	\N	\N	10	ENTREGADO	\N	\N	\N	2026	4	\N
-794	2264	\N	3	\N	9	3	\N	\N	\N	\N	\N	\N	2026-10-22 12:56:39	2026-10-22 12:56:39	\N	\N	10	ENTREGADO	\N	\N	\N	2026	4	\N
-795	2265	\N	3	\N	9	3	\N	\N	\N	\N	\N	\N	2026-10-22 12:56:39	2026-10-22 12:56:39	\N	\N	10	ENTREGADO	\N	\N	\N	2026	4	\N
-796	2266	\N	3	\N	9	3	\N	\N	\N	\N	\N	\N	2026-10-22 12:56:39	2026-10-22 12:56:39	\N	\N	10	ENTREGADO	\N	\N	\N	2026	4	\N
-797	2267	\N	3	\N	9	3	\N	\N	\N	\N	\N	\N	2026-10-22 12:56:39	2026-10-22 12:56:39	\N	\N	10	ENTREGADO	\N	\N	\N	2026	4	\N
-798	2268	\N	3	\N	9	3	\N	\N	\N	\N	\N	\N	2026-10-22 12:56:39	2026-10-22 12:56:39	\N	\N	10	ENTREGADO	\N	\N	\N	2026	4	\N
-799	2269	\N	3	\N	9	3	\N	\N	\N	\N	\N	\N	2026-10-22 12:56:39	2026-10-22 12:56:39	\N	\N	10	ENTREGADO	\N	\N	\N	2026	4	\N
-800	2270	\N	3	\N	9	3	\N	\N	\N	\N	\N	\N	2026-10-22 12:56:39	2026-10-22 12:56:39	\N	\N	10	ENTREGADO	\N	\N	\N	2026	4	\N
+189252	2270	\N	16	\N	4	3	\N	\N	\N	\N	\N	\N	2026-10-24 22:52:48	2026-10-24 22:52:48	\N	\N	10	ENTREGADO	\N	\N	\N	2026	13	2
+189253	2271	\N	16	\N	4	3	\N	\N	\N	\N	\N	\N	2026-10-24 22:52:48	2026-10-24 22:52:48	\N	\N	10	ENTREGADO	\N	\N	\N	2026	13	2
+189254	2272	\N	16	\N	4	3	\N	\N	\N	\N	\N	\N	2026-10-24 22:52:48	2026-10-24 22:52:48	\N	\N	10	ENTREGADO	\N	\N	\N	2026	13	2
+189255	2273	\N	16	\N	4	3	\N	\N	\N	\N	\N	\N	2026-10-24 22:52:48	2026-10-24 22:52:48	\N	\N	10	ENTREGADO	\N	\N	\N	2026	13	2
+189256	2274	\N	16	\N	4	3	\N	\N	\N	\N	\N	\N	2026-10-24 22:52:48	2026-10-24 22:52:48	\N	\N	10	ENTREGADO	\N	\N	\N	2026	13	2
+189257	2275	\N	16	\N	4	3	\N	\N	\N	\N	\N	\N	2026-10-24 22:52:48	2026-10-24 22:52:48	\N	\N	10	ENTREGADO	\N	\N	\N	2026	13	2
+189258	2276	\N	16	\N	4	3	\N	\N	\N	\N	\N	\N	2026-10-24 22:52:48	2026-10-24 22:52:48	\N	\N	10	ENTREGADO	\N	\N	\N	2026	13	2
+189259	2277	\N	16	\N	4	3	\N	\N	\N	\N	\N	\N	2026-10-24 22:52:48	2026-10-24 22:52:48	\N	\N	10	ENTREGADO	\N	\N	\N	2026	13	2
+189260	2278	\N	16	\N	4	3	\N	\N	\N	\N	\N	\N	2026-10-24 22:52:48	2026-10-24 22:52:48	\N	\N	10	ENTREGADO	\N	\N	\N	2026	13	2
+189261	2279	\N	16	\N	4	3	\N	\N	\N	\N	\N	\N	2026-10-24 22:52:48	2026-10-24 22:52:48	\N	\N	10	ENTREGADO	\N	\N	\N	2026	13	2
+189262	2280	\N	16	\N	4	3	\N	\N	\N	\N	\N	\N	2026-10-24 22:52:48	2026-10-24 22:52:48	\N	\N	10	ENTREGADO	\N	\N	\N	2026	13	2
+189263	2281	\N	16	\N	4	3	\N	\N	\N	\N	\N	\N	2026-10-24 22:52:48	2026-10-24 22:52:48	\N	\N	10	ENTREGADO	\N	\N	\N	2026	13	2
+189264	2282	\N	16	\N	4	3	\N	\N	\N	\N	\N	\N	2026-10-24 22:52:48	2026-10-24 22:52:48	\N	\N	10	ENTREGADO	\N	\N	\N	2026	13	2
+189265	2283	\N	16	\N	4	3	\N	\N	\N	\N	\N	\N	2026-10-24 22:52:48	2026-10-24 22:52:48	\N	\N	10	ENTREGADO	\N	\N	\N	2026	13	2
+189266	2284	\N	16	\N	4	3	\N	\N	\N	\N	\N	\N	2026-10-24 22:52:48	2026-10-24 22:52:48	\N	\N	10	ENTREGADO	\N	\N	\N	2026	13	2
+189267	2285	\N	16	\N	4	3	\N	\N	\N	\N	\N	\N	2026-10-24 22:52:48	2026-10-24 22:52:48	\N	\N	10	ENTREGADO	\N	\N	\N	2026	13	2
+189268	2286	\N	16	\N	4	3	\N	\N	\N	\N	\N	\N	2026-10-24 22:52:48	2026-10-24 22:52:48	\N	\N	10	ENTREGADO	\N	\N	\N	2026	13	2
+189269	2287	\N	16	\N	4	3	\N	\N	\N	\N	\N	\N	2026-10-24 22:52:48	2026-10-24 22:52:48	\N	\N	10	ENTREGADO	\N	\N	\N	2026	13	2
+189270	2288	\N	16	\N	4	3	\N	\N	\N	\N	\N	\N	2026-10-24 22:52:48	2026-10-24 22:52:48	\N	\N	10	ENTREGADO	\N	\N	\N	2026	13	2
+189271	2289	\N	16	\N	4	3	\N	\N	\N	\N	\N	\N	2026-10-24 22:52:48	2026-10-24 22:52:48	\N	\N	10	ENTREGADO	\N	\N	\N	2026	13	2
+189272	2290	\N	16	\N	4	3	\N	\N	\N	\N	\N	\N	2026-10-24 22:52:48	2026-10-24 22:52:48	\N	\N	10	ENTREGADO	\N	\N	\N	2026	13	2
+189273	2291	\N	16	\N	4	3	\N	\N	\N	\N	\N	\N	2026-10-24 22:52:48	2026-10-24 22:52:48	\N	\N	10	ENTREGADO	\N	\N	\N	2026	13	2
+189274	2292	\N	16	\N	4	3	\N	\N	\N	\N	\N	\N	2026-10-24 22:52:48	2026-10-24 22:52:48	\N	\N	10	ENTREGADO	\N	\N	\N	2026	13	2
+189275	2293	\N	16	\N	4	3	\N	\N	\N	\N	\N	\N	2026-10-24 22:52:48	2026-10-24 22:52:48	\N	\N	10	ENTREGADO	\N	\N	\N	2026	13	2
+189276	2294	\N	16	\N	4	3	\N	\N	\N	\N	\N	\N	2026-10-24 22:52:48	2026-10-24 22:52:48	\N	\N	10	ENTREGADO	\N	\N	\N	2026	13	2
+189277	2295	\N	16	\N	4	3	\N	\N	\N	\N	\N	\N	2026-10-24 22:52:48	2026-10-24 22:52:48	\N	\N	10	ENTREGADO	\N	\N	\N	2026	13	2
+189278	2296	\N	16	\N	4	3	\N	\N	\N	\N	\N	\N	2026-10-24 22:52:48	2026-10-24 22:52:48	\N	\N	10	ENTREGADO	\N	\N	\N	2026	13	2
+189279	2297	\N	16	\N	4	3	\N	\N	\N	\N	\N	\N	2026-10-24 22:52:48	2026-10-24 22:52:48	\N	\N	10	ENTREGADO	\N	\N	\N	2026	13	2
+189280	2298	\N	16	\N	4	3	\N	\N	\N	\N	\N	\N	2026-10-24 22:52:48	2026-10-24 22:52:48	\N	\N	10	ENTREGADO	\N	\N	\N	2026	13	2
+189281	2299	\N	16	\N	4	3	\N	\N	\N	\N	\N	\N	2026-10-24 22:52:48	2026-10-24 22:52:48	\N	\N	10	ENTREGADO	\N	\N	\N	2026	13	2
+189282	2300	\N	16	\N	4	3	\N	\N	\N	\N	\N	\N	2026-10-24 22:52:48	2026-10-24 22:52:48	\N	\N	10	ENTREGADO	\N	\N	\N	2026	13	2
+189283	2301	\N	16	\N	4	3	\N	\N	\N	\N	\N	\N	2026-10-24 22:52:48	2026-10-24 22:52:48	\N	\N	10	ENTREGADO	\N	\N	\N	2026	13	2
+189284	2302	\N	16	\N	4	3	\N	\N	\N	\N	\N	\N	2026-10-24 22:52:48	2026-10-24 22:52:48	\N	\N	10	ENTREGADO	\N	\N	\N	2026	13	2
+189285	2303	\N	16	\N	4	3	\N	\N	\N	\N	\N	\N	2026-10-24 22:52:48	2026-10-24 22:52:48	\N	\N	10	ENTREGADO	\N	\N	\N	2026	13	2
+189286	2304	\N	16	\N	4	3	\N	\N	\N	\N	\N	\N	2026-10-24 22:52:48	2026-10-24 22:52:48	\N	\N	10	ENTREGADO	\N	\N	\N	2026	13	2
+189287	2305	\N	16	\N	4	3	\N	\N	\N	\N	\N	\N	2026-10-24 22:52:48	2026-10-24 22:52:48	\N	\N	10	ENTREGADO	\N	\N	\N	2026	13	2
+189288	2306	\N	16	\N	4	3	\N	\N	\N	\N	\N	\N	2026-10-24 22:52:48	2026-10-24 22:52:48	\N	\N	10	ENTREGADO	\N	\N	\N	2026	13	2
+189289	2307	\N	16	\N	4	3	\N	\N	\N	\N	\N	\N	2026-10-24 22:52:48	2026-10-24 22:52:48	\N	\N	10	ENTREGADO	\N	\N	\N	2026	13	2
+189290	2308	\N	16	\N	4	3	\N	\N	\N	\N	\N	\N	2026-10-24 22:52:48	2026-10-24 22:52:48	\N	\N	10	ENTREGADO	\N	\N	\N	2026	13	2
+189291	2309	\N	16	\N	4	3	\N	\N	\N	\N	\N	\N	2026-10-24 22:52:48	2026-10-24 22:52:48	\N	\N	10	ENTREGADO	\N	\N	\N	2026	13	2
+189292	2310	\N	16	\N	4	3	\N	\N	\N	\N	\N	\N	2026-10-24 22:52:48	2026-10-24 22:52:48	\N	\N	10	ENTREGADO	\N	\N	\N	2026	13	2
+189293	2311	\N	16	\N	4	3	\N	\N	\N	\N	\N	\N	2026-10-24 22:52:48	2026-10-24 22:52:48	\N	\N	10	ENTREGADO	\N	\N	\N	2026	13	2
+189294	2312	\N	16	\N	4	3	\N	\N	\N	\N	\N	\N	2026-10-24 22:52:48	2026-10-24 22:52:48	\N	\N	10	ENTREGADO	\N	\N	\N	2026	13	2
+189295	2313	\N	16	\N	4	3	\N	\N	\N	\N	\N	\N	2026-10-24 22:52:48	2026-10-24 22:52:48	\N	\N	10	ENTREGADO	\N	\N	\N	2026	13	2
+189296	2314	\N	16	\N	4	3	\N	\N	\N	\N	\N	\N	2026-10-24 22:52:48	2026-10-24 22:52:48	\N	\N	10	ENTREGADO	\N	\N	\N	2026	13	2
+189297	2315	\N	16	\N	4	3	\N	\N	\N	\N	\N	\N	2026-10-24 22:52:48	2026-10-24 22:52:48	\N	\N	10	ENTREGADO	\N	\N	\N	2026	13	2
+189298	2316	\N	16	\N	4	3	\N	\N	\N	\N	\N	\N	2026-10-24 22:52:48	2026-10-24 22:52:48	\N	\N	10	ENTREGADO	\N	\N	\N	2026	13	2
+189299	2317	\N	16	\N	4	3	\N	\N	\N	\N	\N	\N	2026-10-24 22:52:48	2026-10-24 22:52:48	\N	\N	10	ENTREGADO	\N	\N	\N	2026	13	2
+189300	2318	\N	16	\N	4	3	\N	\N	\N	\N	\N	\N	2026-10-24 22:52:48	2026-10-24 22:52:48	\N	\N	10	ENTREGADO	\N	\N	\N	2026	13	2
+189301	2319	\N	16	\N	4	3	\N	\N	\N	\N	\N	\N	2026-10-24 22:52:48	2026-10-24 22:52:48	\N	\N	10	ENTREGADO	\N	\N	\N	2026	13	2
+189302	2320	\N	16	\N	4	3	\N	\N	\N	\N	\N	\N	2026-10-24 22:52:48	2026-10-24 22:52:48	\N	\N	10	ENTREGADO	\N	\N	\N	2026	13	2
+189303	2321	\N	16	\N	4	3	\N	\N	\N	\N	\N	\N	2026-10-24 22:52:48	2026-10-24 22:52:48	\N	\N	10	ENTREGADO	\N	\N	\N	2026	13	2
+189304	2322	\N	16	\N	4	3	\N	\N	\N	\N	\N	\N	2026-10-24 22:52:48	2026-10-24 22:52:48	\N	\N	10	ENTREGADO	\N	\N	\N	2026	13	2
+189305	2323	\N	16	\N	4	3	\N	\N	\N	\N	\N	\N	2026-10-24 22:52:48	2026-10-24 22:52:48	\N	\N	10	ENTREGADO	\N	\N	\N	2026	13	2
+189306	2324	\N	16	\N	4	3	\N	\N	\N	\N	\N	\N	2026-10-24 22:52:48	2026-10-24 22:52:48	\N	\N	10	ENTREGADO	\N	\N	\N	2026	13	2
+189307	2325	\N	16	\N	4	3	\N	\N	\N	\N	\N	\N	2026-10-24 22:52:48	2026-10-24 22:52:48	\N	\N	10	ENTREGADO	\N	\N	\N	2026	13	2
+189308	2326	\N	16	\N	4	3	\N	\N	\N	\N	\N	\N	2026-10-24 22:52:48	2026-10-24 22:52:48	\N	\N	10	ENTREGADO	\N	\N	\N	2026	13	2
+189309	2327	\N	16	\N	4	3	\N	\N	\N	\N	\N	\N	2026-10-24 22:52:48	2026-10-24 22:52:48	\N	\N	10	ENTREGADO	\N	\N	\N	2026	13	2
+189310	2328	\N	16	\N	4	3	\N	\N	\N	\N	\N	\N	2026-10-24 22:52:48	2026-10-24 22:52:48	\N	\N	10	ENTREGADO	\N	\N	\N	2026	13	2
+189311	2329	\N	16	\N	4	3	\N	\N	\N	\N	\N	\N	2026-10-24 22:52:48	2026-10-24 22:52:48	\N	\N	10	ENTREGADO	\N	\N	\N	2026	13	2
+189312	2330	\N	16	\N	4	3	\N	\N	\N	\N	\N	\N	2026-10-24 22:52:48	2026-10-24 22:52:48	\N	\N	10	ENTREGADO	\N	\N	\N	2026	13	2
+189313	2331	\N	16	\N	4	3	\N	\N	\N	\N	\N	\N	2026-10-24 22:52:48	2026-10-24 22:52:48	\N	\N	10	ENTREGADO	\N	\N	\N	2026	13	2
+189314	2332	\N	16	\N	4	3	\N	\N	\N	\N	\N	\N	2026-10-24 22:52:48	2026-10-24 22:52:48	\N	\N	10	ENTREGADO	\N	\N	\N	2026	13	2
+189315	2333	\N	16	\N	4	3	\N	\N	\N	\N	\N	\N	2026-10-24 22:52:48	2026-10-24 22:52:48	\N	\N	10	ENTREGADO	\N	\N	\N	2026	13	2
+189316	2334	\N	16	\N	4	3	\N	\N	\N	\N	\N	\N	2026-10-24 22:52:48	2026-10-24 22:52:48	\N	\N	10	ENTREGADO	\N	\N	\N	2026	13	2
+189317	2335	\N	16	\N	4	3	\N	\N	\N	\N	\N	\N	2026-10-24 22:52:48	2026-10-24 22:52:48	\N	\N	10	ENTREGADO	\N	\N	\N	2026	13	2
+189318	2336	\N	16	\N	4	3	\N	\N	\N	\N	\N	\N	2026-10-24 22:52:48	2026-10-24 22:52:48	\N	\N	10	ENTREGADO	\N	\N	\N	2026	13	2
+189319	2337	\N	16	\N	4	3	\N	\N	\N	\N	\N	\N	2026-10-24 22:52:48	2026-10-24 22:52:48	\N	\N	10	ENTREGADO	\N	\N	\N	2026	13	2
+189320	2338	\N	16	\N	4	3	\N	\N	\N	\N	\N	\N	2026-10-24 22:52:48	2026-10-24 22:52:48	\N	\N	10	ENTREGADO	\N	\N	\N	2026	13	2
+189321	2339	\N	16	\N	4	3	\N	\N	\N	\N	\N	\N	2026-10-24 22:52:48	2026-10-24 22:52:48	\N	\N	10	ENTREGADO	\N	\N	\N	2026	13	2
+189322	2340	\N	16	\N	4	3	\N	\N	\N	\N	\N	\N	2026-10-24 22:52:48	2026-10-24 22:52:48	\N	\N	10	ENTREGADO	\N	\N	\N	2026	13	2
+189323	2341	\N	16	\N	4	3	\N	\N	\N	\N	\N	\N	2026-10-24 22:52:48	2026-10-24 22:52:48	\N	\N	10	ENTREGADO	\N	\N	\N	2026	13	2
+189324	2342	\N	16	\N	4	3	\N	\N	\N	\N	\N	\N	2026-10-24 22:52:48	2026-10-24 22:52:48	\N	\N	10	ENTREGADO	\N	\N	\N	2026	13	2
+189325	2343	\N	16	\N	4	3	\N	\N	\N	\N	\N	\N	2026-10-24 22:52:48	2026-10-24 22:52:48	\N	\N	10	ENTREGADO	\N	\N	\N	2026	13	2
+189326	2344	\N	16	\N	4	3	\N	\N	\N	\N	\N	\N	2026-10-24 22:52:48	2026-10-24 22:52:48	\N	\N	10	ENTREGADO	\N	\N	\N	2026	13	2
+189327	2345	\N	16	\N	4	3	\N	\N	\N	\N	\N	\N	2026-10-24 22:52:48	2026-10-24 22:52:48	\N	\N	10	ENTREGADO	\N	\N	\N	2026	13	2
+189328	2346	\N	16	\N	4	3	\N	\N	\N	\N	\N	\N	2026-10-24 22:52:48	2026-10-24 22:52:48	\N	\N	10	ENTREGADO	\N	\N	\N	2026	13	2
+189329	2347	\N	16	\N	4	3	\N	\N	\N	\N	\N	\N	2026-10-24 22:52:48	2026-10-24 22:52:48	\N	\N	10	ENTREGADO	\N	\N	\N	2026	13	2
+189330	2348	\N	16	\N	4	3	\N	\N	\N	\N	\N	\N	2026-10-24 22:52:48	2026-10-24 22:52:48	\N	\N	10	ENTREGADO	\N	\N	\N	2026	13	2
+189331	2349	\N	16	\N	4	3	\N	\N	\N	\N	\N	\N	2026-10-24 22:52:48	2026-10-24 22:52:48	\N	\N	10	ENTREGADO	\N	\N	\N	2026	13	2
+189332	2350	\N	16	\N	4	3	\N	\N	\N	\N	\N	\N	2026-10-24 22:52:48	2026-10-24 22:52:48	\N	\N	10	ENTREGADO	\N	\N	\N	2026	13	2
+189333	2351	\N	16	\N	4	3	\N	\N	\N	\N	\N	\N	2026-10-24 22:52:48	2026-10-24 22:52:48	\N	\N	10	ENTREGADO	\N	\N	\N	2026	13	2
+189334	2352	\N	16	\N	4	3	\N	\N	\N	\N	\N	\N	2026-10-24 22:52:48	2026-10-24 22:52:48	\N	\N	10	ENTREGADO	\N	\N	\N	2026	13	2
+189335	2353	\N	16	\N	4	3	\N	\N	\N	\N	\N	\N	2026-10-24 22:52:48	2026-10-24 22:52:48	\N	\N	10	ENTREGADO	\N	\N	\N	2026	13	2
+189336	2354	\N	16	\N	4	3	\N	\N	\N	\N	\N	\N	2026-10-24 22:52:48	2026-10-24 22:52:48	\N	\N	10	ENTREGADO	\N	\N	\N	2026	13	2
+189337	2355	\N	16	\N	4	3	\N	\N	\N	\N	\N	\N	2026-10-24 22:52:48	2026-10-24 22:52:48	\N	\N	10	ENTREGADO	\N	\N	\N	2026	13	2
+189338	2356	\N	16	\N	4	3	\N	\N	\N	\N	\N	\N	2026-10-24 22:52:48	2026-10-24 22:52:48	\N	\N	10	ENTREGADO	\N	\N	\N	2026	13	2
+189339	2357	\N	16	\N	4	3	\N	\N	\N	\N	\N	\N	2026-10-24 22:52:48	2026-10-24 22:52:48	\N	\N	10	ENTREGADO	\N	\N	\N	2026	13	2
+189340	2358	\N	16	\N	4	3	\N	\N	\N	\N	\N	\N	2026-10-24 22:52:48	2026-10-24 22:52:48	\N	\N	10	ENTREGADO	\N	\N	\N	2026	13	2
+189341	2359	\N	16	\N	4	3	\N	\N	\N	\N	\N	\N	2026-10-24 22:52:48	2026-10-24 22:52:48	\N	\N	10	ENTREGADO	\N	\N	\N	2026	13	2
+189342	2360	\N	16	\N	4	3	\N	\N	\N	\N	\N	\N	2026-10-24 22:52:48	2026-10-24 22:52:48	\N	\N	10	ENTREGADO	\N	\N	\N	2026	13	2
+189343	2361	\N	16	\N	4	3	\N	\N	\N	\N	\N	\N	2026-10-24 22:52:48	2026-10-24 22:52:48	\N	\N	10	ENTREGADO	\N	\N	\N	2026	13	2
+189344	2362	\N	16	\N	4	3	\N	\N	\N	\N	\N	\N	2026-10-24 22:52:48	2026-10-24 22:52:48	\N	\N	10	ENTREGADO	\N	\N	\N	2026	13	2
+189345	2363	\N	16	\N	4	3	\N	\N	\N	\N	\N	\N	2026-10-24 22:52:48	2026-10-24 22:52:48	\N	\N	10	ENTREGADO	\N	\N	\N	2026	13	2
+189346	2364	\N	16	\N	4	3	\N	\N	\N	\N	\N	\N	2026-10-24 22:52:48	2026-10-24 22:52:48	\N	\N	10	ENTREGADO	\N	\N	\N	2026	13	2
+189347	2365	\N	16	\N	4	3	\N	\N	\N	\N	\N	\N	2026-10-24 22:52:48	2026-10-24 22:52:48	\N	\N	10	ENTREGADO	\N	\N	\N	2026	13	2
+189348	2366	\N	16	\N	4	3	\N	\N	\N	\N	\N	\N	2026-10-24 22:52:48	2026-10-24 22:52:48	\N	\N	10	ENTREGADO	\N	\N	\N	2026	13	2
+189349	2367	\N	16	\N	4	3	\N	\N	\N	\N	\N	\N	2026-10-24 22:52:48	2026-10-24 22:52:48	\N	\N	10	ENTREGADO	\N	\N	\N	2026	13	2
+189350	2368	\N	16	\N	4	3	\N	\N	\N	\N	\N	\N	2026-10-24 22:52:48	2026-10-24 22:52:48	\N	\N	10	ENTREGADO	\N	\N	\N	2026	13	2
+189351	2369	\N	16	\N	4	3	\N	\N	\N	\N	\N	\N	2026-10-24 22:52:48	2026-10-24 22:52:48	\N	\N	10	ENTREGADO	\N	\N	\N	2026	13	2
+189352	2370	\N	16	\N	4	3	\N	\N	\N	\N	\N	\N	2026-10-24 22:52:48	2026-10-24 22:52:48	\N	\N	10	ENTREGADO	\N	\N	\N	2026	13	2
+189353	2371	\N	16	\N	4	3	\N	\N	\N	\N	\N	\N	2026-10-24 22:52:48	2026-10-24 22:52:48	\N	\N	10	ENTREGADO	\N	\N	\N	2026	13	2
+189354	2372	\N	16	\N	4	3	\N	\N	\N	\N	\N	\N	2026-10-24 22:52:48	2026-10-24 22:52:48	\N	\N	10	ENTREGADO	\N	\N	\N	2026	13	2
+189355	2373	\N	16	\N	4	3	\N	\N	\N	\N	\N	\N	2026-10-24 22:52:48	2026-10-24 22:52:48	\N	\N	10	ENTREGADO	\N	\N	\N	2026	13	2
+189356	2374	\N	16	\N	4	3	\N	\N	\N	\N	\N	\N	2026-10-24 22:52:48	2026-10-24 22:52:48	\N	\N	10	ENTREGADO	\N	\N	\N	2026	13	2
+189357	2375	\N	16	\N	4	3	\N	\N	\N	\N	\N	\N	2026-10-24 22:52:48	2026-10-24 22:52:48	\N	\N	10	ENTREGADO	\N	\N	\N	2026	13	2
+189358	2376	\N	16	\N	4	3	\N	\N	\N	\N	\N	\N	2026-10-24 22:52:48	2026-10-24 22:52:48	\N	\N	10	ENTREGADO	\N	\N	\N	2026	13	2
+189359	2377	\N	16	\N	4	3	\N	\N	\N	\N	\N	\N	2026-10-24 22:52:48	2026-10-24 22:52:48	\N	\N	10	ENTREGADO	\N	\N	\N	2026	13	2
+189360	2378	\N	16	\N	4	3	\N	\N	\N	\N	\N	\N	2026-10-24 22:52:48	2026-10-24 22:52:48	\N	\N	10	ENTREGADO	\N	\N	\N	2026	13	2
+189361	2379	\N	16	\N	4	3	\N	\N	\N	\N	\N	\N	2026-10-24 22:52:48	2026-10-24 22:52:48	\N	\N	10	ENTREGADO	\N	\N	\N	2026	13	2
+189362	2380	\N	16	\N	4	3	\N	\N	\N	\N	\N	\N	2026-10-24 22:52:48	2026-10-24 22:52:48	\N	\N	10	ENTREGADO	\N	\N	\N	2026	13	2
+189363	2381	\N	16	\N	4	3	\N	\N	\N	\N	\N	\N	2026-10-24 22:52:48	2026-10-24 22:52:48	\N	\N	10	ENTREGADO	\N	\N	\N	2026	13	2
+189364	2382	\N	16	\N	4	3	\N	\N	\N	\N	\N	\N	2026-10-24 22:52:48	2026-10-24 22:52:48	\N	\N	10	ENTREGADO	\N	\N	\N	2026	13	2
+189365	2383	\N	16	\N	4	3	\N	\N	\N	\N	\N	\N	2026-10-24 22:52:48	2026-10-24 22:52:48	\N	\N	10	ENTREGADO	\N	\N	\N	2026	13	2
+189366	2384	\N	16	\N	4	3	\N	\N	\N	\N	\N	\N	2026-10-24 22:52:48	2026-10-24 22:52:48	\N	\N	10	ENTREGADO	\N	\N	\N	2026	13	2
+189367	2385	\N	16	\N	4	3	\N	\N	\N	\N	\N	\N	2026-10-24 22:52:48	2026-10-24 22:52:48	\N	\N	10	ENTREGADO	\N	\N	\N	2026	13	2
+189368	2386	\N	16	\N	4	3	\N	\N	\N	\N	\N	\N	2026-10-24 22:52:48	2026-10-24 22:52:48	\N	\N	10	ENTREGADO	\N	\N	\N	2026	13	2
+189369	2387	\N	16	\N	4	3	\N	\N	\N	\N	\N	\N	2026-10-24 22:52:48	2026-10-24 22:52:48	\N	\N	10	ENTREGADO	\N	\N	\N	2026	13	2
+189370	2388	\N	16	\N	4	3	\N	\N	\N	\N	\N	\N	2026-10-24 22:52:48	2026-10-24 22:52:48	\N	\N	10	ENTREGADO	\N	\N	\N	2026	13	2
+189371	2389	\N	16	\N	4	3	\N	\N	\N	\N	\N	\N	2026-10-24 22:52:48	2026-10-24 22:52:48	\N	\N	10	ENTREGADO	\N	\N	\N	2026	13	2
+189372	2390	\N	16	\N	4	3	\N	\N	\N	\N	\N	\N	2026-10-24 22:52:48	2026-10-24 22:52:48	\N	\N	10	ENTREGADO	\N	\N	\N	2026	13	2
+189373	2391	\N	16	\N	4	3	\N	\N	\N	\N	\N	\N	2026-10-24 22:52:48	2026-10-24 22:52:48	\N	\N	10	ENTREGADO	\N	\N	\N	2026	13	2
+189374	2392	\N	16	\N	4	3	\N	\N	\N	\N	\N	\N	2026-10-24 22:52:48	2026-10-24 22:52:48	\N	\N	10	ENTREGADO	\N	\N	\N	2026	13	2
+189375	2393	\N	16	\N	4	3	\N	\N	\N	\N	\N	\N	2026-10-24 22:52:48	2026-10-24 22:52:48	\N	\N	10	ENTREGADO	\N	\N	\N	2026	13	2
+189376	2394	\N	16	\N	4	3	\N	\N	\N	\N	\N	\N	2026-10-24 22:52:48	2026-10-24 22:52:48	\N	\N	10	ENTREGADO	\N	\N	\N	2026	13	2
+189377	2395	\N	16	\N	4	3	\N	\N	\N	\N	\N	\N	2026-10-24 22:52:48	2026-10-24 22:52:48	\N	\N	10	ENTREGADO	\N	\N	\N	2026	13	2
+189378	2396	\N	16	\N	4	3	\N	\N	\N	\N	\N	\N	2026-10-24 22:52:48	2026-10-24 22:52:48	\N	\N	10	ENTREGADO	\N	\N	\N	2026	13	2
+189379	2397	\N	16	\N	4	3	\N	\N	\N	\N	\N	\N	2026-10-24 22:52:48	2026-10-24 22:52:48	\N	\N	10	ENTREGADO	\N	\N	\N	2026	13	2
+189380	2398	\N	16	\N	4	3	\N	\N	\N	\N	\N	\N	2026-10-24 22:52:48	2026-10-24 22:52:48	\N	\N	10	ENTREGADO	\N	\N	\N	2026	13	2
+189381	2399	\N	16	\N	4	3	\N	\N	\N	\N	\N	\N	2026-10-24 22:52:48	2026-10-24 22:52:48	\N	\N	10	ENTREGADO	\N	\N	\N	2026	13	2
+189382	2400	\N	16	\N	4	3	\N	\N	\N	\N	\N	\N	2026-10-24 22:52:48	2026-10-24 22:52:48	\N	\N	10	ENTREGADO	\N	\N	\N	2026	13	2
+189383	2401	\N	16	\N	4	3	\N	\N	\N	\N	\N	\N	2026-10-24 22:52:48	2026-10-24 22:52:48	\N	\N	10	ENTREGADO	\N	\N	\N	2026	13	2
+189384	2402	\N	16	\N	4	3	\N	\N	\N	\N	\N	\N	2026-10-24 22:52:48	2026-10-24 22:52:48	\N	\N	10	ENTREGADO	\N	\N	\N	2026	13	2
+189385	2403	\N	16	\N	4	3	\N	\N	\N	\N	\N	\N	2026-10-24 22:52:48	2026-10-24 22:52:48	\N	\N	10	ENTREGADO	\N	\N	\N	2026	13	2
+189386	2404	\N	16	\N	4	3	\N	\N	\N	\N	\N	\N	2026-10-24 22:52:48	2026-10-24 22:52:48	\N	\N	10	ENTREGADO	\N	\N	\N	2026	13	2
+189387	2405	\N	16	\N	4	3	\N	\N	\N	\N	\N	\N	2026-10-24 22:52:48	2026-10-24 22:52:48	\N	\N	10	ENTREGADO	\N	\N	\N	2026	13	2
+189388	2406	\N	16	\N	4	3	\N	\N	\N	\N	\N	\N	2026-10-24 22:52:48	2026-10-24 22:52:48	\N	\N	10	ENTREGADO	\N	\N	\N	2026	13	2
+189389	2407	\N	16	\N	4	3	\N	\N	\N	\N	\N	\N	2026-10-24 22:52:48	2026-10-24 22:52:48	\N	\N	10	ENTREGADO	\N	\N	\N	2026	13	2
+189390	2408	\N	16	\N	4	3	\N	\N	\N	\N	\N	\N	2026-10-24 22:52:48	2026-10-24 22:52:48	\N	\N	10	ENTREGADO	\N	\N	\N	2026	13	2
+189391	2409	\N	16	\N	4	3	\N	\N	\N	\N	\N	\N	2026-10-24 22:52:48	2026-10-24 22:52:48	\N	\N	10	ENTREGADO	\N	\N	\N	2026	13	2
+189392	2410	\N	16	\N	4	3	\N	\N	\N	\N	\N	\N	2026-10-24 22:52:48	2026-10-24 22:52:48	\N	\N	10	ENTREGADO	\N	\N	\N	2026	13	2
+189393	2411	\N	16	\N	4	3	\N	\N	\N	\N	\N	\N	2026-10-24 22:52:48	2026-10-24 22:52:48	\N	\N	10	ENTREGADO	\N	\N	\N	2026	13	2
+189394	2412	\N	16	\N	4	3	\N	\N	\N	\N	\N	\N	2026-10-24 22:52:48	2026-10-24 22:52:48	\N	\N	10	ENTREGADO	\N	\N	\N	2026	13	2
+189395	2413	\N	16	\N	4	3	\N	\N	\N	\N	\N	\N	2026-10-24 22:52:48	2026-10-24 22:52:48	\N	\N	10	ENTREGADO	\N	\N	\N	2026	13	2
+189396	2414	\N	16	\N	4	3	\N	\N	\N	\N	\N	\N	2026-10-24 22:52:48	2026-10-24 22:52:48	\N	\N	10	ENTREGADO	\N	\N	\N	2026	13	2
+189397	2415	\N	16	\N	4	3	\N	\N	\N	\N	\N	\N	2026-10-24 22:52:48	2026-10-24 22:52:48	\N	\N	10	ENTREGADO	\N	\N	\N	2026	13	2
+189398	2416	\N	16	\N	4	3	\N	\N	\N	\N	\N	\N	2026-10-24 22:52:48	2026-10-24 22:52:48	\N	\N	10	ENTREGADO	\N	\N	\N	2026	13	2
+189399	2417	\N	16	\N	4	3	\N	\N	\N	\N	\N	\N	2026-10-24 22:52:48	2026-10-24 22:52:48	\N	\N	10	ENTREGADO	\N	\N	\N	2026	13	2
+189400	2418	\N	16	\N	4	3	\N	\N	\N	\N	\N	\N	2026-10-24 22:52:48	2026-10-24 22:52:48	\N	\N	10	ENTREGADO	\N	\N	\N	2026	13	2
+189401	2419	\N	16	\N	4	3	\N	\N	\N	\N	\N	\N	2026-10-24 22:52:48	2026-10-24 22:52:48	\N	\N	10	ENTREGADO	\N	\N	\N	2026	13	2
+189402	2420	\N	16	\N	4	3	\N	\N	\N	\N	\N	\N	2026-10-24 22:52:48	2026-10-24 22:52:48	\N	\N	10	ENTREGADO	\N	\N	\N	2026	13	2
+189403	2421	\N	16	\N	4	3	\N	\N	\N	\N	\N	\N	2026-10-24 22:52:48	2026-10-24 22:52:48	\N	\N	10	ENTREGADO	\N	\N	\N	2026	13	2
+189404	2422	\N	16	\N	4	3	\N	\N	\N	\N	\N	\N	2026-10-24 22:52:48	2026-10-24 22:52:48	\N	\N	10	ENTREGADO	\N	\N	\N	2026	13	2
+189405	2423	\N	16	\N	4	3	\N	\N	\N	\N	\N	\N	2026-10-24 22:52:48	2026-10-24 22:52:48	\N	\N	10	ENTREGADO	\N	\N	\N	2026	13	2
+189406	2424	\N	16	\N	4	3	\N	\N	\N	\N	\N	\N	2026-10-24 22:52:48	2026-10-24 22:52:48	\N	\N	10	ENTREGADO	\N	\N	\N	2026	13	2
+189407	2425	\N	16	\N	4	3	\N	\N	\N	\N	\N	\N	2026-10-24 22:52:48	2026-10-24 22:52:48	\N	\N	10	ENTREGADO	\N	\N	\N	2026	13	2
+189408	2426	\N	16	\N	4	3	\N	\N	\N	\N	\N	\N	2026-10-24 22:52:48	2026-10-24 22:52:48	\N	\N	10	ENTREGADO	\N	\N	\N	2026	13	2
+189409	2427	\N	16	\N	4	3	\N	\N	\N	\N	\N	\N	2026-10-24 22:52:48	2026-10-24 22:52:48	\N	\N	10	ENTREGADO	\N	\N	\N	2026	13	2
+189410	2428	\N	16	\N	4	3	\N	\N	\N	\N	\N	\N	2026-10-24 22:52:48	2026-10-24 22:52:48	\N	\N	10	ENTREGADO	\N	\N	\N	2026	13	2
+189411	2429	\N	16	\N	4	3	\N	\N	\N	\N	\N	\N	2026-10-24 22:52:48	2026-10-24 22:52:48	\N	\N	10	ENTREGADO	\N	\N	\N	2026	13	2
+189412	2430	\N	16	\N	4	3	\N	\N	\N	\N	\N	\N	2026-10-24 22:52:48	2026-10-24 22:52:48	\N	\N	10	ENTREGADO	\N	\N	\N	2026	13	2
+189413	2431	\N	16	\N	4	3	\N	\N	\N	\N	\N	\N	2026-10-24 22:52:48	2026-10-24 22:52:48	\N	\N	10	ENTREGADO	\N	\N	\N	2026	13	2
+189414	2432	\N	16	\N	4	3	\N	\N	\N	\N	\N	\N	2026-10-24 22:52:48	2026-10-24 22:52:48	\N	\N	10	ENTREGADO	\N	\N	\N	2026	13	2
+189415	2433	\N	16	\N	4	3	\N	\N	\N	\N	\N	\N	2026-10-24 22:52:48	2026-10-24 22:52:48	\N	\N	10	ENTREGADO	\N	\N	\N	2026	13	2
+189416	2434	\N	16	\N	4	3	\N	\N	\N	\N	\N	\N	2026-10-24 22:52:48	2026-10-24 22:52:48	\N	\N	10	ENTREGADO	\N	\N	\N	2026	13	2
+189417	2435	\N	16	\N	4	3	\N	\N	\N	\N	\N	\N	2026-10-24 22:52:48	2026-10-24 22:52:48	\N	\N	10	ENTREGADO	\N	\N	\N	2026	13	2
+189418	2436	\N	16	\N	4	3	\N	\N	\N	\N	\N	\N	2026-10-24 22:52:48	2026-10-24 22:52:48	\N	\N	10	ENTREGADO	\N	\N	\N	2026	13	2
+189419	2437	\N	16	\N	4	3	\N	\N	\N	\N	\N	\N	2026-10-24 22:52:48	2026-10-24 22:52:48	\N	\N	10	ENTREGADO	\N	\N	\N	2026	13	2
+189420	2438	\N	16	\N	4	3	\N	\N	\N	\N	\N	\N	2026-10-24 22:52:48	2026-10-24 22:52:48	\N	\N	10	ENTREGADO	\N	\N	\N	2026	13	2
+189421	2439	\N	16	\N	4	3	\N	\N	\N	\N	\N	\N	2026-10-24 22:52:48	2026-10-24 22:52:48	\N	\N	10	ENTREGADO	\N	\N	\N	2026	13	2
+189422	2440	\N	16	\N	4	3	\N	\N	\N	\N	\N	\N	2026-10-24 22:52:48	2026-10-24 22:52:48	\N	\N	10	ENTREGADO	\N	\N	\N	2026	13	2
+189423	2441	\N	16	\N	4	3	\N	\N	\N	\N	\N	\N	2026-10-24 22:52:48	2026-10-24 22:52:48	\N	\N	10	ENTREGADO	\N	\N	\N	2026	13	2
+189424	2442	\N	16	\N	4	3	\N	\N	\N	\N	\N	\N	2026-10-24 22:52:48	2026-10-24 22:52:48	\N	\N	10	ENTREGADO	\N	\N	\N	2026	13	2
+189425	2443	\N	16	\N	4	3	\N	\N	\N	\N	\N	\N	2026-10-24 22:52:48	2026-10-24 22:52:48	\N	\N	10	ENTREGADO	\N	\N	\N	2026	13	2
+189426	2444	\N	16	\N	4	3	\N	\N	\N	\N	\N	\N	2026-10-24 22:52:48	2026-10-24 22:52:48	\N	\N	10	ENTREGADO	\N	\N	\N	2026	13	2
+189427	2445	\N	16	\N	4	3	\N	\N	\N	\N	\N	\N	2026-10-24 22:52:48	2026-10-24 22:52:48	\N	\N	10	ENTREGADO	\N	\N	\N	2026	13	2
+189428	2446	\N	16	\N	4	3	\N	\N	\N	\N	\N	\N	2026-10-24 22:52:48	2026-10-24 22:52:48	\N	\N	10	ENTREGADO	\N	\N	\N	2026	13	2
+189429	2447	\N	16	\N	4	3	\N	\N	\N	\N	\N	\N	2026-10-24 22:52:48	2026-10-24 22:52:48	\N	\N	10	ENTREGADO	\N	\N	\N	2026	13	2
+189430	2448	\N	16	\N	4	3	\N	\N	\N	\N	\N	\N	2026-10-24 22:52:48	2026-10-24 22:52:48	\N	\N	10	ENTREGADO	\N	\N	\N	2026	13	2
+189431	2449	\N	16	\N	4	3	\N	\N	\N	\N	\N	\N	2026-10-24 22:52:48	2026-10-24 22:52:48	\N	\N	10	ENTREGADO	\N	\N	\N	2026	13	2
+189432	2450	\N	16	\N	4	3	\N	\N	\N	\N	\N	\N	2026-10-24 22:52:48	2026-10-24 22:52:48	\N	\N	10	ENTREGADO	\N	\N	\N	2026	13	2
+189433	2451	\N	16	\N	4	3	\N	\N	\N	\N	\N	\N	2026-10-24 22:52:48	2026-10-24 22:52:48	\N	\N	10	ENTREGADO	\N	\N	\N	2026	13	2
+189434	2452	\N	16	\N	4	3	\N	\N	\N	\N	\N	\N	2026-10-24 22:52:48	2026-10-24 22:52:48	\N	\N	10	ENTREGADO	\N	\N	\N	2026	13	2
+189435	2453	\N	16	\N	4	3	\N	\N	\N	\N	\N	\N	2026-10-24 22:52:48	2026-10-24 22:52:48	\N	\N	10	ENTREGADO	\N	\N	\N	2026	13	2
+189436	2454	\N	16	\N	4	3	\N	\N	\N	\N	\N	\N	2026-10-24 22:52:48	2026-10-24 22:52:48	\N	\N	10	ENTREGADO	\N	\N	\N	2026	13	2
+189437	2455	\N	16	\N	4	3	\N	\N	\N	\N	\N	\N	2026-10-24 22:52:48	2026-10-24 22:52:48	\N	\N	10	ENTREGADO	\N	\N	\N	2026	13	2
+189438	2456	\N	16	\N	4	3	\N	\N	\N	\N	\N	\N	2026-10-24 22:52:48	2026-10-24 22:52:48	\N	\N	10	ENTREGADO	\N	\N	\N	2026	13	2
+189439	2457	\N	16	\N	4	3	\N	\N	\N	\N	\N	\N	2026-10-24 22:52:48	2026-10-24 22:52:48	\N	\N	10	ENTREGADO	\N	\N	\N	2026	13	2
+189440	2458	\N	16	\N	4	3	\N	\N	\N	\N	\N	\N	2026-10-24 22:52:48	2026-10-24 22:52:48	\N	\N	10	ENTREGADO	\N	\N	\N	2026	13	2
 802	2272	2026-10-22	\N	11	1	3	123213	55.0000000000000	6.9000	379.50	2134	\N	2026-10-22 13:02:14	2026-10-22 13:42:26	1	2	\N	COMPLETADO	\N	\N	\N	2026	\N	1
-801	2271	2026-10-22	\N	3	1	3	5789	344.0000000000000	8.0000	2752.00	2345	\N	2026-10-22 12:58:45	2026-10-22 13:43:17	1	2	\N	COMPLETADO	\N	\N	\N	2026	\N	1
+189441	2459	\N	16	\N	4	3	\N	\N	\N	\N	\N	\N	2026-10-24 22:52:48	2026-10-24 22:52:48	\N	\N	10	ENTREGADO	\N	\N	\N	2026	13	2
+189442	2460	\N	16	\N	4	3	\N	\N	\N	\N	\N	\N	2026-10-24 22:52:48	2026-10-24 22:52:48	\N	\N	10	ENTREGADO	\N	\N	\N	2026	13	2
+189443	2461	\N	16	\N	4	3	\N	\N	\N	\N	\N	\N	2026-10-24 22:52:48	2026-10-24 22:52:48	\N	\N	10	ENTREGADO	\N	\N	\N	2026	13	2
+189444	2462	\N	16	\N	4	3	\N	\N	\N	\N	\N	\N	2026-10-24 22:52:48	2026-10-24 22:52:48	\N	\N	10	ENTREGADO	\N	\N	\N	2026	13	2
+189445	2463	\N	16	\N	4	3	\N	\N	\N	\N	\N	\N	2026-10-24 22:52:48	2026-10-24 22:52:48	\N	\N	10	ENTREGADO	\N	\N	\N	2026	13	2
+189446	2464	\N	16	\N	4	3	\N	\N	\N	\N	\N	\N	2026-10-24 22:52:48	2026-10-24 22:52:48	\N	\N	10	ENTREGADO	\N	\N	\N	2026	13	2
+189447	2465	\N	16	\N	4	3	\N	\N	\N	\N	\N	\N	2026-10-24 22:52:48	2026-10-24 22:52:48	\N	\N	10	ENTREGADO	\N	\N	\N	2026	13	2
+189448	2466	\N	16	\N	4	3	\N	\N	\N	\N	\N	\N	2026-10-24 22:52:48	2026-10-24 22:52:48	\N	\N	10	ENTREGADO	\N	\N	\N	2026	13	2
+189449	2467	\N	16	\N	4	3	\N	\N	\N	\N	\N	\N	2026-10-24 22:52:48	2026-10-24 22:52:48	\N	\N	10	ENTREGADO	\N	\N	\N	2026	13	2
+189450	2468	\N	16	\N	4	3	\N	\N	\N	\N	\N	\N	2026-10-24 22:52:48	2026-10-24 22:52:48	\N	\N	10	ENTREGADO	\N	\N	\N	2026	13	2
+189451	2469	\N	16	\N	4	3	\N	\N	\N	\N	\N	\N	2026-10-24 22:52:48	2026-10-24 22:52:48	\N	\N	10	ENTREGADO	\N	\N	\N	2026	13	2
+801	2271	2026-10-22	\N	3	1	3	5789	344.0000000000000	6.9000	2373.60	2345	\N	2026-10-22 12:58:45	2026-10-25 08:22:34	1	2	\N	COMPLETADO	\N	\N	\N	2026	\N	1
 \.
 
 
@@ -1914,149 +2530,149 @@ COPY public.vales_combustible (id, numero_vale, fecha, lote_vale_id, vehiculo_id
 --
 
 COPY public.vehiculos (id, codigo, placa, tipo, industria, marca, color, unidad_id, estado, created_at, updated_at, apertura_programatica_id) FROM stdin;
-1	B-01	2731NXF	BUS COASTER	\N	\N	\N	2	t	2026-10-22 12:20:11	2026-10-22 12:20:11	2
-2	C-01	942GLY	CAMIONETA	\N	\N	\N	2	t	2026-10-22 12:20:11	2026-10-22 12:20:11	1
-3	C-04	1794HIL	CAMIONETA	\N	\N	\N	2	t	2026-10-22 12:20:11	2026-10-22 12:20:11	1
-4	C-05	1882FIH	CAMIONETA	\N	\N	\N	2	t	2026-10-22 12:20:11	2026-10-22 12:20:11	1
-5	C-06	2264FHC	CAMIONETA	\N	\N	\N	2	t	2026-10-22 12:20:11	2026-10-22 12:20:11	2
-6	C-07	2263XUT	CAMIONETA	\N	\N	\N	7	t	2026-10-22 12:20:11	2026-10-22 12:20:11	5
-7	C-08	2295SUT	CAMIONETA	\N	\N	\N	8	t	2026-10-22 12:20:11	2026-10-22 12:20:11	7
-8	C-09	2295YTU	CAMIONETA	\N	\N	\N	2	t	2026-10-22 12:20:11	2026-10-22 12:20:11	1
-9	C-10	2295YUA	CAMIONETA	\N	\N	\N	2	t	2026-10-22 12:20:11	2026-10-22 12:20:11	1
-10	C-11	2838DLK	CAMIONETA	\N	\N	\N	2	t	2026-10-22 12:20:11	2026-10-22 12:20:11	1
-11	C-12	2522LIH	CAMIONETA	\N	\N	\N	2	t	2026-10-22 12:20:11	2026-10-22 12:20:11	1
-12	C-13	2522LKL	CAMIONETA	\N	\N	\N	2	t	2026-10-22 12:20:11	2026-10-22 12:20:11	2
-13	C-15	2859BGB	CAMIONETA	\N	\N	\N	2	t	2026-10-22 12:20:11	2026-10-22 12:20:11	2
-14	C-16	2877BLX	CAMIONETA	\N	\N	\N	2	t	2026-10-22 12:20:11	2026-10-22 12:20:11	2
-15	C-17	2909YTD	CAMIONETA	\N	\N	\N	8	t	2026-10-22 12:20:11	2026-10-22 12:20:11	7
-16	C-18	2909YUG	CAMIONETA	\N	\N	\N	2	t	2026-10-22 12:20:11	2026-10-22 12:20:11	2
-17	C-19	2987CSE	CAMIONETA	\N	\N	\N	2	t	2026-10-22 12:20:11	2026-10-22 12:20:11	2
-18	C-20	3012ATS	CAMIONETA	\N	\N	\N	2	t	2026-10-22 12:20:12	2026-10-22 12:20:12	2
-19	C-21	3028HND	CAMIONETA	\N	\N	\N	2	t	2026-10-22 12:20:12	2026-10-22 12:20:12	2
-20	C-22	3028HPG	CAMIONETA	\N	\N	\N	2	t	2026-10-22 12:20:12	2026-10-22 12:20:12	2
-21	C-23	3109XLC	CAMIONETA	\N	\N	\N	2	t	2026-10-22 12:20:12	2026-10-22 12:20:12	2
-22	C-24	3115TTT	CAMIONETA	\N	\N	\N	2	t	2026-10-22 12:20:12	2026-10-22 12:20:12	2
-23	C-25	3784ULY	CAMIONETA	\N	\N	\N	2	t	2026-10-22 12:20:12	2026-10-22 12:20:12	2
-24	C-26	3807XLK	CAMIONETA	\N	\N	\N	2	t	2026-10-22 12:20:12	2026-10-22 12:20:12	2
-25	C-27	3807XID	CAMIONETA	\N	\N	\N	2	t	2026-10-22 12:20:12	2026-10-22 12:20:12	2
-26	C-28	3847KAH	CAMIONETA	\N	\N	\N	2	t	2026-10-22 12:20:12	2026-10-22 12:20:12	2
-27	C-29	3992NII	CAMIONETA	\N	\N	\N	2	t	2026-10-22 12:20:12	2026-10-22 12:20:12	2
-28	C-30	4016PNF	CAMIONETA	\N	\N	\N	2	t	2026-10-22 12:20:12	2026-10-22 12:20:12	2
-29	C-32	4034GND	CAMIONETA	\N	\N	\N	2	t	2026-10-22 12:20:12	2026-10-22 12:20:12	2
-30	C-37	4421FYF	CAMIONETA	\N	\N	\N	2	t	2026-10-22 12:20:12	2026-10-22 12:20:12	2
-31	C-38	4533DHT	CAMIONETA	\N	\N	\N	2	t	2026-10-22 12:20:12	2026-10-22 12:20:12	2
-32	C-40	5642XRT	CAMIONETA	\N	\N	\N	2	t	2026-10-22 12:20:12	2026-10-22 12:20:12	2
-33	C-42	5781DLF	CAMIONETA	\N	\N	\N	2	t	2026-10-22 12:20:12	2026-10-22 12:20:12	2
-34	C-44	6283KTH	CAMIONETA	\N	\N	\N	2	t	2026-10-22 12:20:12	2026-10-22 12:20:12	2
-35	C-45	6278GRF	CAMIONETA	\N	\N	\N	2	t	2026-10-22 12:20:12	2026-10-22 12:20:12	2
-36	CAR-01	1188CLP	FURGONETA (CARRY)	\N	\N	\N	2	t	2026-10-22 12:20:12	2026-10-22 12:20:12	2
-37	CAR-02	1188FCL	FURGONETA (CARRY)	\N	\N	\N	4	t	2026-10-22 12:20:12	2026-10-22 12:20:12	8
-38	CAR-03	2568ZZR	FURGONETA (CARRY)	\N	\N	\N	2	t	2026-10-22 12:20:12	2026-10-22 12:20:12	2
-39	M-08	1961FXP	MOTOCICLETA	\N	\N	\N	2	t	2026-10-22 12:20:12	2026-10-22 12:20:12	2
-40	M-16	1511CRU	MOTOCICLETA	\N	\N	\N	2	t	2026-10-22 12:20:12	2026-10-22 12:20:12	2
-41	M-17	1961FHB	MOTOCICLETA	\N	\N	\N	2	t	2026-10-22 12:20:12	2026-10-22 12:20:12	2
-42	M-19	1961GBD	MOTOCICLETA	\N	\N	\N	2	t	2026-10-22 12:20:12	2026-10-22 12:20:12	1
-43	M-21	1961FDI	MOTOCICLETA	\N	\N	\N	3	t	2026-10-22 12:20:12	2026-10-22 12:20:12	6
-44	M-22	1961FAY	MOTOCICLETA	\N	\N	\N	2	t	2026-10-22 12:20:12	2026-10-22 12:20:12	2
-45	M-23	1961FCF	MOTOCICLETA	\N	\N	\N	2	t	2026-10-22 12:20:12	2026-10-22 12:20:12	2
-46	M-24	1961GTH	MOTOCICLETA	\N	\N	\N	2	t	2026-10-22 12:20:12	2026-10-22 12:20:12	2
-47	M-27	2941LKS	MOTOCICLETA	\N	\N	\N	2	t	2026-10-22 12:20:12	2026-10-22 12:20:12	2
-48	M-33	2941LDT	MOTOCICLETA	\N	\N	\N	2	t	2026-10-22 12:20:12	2026-10-22 12:20:12	2
-49	M-34	2776ADE	MOTOCICLETA	\N	\N	\N	2	t	2026-10-22 12:20:12	2026-10-22 12:20:12	2
-50	M-35	2648NNE	MOTOCICLETA	\N	\N	\N	4	t	2026-10-22 12:20:12	2026-10-22 12:20:12	8
-51	M-36	2648NPH	MOTOCICLETA	\N	\N	\N	2	t	2026-10-22 12:20:12	2026-10-22 12:20:12	2
-52	M-46	3572BHD	MOTOCICLETA	\N	\N	\N	2	t	2026-10-22 12:20:12	2026-10-22 12:20:12	2
-53	M-49	3668ALK	MOTOCICLETA	\N	\N	\N	2	t	2026-10-22 12:20:12	2026-10-22 12:20:12	2
-54	M-50	3668AKG	MOTOCICLETA	\N	\N	\N	1	t	2026-10-22 12:20:12	2026-10-22 12:20:12	3
-55	M-51	3668AGU	MOTOCICLETA	\N	\N	\N	8	t	2026-10-22 12:20:12	2026-10-22 12:20:12	7
-56	M-52	3668AHA	MOTOCICLETA	\N	\N	\N	2	t	2026-10-22 12:20:12	2026-10-22 12:20:12	2
-57	M-53	3668ADH	MOTOCICLETA	\N	\N	\N	2	t	2026-10-22 12:20:12	2026-10-22 12:20:12	2
-58	M-54	3668ABB	MOTOCICLETA	\N	\N	\N	2	t	2026-10-22 12:20:12	2026-10-22 12:20:12	2
-59	M-55	3668ACE	MOTOCICLETA	\N	\N	\N	4	t	2026-10-22 12:20:12	2026-10-22 12:20:12	8
-60	M-59	3668AID	MOTOCICLETA	\N	\N	\N	2	t	2026-10-22 12:20:12	2026-10-22 12:20:12	2
-61	M-61	3689DHK	MOTOCICLETA	\N	\N	\N	2	t	2026-10-22 12:20:12	2026-10-22 12:20:12	1
-62	M-62	3689END	MOTOCICLETA	\N	\N	\N	2	t	2026-10-22 12:20:12	2026-10-22 12:20:12	2
-63	M-69	3896ZID	MOTOCICLETA	\N	\N	\N	5	t	2026-10-22 12:20:12	2026-10-22 12:20:12	4
-64	M-71	4670RPB	MOTOCICLETA	\N	\N	\N	7	t	2026-10-22 12:20:12	2026-10-22 12:20:12	5
-65	M-72	5540ARA	MOTOCICLETA	\N	\N	\N	2	t	2026-10-22 12:20:12	2026-10-22 12:20:12	1
-66	M-73	5789ESX	MOTOCICLETA	\N	\N	\N	2	t	2026-10-22 12:20:12	2026-10-22 12:20:12	2
-67	M-74	5790FFR	MOTOCICLETA	\N	\N	\N	2	t	2026-10-22 12:20:12	2026-10-22 12:20:12	2
-68	M-78	6132GDI	MOTOCICLETA	\N	\N	\N	2	t	2026-10-22 12:20:12	2026-10-22 12:20:12	2
-69	M-80	6125ZPD	MOTOCICLETA	\N	\N	\N	2	t	2026-10-22 12:20:12	2026-10-22 12:20:12	2
-70	M-81	6125ZRG	MOTOCICLETA	\N	\N	\N	2	t	2026-10-22 12:20:12	2026-10-22 12:20:12	2
-71	M-85	6125XDP	MOTOCICLETA	\N	\N	\N	7	t	2026-10-22 12:20:12	2026-10-22 12:20:12	5
-72	M-89	6569FED	MOTOCICLETA	\N	\N	\N	7	t	2026-10-22 12:20:12	2026-10-22 12:20:12	5
-73	M-90	6569FFG	MOTOCICLETA	\N	\N	\N	3	t	2026-10-22 12:20:12	2026-10-22 12:20:12	6
-74	M-91	6605EKS	MOTOCICLETA	\N	\N	\N	2	t	2026-10-22 12:20:12	2026-10-22 12:20:12	1
-75	M-92	6606PYY	MOTOCICLETA	\N	\N	\N	8	t	2026-10-22 12:20:12	2026-10-22 12:20:12	7
-76	M-93	6773YIB	MOTOCICLETA	\N	\N	\N	2	t	2026-10-22 12:20:12	2026-10-22 12:20:12	2
-77	V-04	1193AST	VAGONETA	\N	\N	\N	2	t	2026-10-22 12:20:12	2026-10-22 12:20:12	2
-78	V-09	3445UGG	VAGONETA	\N	\N	\N	2	t	2026-10-22 12:20:12	2026-10-22 12:20:12	2
-79	V-13	5744TSS	VAGONETA	\N	\N	\N	2	t	2026-10-22 12:20:12	2026-10-22 12:20:12	2
-80	V-14	3876YNP	VAGONETA	\N	\N	\N	2	t	2026-10-22 12:20:12	2026-10-22 12:20:12	2
-81	VD-09	2109KYX	VAGONETA	\N	\N	\N	2	t	2026-10-22 12:20:12	2026-10-22 12:20:12	2
-82	VD-10	2211RNR	VAGONETA	\N	\N	\N	2	t	2026-10-22 12:20:12	2026-10-22 12:20:12	2
-83	VD-12	5325DNI	VAGONETA	\N	\N	\N	2	t	2026-10-22 12:20:12	2026-10-22 12:20:12	2
-84	VD-14	2511CKF	VAGONETA	\N	\N	\N	2	t	2026-10-22 12:20:12	2026-10-22 12:20:12	2
-85	VD-15	4795GYN	VAGONETA	\N	\N	\N	8	t	2026-10-22 12:20:12	2026-10-22 12:20:12	7
-86	VD-16	4124SIT	VAGONETA	\N	\N	\N	2	t	2026-10-22 12:20:12	2026-10-22 12:20:12	1
-87	VD-18	4103CTY	VAGONETA	\N	\N	\N	5	t	2026-10-22 12:20:12	2026-10-22 12:20:12	4
-88	VD-22	4556RBI	VAGONETA	\N	\N	\N	2	t	2026-10-22 12:20:12	2026-10-22 12:20:12	2
-89	VD-23	1708FTS	VAGONETA	\N	\N	\N	8	t	2026-10-22 12:20:12	2026-10-22 12:20:12	7
-90	VD-25	2534TCX	VAGONETA	\N	\N	\N	2	t	2026-10-22 12:20:12	2026-10-22 12:20:12	2
-91	VD-27	4148CHI	VAGONETA	\N	\N	\N	2	t	2026-10-22 12:20:12	2026-10-22 12:20:12	2
-92	AP-01	2120CAG	AMBULACIA POLICIAL	\N	\N	\N	6	t	2026-10-22 12:20:12	2026-10-22 12:20:12	10
-93	AP-02	5747EIG	AMBULACIA POLICIAL	\N	\N	\N	6	t	2026-10-22 12:20:12	2026-10-22 12:20:12	10
-94	CP-02	2101TXC	CAMIONETA	\N	\N	\N	6	t	2026-10-22 12:20:12	2026-10-22 12:20:12	9
-95	CP-03	2101TYF	CAMIONETA	\N	\N	\N	6	t	2026-10-22 12:20:12	2026-10-22 12:20:12	9
-96	CP-04	2263ULT	CAMIONETA	\N	\N	\N	6	t	2026-10-22 12:20:12	2026-10-22 12:20:12	9
-97	CP-06	2893DSC	CAMIONETA	\N	\N	\N	6	t	2026-10-22 12:20:12	2026-10-22 12:20:12	9
-98	CP-07	2893DTF	CAMIONETA	\N	\N	\N	6	t	2026-10-22 12:20:12	2026-10-22 12:20:12	9
-99	CP-08	2981BPP	CAMIONETA	\N	\N	\N	6	t	2026-10-22 12:20:12	2026-10-22 12:20:12	9
-100	CP-09	3063KXF	CAMIONETA	\N	\N	\N	6	t	2026-10-22 12:20:12	2026-10-22 12:20:12	9
-101	CP-10	3063KUC	CAMIONETA	\N	\N	\N	6	t	2026-10-22 12:20:12	2026-10-22 12:20:12	9
-102	CP-11	3063KYI	CAMIONETA	\N	\N	\N	6	t	2026-10-22 12:20:12	2026-10-22 12:20:12	9
-103	CP-13	3447DRK	CAMIONETA	\N	\N	\N	6	t	2026-10-22 12:20:12	2026-10-22 12:20:12	10
-104	CP-14	3447DPG	CAMIONETA	\N	\N	\N	6	t	2026-10-22 12:20:12	2026-10-22 12:20:12	10
-105	CP-16	3623RXL	CAMIONETA	\N	\N	\N	6	t	2026-10-22 12:20:12	2026-10-22 12:20:12	10
-106	CP-17	3623RYR	CAMIONETA	\N	\N	\N	6	t	2026-10-22 12:20:12	2026-10-22 12:20:12	10
-107	CP-20	4810CXS	CAMIONETA	\N	\N	\N	6	t	2026-10-22 12:20:12	2026-10-22 12:20:12	10
-108	CP-21	5185XPU	CAMIONETA	\N	\N	\N	6	t	2026-10-22 12:20:12	2026-10-22 12:20:12	10
-109	CP-22	5202TBF	CAMIONETA	\N	\N	\N	6	t	2026-10-22 12:20:12	2026-10-22 12:20:12	10
-110	CP-23	6278GSI	CAMIONETA	\N	\N	\N	6	t	2026-10-22 12:20:12	2026-10-22 12:20:12	10
-111	CP-24	6484PCD	VAGONETA	\N	\N	\N	6	t	2026-10-22 12:20:12	2026-10-22 12:20:12	10
-112	MP-01	1961FGX	MOTOCICLETA	\N	\N	\N	6	t	2026-10-22 12:20:12	2026-10-22 12:20:12	10
-113	MP-21	3171EXX	MOTOCICLETA	\N	\N	\N	6	t	2026-10-22 12:20:12	2026-10-22 12:20:12	10
-114	MP-26	3171GSL	MOTOCICLETA	\N	\N	\N	6	t	2026-10-22 12:20:12	2026-10-22 12:20:12	10
-115	MP-27	3171GRH	MOTOCICLETA	\N	\N	\N	6	t	2026-10-22 12:20:12	2026-10-22 12:20:12	10
-116	MP-34	3310FEA	MOTOCICLETA	\N	\N	\N	6	t	2026-10-22 12:20:12	2026-10-22 12:20:12	10
-117	MP-37	3310FBL	MOTOCICLETA	\N	\N	\N	6	t	2026-10-22 12:20:12	2026-10-22 12:20:12	10
-118	MP-38	3310FAH	MOTOCICLETA	\N	\N	\N	6	t	2026-10-22 12:20:12	2026-10-22 12:20:12	10
-119	MP-41	3533THH	MOTOCICLETA	\N	\N	\N	6	t	2026-10-22 12:20:12	2026-10-22 12:20:12	10
-120	MP-50	3533TGE	MOTOCICLETA	\N	\N	\N	6	t	2026-10-22 12:20:12	2026-10-22 12:20:12	10
-121	MP-51	3533TCN	MOTOCICLETA	\N	\N	\N	6	t	2026-10-22 12:20:12	2026-10-22 12:20:12	10
-122	MP-52	3533TAF	MOTOCICLETA	\N	\N	\N	6	t	2026-10-22 12:20:12	2026-10-22 12:20:12	10
-123	MP-54	4885RNL	MOTOCICLETA	\N	\N	\N	6	t	2026-10-22 12:20:12	2026-10-22 12:20:12	10
-124	MP-55	4891ECP	MOTOCICLETA	\N	\N	\N	6	t	2026-10-22 12:20:12	2026-10-22 12:20:12	10
-125	MP-56	4891EDT	MOTOCICLETA	\N	\N	\N	6	t	2026-10-22 12:20:12	2026-10-22 12:20:12	10
-126	MP-57	4962DAH	MOTOCICLETA	\N	\N	\N	6	t	2026-10-22 12:20:12	2026-10-22 12:20:12	10
-127	MP-58	4962DBL	MOTOCICLETA	\N	\N	\N	6	t	2026-10-22 12:20:12	2026-10-22 12:20:12	10
-128	MP-59	4962DCR	MOTOCICLETA	\N	\N	\N	6	t	2026-10-22 12:20:12	2026-10-22 12:20:12	10
-129	MP-60	5557XZX	MOTOCICLETA	\N	\N	\N	6	t	2026-10-22 12:20:12	2026-10-22 12:20:12	10
-130	MP-61	5557YAY	MOTOCICLETA	\N	\N	\N	6	t	2026-10-22 12:20:12	2026-10-22 12:20:12	10
-131	MP-62	5557XUI	MOTOCICLETA	\N	\N	\N	6	t	2026-10-22 12:20:12	2026-10-22 12:20:12	10
-132	MP-63	5557XXN	MOTOCICLETA	\N	\N	\N	6	t	2026-10-22 12:20:12	2026-10-22 12:20:12	10
-133	MP-64	5557XYS	MOTOCICLETA	\N	\N	\N	6	t	2026-10-22 12:20:12	2026-10-22 12:20:12	10
-134	MP-65	5557YBC	MOTOCICLETA	\N	\N	\N	6	t	2026-10-22 12:20:12	2026-10-22 12:20:12	10
-135	MP-66	5890GDN	MOTOCICLETA	\N	\N	\N	6	t	2026-10-22 12:20:12	2026-10-22 12:20:12	10
-136	MP-67	6111CKU	MOTOCICLETA	\N	\N	\N	6	t	2026-10-22 12:20:12	2026-10-22 12:20:12	10
-137	MP-68	6111CIR	MOTOCICLETA	\N	\N	\N	6	t	2026-10-22 12:20:12	2026-10-22 12:20:12	10
-138	MP-69	6518HHA	MOTOCICLETA	\N	\N	\N	6	t	2026-10-22 12:20:12	2026-10-22 12:20:12	10
-139	MP-70	6518HGU	MOTOCICLETA	\N	\N	\N	6	t	2026-10-22 12:20:12	2026-10-22 12:20:12	10
-140	MP-71	6518HFR	MOTOCICLETA	\N	\N	\N	6	t	2026-10-22 12:20:12	2026-10-22 12:20:12	10
-141	MP-72	6518HEL	MOTOCICLETA	\N	\N	\N	6	t	2026-10-22 12:20:12	2026-10-22 12:20:12	10
-142	VP-03	5221YUH	VAGONETA POLICIAL	\N	\N	\N	6	t	2026-10-22 12:20:12	2026-10-22 12:20:12	10
-143	VP-04	5677ZRD	VAGONETA POLICIAL	\N	\N	\N	6	t	2026-10-22 12:20:12	2026-10-22 12:20:12	10
+2	C-01	942GLY	CAMIONETA	JAPONESA	MAZDA	PLOMO	2	t	2026-10-22 12:20:11	2026-10-24 12:01:27	1
+3	C-04	1794HIL	CAMIONETA	JAPONESA	NISSAN	BLANCO	2	t	2026-10-22 12:20:11	2026-10-24 12:02:46	1
+4	C-05	1882FIH	CAMIONETA	JAPONESA	NISSAN	ROJO	2	t	2026-10-22 12:20:11	2026-10-24 12:03:24	1
+6	C-07	2263XUT	CAMIONETA	JAPONESA	TOYOTA	CAFE PLOMO	7	t	2026-10-22 12:20:11	2026-10-24 12:05:39	5
+7	C-08	2295SUT	CAMIONETA	JAPONESA	TOYOTA	BLANCO	8	t	2026-10-22 12:20:11	2026-10-24 12:06:12	7
+8	C-09	2295YTU	CAMIONETA	JAPONESA	TOYOTA	BLANCO	2	t	2026-10-22 12:20:11	2026-10-24 20:38:31	1
+9	C-10	2295YUA	CAMIONETA	JAPONESA	TOYOTA	GRIS	2	t	2026-10-22 12:20:11	2026-10-24 20:39:28	1
+10	C-11	2838DLK	CAMIONETA	JAPONESA	NISSAN	DORADA	2	t	2026-10-22 12:20:11	2026-10-24 20:40:14	1
+12	C-13	2522LKL	CAMIONETA	JAPONESA	NISSAN	AZUL	2	t	2026-10-22 12:20:11	2026-10-24 20:44:11	2
+13	C-15	2859BGB	CAMIONETA	JAPONESA	NISSAN	GUINDA	2	t	2026-10-22 12:20:11	2026-10-24 20:44:49	2
+14	C-16	2877BLX	CAMIONETA	JAPONESA	NISSAN	AZUL	2	t	2026-10-22 12:20:11	2026-10-24 20:45:22	2
+15	C-17	2909YTD	CAMIONETA	JAPONESA	TOYOTA	AZUL	8	t	2026-10-22 12:20:11	2026-10-24 20:45:52	7
+16	C-18	2909YUG	CAMIONETA	JAPONESA	TOYOTA	BLANCO	2	t	2026-10-22 12:20:11	2026-10-24 20:46:20	2
+18	C-20	3012ATS	CAMIONETA	JAPONESA	NISSAN	BLANCO	2	t	2026-10-22 12:20:12	2026-10-24 20:47:26	2
+19	C-21	3028HND	CAMIONETA	JAPONESA	NISSAN	AZUL	2	t	2026-10-22 12:20:12	2026-10-24 20:48:09	2
+20	C-22	3028HPG	CAMIONETA	JAPONESA	NISSAN	AZUL	2	t	2026-10-22 12:20:12	2026-10-24 20:48:39	2
+21	C-23	3109XLC	CAMIONETA	JAPONESA	TOYOTA	BLANCO	2	t	2026-10-22 12:20:12	2026-10-24 20:49:05	2
+22	C-24	3115TTT	CAMIONETA	JAPONESA	TOYOTA	ROJO	2	t	2026-10-22 12:20:12	2026-10-24 20:49:34	2
+24	C-26	3807XLK	CAMIONETA	JAPONESA	NISSAN	BLANCO	2	t	2026-10-22 12:20:12	2026-10-24 20:50:29	2
+25	C-27	3807XID	CAMIONETA	JAPONESA	GREAT WALL	BLANCO	2	t	2026-10-22 12:20:12	2026-10-24 20:50:57	2
+26	C-28	3847KAH	CAMIONETA	CHINA	GREAT WALL	BLANCO	2	t	2026-10-22 12:20:12	2026-10-24 20:51:23	2
+27	C-29	3992NII	CAMIONETA	MEXICANA	NISSAN	BLANCO	2	t	2026-10-22 12:20:12	2026-10-24 20:52:01	2
+28	C-30	4016PNF	CAMIONETA	TAILANDIA	TOYOTA	PLATA METAL	2	t	2026-10-22 12:20:12	2026-10-24 20:52:42	2
+30	C-37	4421FYF	CAMIONETA	TAILANDIA	TOYOTA	PLATA METAL	2	t	2026-10-22 12:20:12	2026-10-24 20:55:00	2
+31	C-38	4533DHT	CAMIONETA	TAILANDIA	TOYOTA	PLATA METAL	2	t	2026-10-22 12:20:12	2026-10-24 20:55:31	2
+32	C-40	5642XRT	CAMIONETA	JAPONESA	TOYOTA	NEGRO	2	t	2026-10-22 12:20:12	2026-10-24 20:55:55	2
+33	C-42	5781DLF	CAMIONETA	JAPONESA	TOYOTA	ROJO	2	t	2026-10-22 12:20:12	2026-10-24 20:56:27	2
+35	C-45	6278GRF	CAMIONETA	JAPONESA	TOYOTA	BLANCO	2	t	2026-10-22 12:20:12	2026-10-24 20:57:43	2
+36	CAR-01	1188CLP	FURGONETA (CARRY)	JAPONESA	SUZUKI	PLATEADO	2	t	2026-10-22 12:20:12	2026-10-24 20:59:09	2
+37	CAR-02	1188FCL	FURGONETA (CARRY)	JAPONESA	SUZUKI	AZUL	4	t	2026-10-22 12:20:12	2026-10-24 20:59:44	8
+38	CAR-03	2568ZZR	FURGONETA	JAPONESA	SUZUKI	BLANCO	2	t	2026-10-22 12:20:12	2026-10-24 21:00:35	2
+39	M-08	1961FXP	MOTOCICLETA	JAPONESA	HONDA	ROJO	2	t	2026-10-22 12:20:12	2026-10-24 21:01:40	2
+40	M-16	1511CRU	MOTOCICLETA	JAPONESA	HONDA	NEGRO	2	t	2026-10-22 12:20:12	2026-10-24 21:02:19	2
+41	M-17	1961FHB	MOTOCICLETA	JAPONESA	HONDA	NEGRO	2	t	2026-10-22 12:20:12	2026-10-24 21:02:43	2
+42	M-19	1961GBD	MOTOCICLETA	JAPONESA	ROJO	HONDA	2	t	2026-10-22 12:20:12	2026-10-24 21:03:17	1
+44	M-22	1961FAY	MOTOCICLETA	JAPONESA	HONDA	ROJO	2	t	2026-10-22 12:20:12	2026-10-24 21:04:17	2
+45	M-23	1961FCF	MOTOCICLETA	JAPONESA	HONDA	BLANCO	2	t	2026-10-22 12:20:12	2026-10-24 21:04:45	2
+46	M-24	1961GTH	MOTOCICLETA	JAPONESA	HONDA	BLANCO	2	t	2026-10-22 12:20:12	2026-10-24 21:05:29	2
+48	M-33	2941LDT	MOTOCICLETA	JAPONESA	HONDA	ROJO	2	t	2026-10-22 12:20:12	2026-10-24 21:05:59	2
+47	M-27	2941LKS	MOTOCICLETA	JAPONESA	HONDA	AZUL	2	t	2026-10-22 12:20:12	2026-10-24 21:06:26	2
+49	M-34	2776ADE	MOTOCICLETA	JAPONESA	HONDA	ROJO	2	t	2026-10-22 12:20:12	2026-10-24 21:07:21	2
+50	M-35	2648NNE	MOTOCICLETA	JAPONESA	HONDA	ROJO	4	t	2026-10-22 12:20:12	2026-10-24 21:07:55	8
+51	M-36	2648NPH	MOTOCICLETA	JAPONESA	HONDA	ROJO	2	t	2026-10-22 12:20:12	2026-10-24 21:08:30	2
+52	M-46	3572BHD	MOTOCICLETA	JAPONESA	HONDA	ROJO	2	t	2026-10-22 12:20:12	2026-10-24 21:09:03	2
+54	M-50	3668AKG	MOTOCICLETA	JAPONESA	HONDA	ROJO	1	t	2026-10-22 12:20:12	2026-10-24 21:09:58	3
+55	M-51	3668AGU	MOTOCICLETA	JAPONESA	HONDA	ROJO	8	t	2026-10-22 12:20:12	2026-10-24 21:10:41	7
+56	M-52	3668AHA	MOTOCICLETA	JAPONESA	HONDA	ROJO	2	t	2026-10-22 12:20:12	2026-10-24 21:11:19	2
+57	M-53	3668ADH	MOTOCICLETA	JAPONESA	HONDA	BLANCO	2	t	2026-10-22 12:20:12	2026-10-24 21:11:52	2
+58	M-54	3668ABB	MOTOCICLETA	JAPONESA	HONDA	BLANCO	2	t	2026-10-22 12:20:12	2026-10-24 21:12:30	2
+59	M-55	3668ACE	MOTOCICLETA	JAPONESA	HONDA	ROJO	4	t	2026-10-22 12:20:12	2026-10-24 21:12:57	8
+60	M-59	3668AID	MOTOCICLETA	JAPONESA	HONDA	ROJO	2	t	2026-10-22 12:20:12	2026-10-24 21:13:25	2
+61	M-61	3689DHK	MOTOCICLETA	JAPONESA	HONDA	ROJA	2	t	2026-10-22 12:20:12	2026-10-24 21:13:55	1
+62	M-62	3689END	MOTOCICLETA	JAPONESA	HONDA	ROJO	2	t	2026-10-22 12:20:12	2026-10-24 21:14:20	2
+63	M-69	3896ZID	MOTOCICLETA	JAPONESA	HONDA	ROJO	5	t	2026-10-22 12:20:12	2026-10-24 21:15:10	4
+65	M-72	5540ARA	MOTOCICLETA	JAPONESA	HONDA	NEGRO	2	t	2026-10-22 12:20:12	2026-10-24 21:16:06	1
+66	M-73	5789ESX	MOTOCICLETA	JAPONESA	HONDA	NEGRO	2	t	2026-10-22 12:20:12	2026-10-24 21:16:38	2
+67	M-74	5790FFR	MOTOCICLETA	JAPONESA	HONDA	NEGRO	2	t	2026-10-22 12:20:12	2026-10-24 21:17:09	2
+68	M-78	6132GDI	MOTOCICLETA	JAPONESA	HIMALAYA	ROJO	2	t	2026-10-22 12:20:12	2026-10-24 21:17:37	2
+69	M-80	6125ZPD	MOTOCICLETA	JAPONESA	HONDA	ROJO	2	t	2026-10-22 12:20:12	2026-10-24 21:18:15	2
+70	M-81	6125ZRG	MOTOCICLETA	JAPONESA	HONDA	ROJO	2	t	2026-10-22 12:20:12	2026-10-24 21:18:40	2
+71	M-85	6125XDP	MOTOCICLETA	JAPONESA	HONDA	BLANCO	7	t	2026-10-22 12:20:12	2026-10-24 21:19:04	5
+72	M-89	6569FED	MOTOCICLETA	JAPONESA	HONDA	BLANCO	7	t	2026-10-22 12:20:12	2026-10-24 21:20:13	5
+1	B-01	2731NXF	BUS DEPORTIVO	JAPONESA	TOYOTA	BLANCO	2	t	2026-10-22 12:20:11	2026-10-24 11:54:29	2
+74	M-91	6605EKS	MOTOCICLETA	JAPONESA	HONDA	BLANCO	2	t	2026-10-22 12:20:12	2026-10-24 21:21:07	1
+75	M-92	6606PYY	MOTOCICLETA	JAPONESA	HONDA	NEGRO	8	t	2026-10-22 12:20:12	2026-10-24 21:21:32	7
+76	M-93	6773YIB	MOTOCICLETA	JAPONESA	HONDA	AZUL	2	t	2026-10-22 12:20:12	2026-10-24 21:21:57	2
+78	V-09	3445UGG	VAGONETA	JAPONESA	TOYOTA	NEGRO	2	t	2026-10-22 12:20:12	2026-10-24 21:22:49	2
+79	V-13	5744TSS	VAGONETA	JAPONESA	TOYOTA	DORADO	2	t	2026-10-22 12:20:12	2026-10-24 21:23:27	2
+80	V-14	3876YNP	VAGONETA	JAPONESA	TOYOTA	PLOMO	2	t	2026-10-22 12:20:12	2026-10-24 21:23:51	2
+81	VD-09	2109KYX	VAGONETA	JAPONESA	TOYOTA	VERDE	2	t	2026-10-22 12:20:12	2026-10-24 21:24:21	2
+82	VD-10	2211RNR	VAGONETA	CHINA	FOTON	PLOMO	2	t	2026-10-22 12:20:12	2026-10-24 21:24:55	2
+83	VD-12	5325DNI	VAGONETA	CHINA	FOTON	PLOMO	2	t	2026-10-22 12:20:12	2026-10-24 21:25:33	2
+85	VD-15	4795GYN	VAGONETA	COREANA	KIA	BLANCO	8	t	2026-10-22 12:20:12	2026-10-24 21:26:56	7
+86	VD-16	4124SIT	VAGONETA	COREANA	KIA	PLATEADO	2	t	2026-10-22 12:20:12	2026-10-24 21:27:28	1
+87	VD-18	4103CTY	VAGONETA	JAPONESA	TOYOTA	PLOMO	5	t	2026-10-22 12:20:12	2026-10-24 21:28:17	4
+88	VD-22	4556RBI	VAGONETA	COREANA	KIA	PLATEADO	2	t	2026-10-22 12:20:12	2026-10-24 21:28:49	2
+89	VD-23	1708FTS	VAGONETA	JAPONESA	TOYOTA	PLOMO	8	t	2026-10-22 12:20:12	2026-10-24 21:29:39	7
+91	VD-27	4148CHI	VAGONETA	COREA	KIA	ROJO	2	t	2026-10-22 12:20:12	2026-10-24 21:31:13	2
+92	AP-01	2120CAG	AMBULACIA POLICIAL	JAPONESA	TOYOTA	ROJO	6	t	2026-10-22 12:20:12	2026-10-24 21:33:21	10
+93	AP-02	5747EIG	AMBULACIA POLICIAL	JAPONESA	HONDA	ROJO	6	t	2026-10-22 12:20:12	2026-10-24 21:36:26	10
+94	CP-02	2101TXC	CAMIONETA		TOYOTA	BLANCO	6	t	2026-10-22 12:20:12	2026-10-24 21:37:39	9
+95	CP-03	2101TYF	CAMIONETA		NISSAN	BLANCO	6	t	2026-10-22 12:20:12	2026-10-24 21:38:05	9
+96	CP-04	2263ULT	CAMIONETA		NISSAN	BLANCO	6	t	2026-10-22 12:20:12	2026-10-24 21:38:50	9
+97	CP-06	2893DSC	CAMIONETA		NISSAN	BLANCO	6	t	2026-10-22 12:20:12	2026-10-24 21:39:33	9
+98	CP-07	2893DTF	CAMIONETA		NISSAN	BLANCO	6	t	2026-10-22 12:20:12	2026-10-24 21:40:02	9
+99	CP-08	2981BPP	CAMIONETA		NISSAN	BLANCO	6	t	2026-10-22 12:20:12	2026-10-24 21:40:33	9
+101	CP-10	3063KUC	CAMIONETA		NISSAN	BLANCO	6	t	2026-10-22 12:20:12	2026-10-24 21:41:27	9
+102	CP-11	3063KYI	CAMIONETA		NISSAN	BLANCO	6	t	2026-10-22 12:20:12	2026-10-24 21:42:16	9
+103	CP-13	3447DRK	CAMIONETA		NISSAN	BLANCO	6	t	2026-10-22 12:20:12	2026-10-24 21:42:36	10
+104	CP-14	3447DPG	CAMIONETA		NISSAN	BLANCO	6	t	2026-10-22 12:20:12	2026-10-24 21:43:11	10
+105	CP-16	3623RXL	CAMIONETA		TOYOTA	BLANCO	6	t	2026-10-22 12:20:12	2026-10-24 21:43:51	10
+106	CP-17	3623RYR	CAMIONETA		TOYOTA	BLANCO	6	t	2026-10-22 12:20:12	2026-10-24 21:44:20	10
+107	CP-20	4810CXS	CAMIONETA		TOYOTA	BLANCO	6	t	2026-10-22 12:20:12	2026-10-24 21:44:45	10
+108	CP-21	5185XPU	CAMIONETA		TOYOTA	BLANCO	6	t	2026-10-22 12:20:12	2026-10-24 21:45:06	10
+110	CP-23	6278GSI	CAMIONETA		TOYOTA	BLANCO	6	t	2026-10-22 12:20:12	2026-10-24 21:46:05	10
+111	CP-24	6484PCD	VAGONETA		KIA	BLANCO	6	t	2026-10-22 12:20:12	2026-10-24 21:46:28	10
+112	MP-01	1961FGX	MOTOCICLETA		TOYOTA	BLANCO	6	t	2026-10-22 12:20:12	2026-10-24 21:46:52	10
+113	MP-21	3171EXX	MOTOCICLETA		TOYOTA	BLANCO	6	t	2026-10-22 12:20:12	2026-10-24 21:47:26	10
+114	MP-26	3171GSL	MOTOCICLETA		TOYOTA	BLANCO	6	t	2026-10-22 12:20:12	2026-10-24 21:47:48	10
+115	MP-27	3171GRH	MOTOCICLETA	JAPONESA	HONDA	BLANCO	6	t	2026-10-22 12:20:12	2026-10-24 21:48:40	10
+116	MP-34	3310FEA	MOTOCICLETA	JAPONESA	HONDA	ROJO	6	t	2026-10-22 12:20:12	2026-10-24 21:49:04	10
+117	MP-37	3310FBL	MOTOCICLETA	JAPONESA	HONDA	ROJO	6	t	2026-10-22 12:20:12	2026-10-24 21:49:35	10
+119	MP-41	3533THH	MOTOCICLETA	JAPONESA	HONDA	BLANCO	6	t	2026-10-22 12:20:12	2026-10-24 21:51:26	10
+120	MP-50	3533TGE	MOTOCICLETA	JAPONESA	HONDA	BLANCO	6	t	2026-10-22 12:20:12	2026-10-24 21:51:52	10
+121	MP-51	3533TCN	MOTOCICLETA	JAPONESA	HONDA	BLANCO	6	t	2026-10-22 12:20:12	2026-10-24 21:52:16	10
+122	MP-52	3533TAF	MOTOCICLETA	JAPONESA	HONDA	BLANCO	6	t	2026-10-22 12:20:12	2026-10-24 21:52:42	10
+123	MP-54	4885RNL	MOTOCICLETA	JAPONESA	HONDA	BLANCO	6	t	2026-10-22 12:20:12	2026-10-24 21:53:04	10
+124	MP-55	4891ECP	MOTOCICLETA	JAPONESA	HONDA	ROJO	6	t	2026-10-22 12:20:12	2026-10-24 21:53:35	10
+125	MP-56	4891EDT	MOTOCICLETA	JAPONESA	HONDA	BLANCO	6	t	2026-10-22 12:20:12	2026-10-24 21:54:01	10
+126	MP-57	4962DAH	MOTOCICLETA	JAPONESA	HONDA	BLANCO	6	t	2026-10-22 12:20:12	2026-10-24 21:54:23	10
+127	MP-58	4962DBL	MOTOCICLETA	JAPONESA	HONDA	BLANCO	6	t	2026-10-22 12:20:12	2026-10-24 21:54:45	10
+128	MP-59	4962DCR	MOTOCICLETA	JAPONESA	HONDA	BLANCO	6	t	2026-10-22 12:20:12	2026-10-24 21:55:07	10
+130	MP-61	5557YAY	MOTOCICLETA	JAPONESA	HONDA	BLANCO	6	t	2026-10-22 12:20:12	2026-10-24 21:55:58	10
+131	MP-62	5557XUI	MOTOCICLETA	JAPONESA	HONDA	BLANCO	6	t	2026-10-22 12:20:12	2026-10-24 21:56:31	10
+132	MP-63	5557XXN	MOTOCICLETA	JAPONESA	HONDA	NEGRO	6	t	2026-10-22 12:20:12	2026-10-24 21:57:10	10
+133	MP-64	5557XYS	MOTOCICLETA	JAPONESA	HONDA	NEGRO	6	t	2026-10-22 12:20:12	2026-10-24 21:57:34	10
+134	MP-65	5557YBC	MOTOCICLETA	JAPONESA	HONDA	NEGRO	6	t	2026-10-22 12:20:12	2026-10-24 21:58:18	10
+135	MP-66	5890GDN	MOTOCICLETA	JAPONESA	HONDA	NEGRO	6	t	2026-10-22 12:20:12	2026-10-24 21:58:41	10
+136	MP-67	6111CKU	MOTOCICLETA	JAPONESA	HONDA	BLANCO	6	t	2026-10-22 12:20:12	2026-10-24 22:01:41	10
+137	MP-68	6111CIR	MOTOCICLETA	JAPONESA	HONDA	BLANCO	6	t	2026-10-22 12:20:12	2026-10-24 22:02:05	10
+138	MP-69	6518HHA	MOTOCICLETA	JAPONESA	HONDA	BLANCO	6	t	2026-10-22 12:20:12	2026-10-24 22:02:56	10
+140	MP-71	6518HFR	MOTOCICLETA	JAPONESA	HONDA	BLANCO	6	t	2026-10-22 12:20:12	2026-10-24 22:03:48	10
+141	MP-72	6518HEL	MOTOCICLETA	JAPONESA	HONDA	BLANCO	6	t	2026-10-22 12:20:12	2026-10-24 22:04:15	10
+142	VP-03	5221YUH	VAGONETA POLICIAL	JAPONESA	NISSAN	BLANCO	6	t	2026-10-22 12:20:12	2026-10-24 22:04:51	10
+143	VP-04	5677ZRD	VAGONETA	JAPONESA	TOYOTA	BLANCO	6	t	2026-10-22 12:20:12	2026-10-24 22:05:44	10
+5	C-06	2264FHC	CAMIONETA	JAPONESA	TOYOTA	PLOMO	2	t	2026-10-22 12:20:11	2026-10-24 12:04:09	2
+11	C-12	2522LIH	CAMIONETA	JAPONESA	NISSAN	AZUL	2	t	2026-10-22 12:20:11	2026-10-24 20:41:40	1
+23	C-25	3784ULY	CAMIONETA	JAPONESA	NISSAN	BLANCO	2	t	2026-10-22 12:20:12	2026-10-24 20:50:05	2
+17	C-19	2987CSE	CAMIONETA	JAPONESA	TOYOTA	PLATA METAL	2	t	2026-10-22 12:20:11	2026-10-24 20:53:44	2
+29	C-32	4034GND	CAMIONETA	MEXICANA	TOYOTA	PLATA METAL	2	t	2026-10-22 12:20:12	2026-10-24 20:54:29	2
+34	C-44	6283KTH	CAMIONETA	JAPONESA	TOYOTA	PLATEADO	2	t	2026-10-22 12:20:12	2026-10-24 20:57:09	2
+43	M-21	1961FDI	MOTOCICLETA	JAPONESA	HONDA	BLANCO	3	t	2026-10-22 12:20:12	2026-10-24 21:03:47	6
+53	M-49	3668ALK	MOTOCICLETA	JAPONESA	HONDA	ROJO	2	t	2026-10-22 12:20:12	2026-10-24 21:09:32	2
+64	M-71	4670RPB	MOTOCICLETA	JAPONESA	HONDA	ROJO	7	t	2026-10-22 12:20:12	2026-10-24 21:15:34	5
+73	M-90	6569FFG	MOTOCICLETA	JAPONESA	HONDA	BLANCO	3	t	2026-10-22 12:20:12	2026-10-24 21:20:39	6
+77	V-04	1193AST	VAGONETA	JAPONESA	TOYOTA	PLOMO	2	t	2026-10-22 12:20:12	2026-10-24 21:22:24	2
+84	VD-14	2511CKF	VAGONETA	JAPONESA	MITSUBISHI	PERLA	2	t	2026-10-22 12:20:12	2026-10-24 21:26:19	2
+90	VD-25	2534TCX	VAGONETA	AMERICANA	TOYOTA	PLOMO	2	t	2026-10-22 12:20:12	2026-10-24 21:30:17	2
+100	CP-09	3063KXF	CAMIONETA		NISSAN	BLANCO	6	t	2026-10-22 12:20:12	2026-10-24 21:41:05	9
+109	CP-22	5202TBF	CAMIONETA		TOYOTA	BLANCO	6	t	2026-10-22 12:20:12	2026-10-24 21:45:38	10
+118	MP-38	3310FAH	MOTOCICLETA	JAPONESA	HONDA	ROJO	6	t	2026-10-22 12:20:12	2026-10-24 21:50:53	10
+129	MP-60	5557XZX	MOTOCICLETA	JAPONESA	HONDA	BLANCO	6	t	2026-10-22 12:20:12	2026-10-24 21:55:34	10
+139	MP-70	6518HGU	MOTOCICLETA	JAPONESA	HONDA	BLANCO	6	t	2026-10-22 12:20:12	2026-10-24 22:03:27	10
 \.
 
 
@@ -2071,14 +2687,14 @@ SELECT pg_catalog.setval('public.aperturas_programaticas_id_seq', 10, true);
 -- Name: auditorias_id_seq; Type: SEQUENCE SET; Schema: public; Owner: postgres
 --
 
-SELECT pg_catalog.setval('public.auditorias_id_seq', 1798, true);
+SELECT pg_catalog.setval('public.auditorias_id_seq', 17876, true);
 
 
 --
 -- Name: entregas_policia_id_seq; Type: SEQUENCE SET; Schema: public; Owner: postgres
 --
 
-SELECT pg_catalog.setval('public.entregas_policia_id_seq', 4, true);
+SELECT pg_catalog.setval('public.entregas_policia_id_seq', 13, true);
 
 
 --
@@ -2099,14 +2715,14 @@ SELECT pg_catalog.setval('public.fuentes_financiamiento_id_seq', 2, true);
 -- Name: lotes_vales_id_seq; Type: SEQUENCE SET; Schema: public; Owner: postgres
 --
 
-SELECT pg_catalog.setval('public.lotes_vales_id_seq', 3, true);
+SELECT pg_catalog.setval('public.lotes_vales_id_seq', 16, true);
 
 
 --
 -- Name: migrations_id_seq; Type: SEQUENCE SET; Schema: public; Owner: postgres
 --
 
-SELECT pg_catalog.setval('public.migrations_id_seq', 35, true);
+SELECT pg_catalog.setval('public.migrations_id_seq', 37, true);
 
 
 --
@@ -2141,14 +2757,14 @@ SELECT pg_catalog.setval('public.roles_id_seq', 3, true);
 -- Name: series_vales_id_seq; Type: SEQUENCE SET; Schema: public; Owner: postgres
 --
 
-SELECT pg_catalog.setval('public.series_vales_id_seq', 1, true);
+SELECT pg_catalog.setval('public.series_vales_id_seq', 2, true);
 
 
 --
 -- Name: solicitudes_contrasena_id_seq; Type: SEQUENCE SET; Schema: public; Owner: postgres
 --
 
-SELECT pg_catalog.setval('public.solicitudes_contrasena_id_seq', 1, false);
+SELECT pg_catalog.setval('public.solicitudes_contrasena_id_seq', 3, true);
 
 
 --
@@ -2162,7 +2778,7 @@ SELECT pg_catalog.setval('public.tipos_combustible_id_seq', 2, true);
 -- Name: unidades_id_seq; Type: SEQUENCE SET; Schema: public; Owner: postgres
 --
 
-SELECT pg_catalog.setval('public.unidades_id_seq', 8, true);
+SELECT pg_catalog.setval('public.unidades_id_seq', 12, true);
 
 
 --
@@ -2176,14 +2792,14 @@ SELECT pg_catalog.setval('public.usuarios_id_seq', 10, true);
 -- Name: vales_combustible_id_seq; Type: SEQUENCE SET; Schema: public; Owner: postgres
 --
 
-SELECT pg_catalog.setval('public.vales_combustible_id_seq', 802, true);
+SELECT pg_catalog.setval('public.vales_combustible_id_seq', 189451, true);
 
 
 --
 -- Name: vehiculos_id_seq; Type: SEQUENCE SET; Schema: public; Owner: postgres
 --
 
-SELECT pg_catalog.setval('public.vehiculos_id_seq', 143, true);
+SELECT pg_catalog.setval('public.vehiculos_id_seq', 144, true);
 
 
 --
@@ -2371,14 +2987,6 @@ ALTER TABLE ONLY public.unidades
 
 
 --
--- Name: usuarios usuarios_ci_unique; Type: CONSTRAINT; Schema: public; Owner: postgres
---
-
-ALTER TABLE ONLY public.usuarios
-    ADD CONSTRAINT usuarios_ci_unique UNIQUE (ci);
-
-
---
 -- Name: usuarios usuarios_correo_unique; Type: CONSTRAINT; Schema: public; Owner: postgres
 --
 
@@ -2480,6 +3088,14 @@ ALTER TABLE ONLY public.entregas_policia
 
 ALTER TABLE ONLY public.lotes_vales
     ADD CONSTRAINT lotes_vales_periodo_id_foreign FOREIGN KEY (periodo_id) REFERENCES public.periodos(id) ON UPDATE CASCADE ON DELETE RESTRICT;
+
+
+--
+-- Name: lotes_vales lotes_vales_serie_vale_id_foreign; Type: FK CONSTRAINT; Schema: public; Owner: postgres
+--
+
+ALTER TABLE ONLY public.lotes_vales
+    ADD CONSTRAINT lotes_vales_serie_vale_id_foreign FOREIGN KEY (serie_vale_id) REFERENCES public.series_vales(id) ON UPDATE CASCADE ON DELETE RESTRICT;
 
 
 --
@@ -2606,5 +3222,5 @@ ALTER TABLE ONLY public.vehiculos
 -- PostgreSQL database dump complete
 --
 
-\unrestrict DVHGTLajKHfyTYg63CaHzqCAadXQztsbl09yFl2UOcUKIUUlKKf7ygLGyGOQWiL
+\unrestrict hdxEJrLgC1nahe9VkyzDt9GlPQuFHZx3FYPIgL7fIEydZa2uJ4areaBVlEQRaPL
 
