@@ -764,331 +764,46 @@ return [
     | https://jeroennoten.github.io/Laravel-AdminLTE/sections/configuration/menu.html
     |
     */
-'menu' => [
 
-    /*
-    |--------------------------------------------------------------------------
-    | PRINCIPAL
-    |--------------------------------------------------------------------------
-    */
-
-    [
-        'header' => 'PRINCIPAL',
-    ],
-
-    [
-        'text' => 'Dashboard',
-        'route' => 'dashboard',
-        'icon' => 'bi bi-speedometer2',
-        'active' => ['dashboard'],
-    ],
-
-
-    /*
-    |--------------------------------------------------------------------------
-    | SEGURIDAD - SOLO ADMINISTRADOR
-    |--------------------------------------------------------------------------
-    */
-
-    [
-        'header' => 'SEGURIDAD',
-        'can' => 'administrador',
-    ],
-
-    [
-        'text' => 'Seguridad',
-        'icon' => 'bi bi-shield-lock',
-        'can' => 'administrador',
-        'active' => [
-            'usuarios/*',
-            'roles/*',
-        ],
-
-        'submenu' => [
-
-            [
-                'text' => 'Usuarios',
-                'route' => 'usuarios.index',
-                'icon' => 'bi bi-people',
-                'active' => ['usuarios/*'],
-            ],
-
-            [
-                'text' => 'Roles',
-                'route' => 'roles.index',
-                'icon' => 'bi bi-person-badge',
-                'active' => ['roles/*'],
-            ],
-
-        ],
-    ],
-
-
-    /*
-    |--------------------------------------------------------------------------
-    | PARQUE AUTOMOTOR
-    |--------------------------------------------------------------------------
-    */
-
-    [
-        'header' => 'PARQUE AUTOMOTOR',
-    ],
-
-    [
-        'text' => 'Parque Automotor',
-        'icon' => 'bi bi-car-front-fill',
-        'active' => [
-            'vehiculos/*',
-            'unidades/*',
-        ],
-
-        'submenu' => [
-
-            [
-                'text' => 'Vehículos',
-                'route' => 'vehiculos.index',
-                'icon' => 'bi bi-car-front',
-                'active' => ['vehiculos/*'],
-            ],
-
-            [
-                'text' => 'Unidades',
-                'route' => 'unidades.index',
-                'icon' => 'bi bi-building',
-                'active' => ['unidades/*'],
-            ],
-
-        ],
-    ],
-
-
-    /*
-    |--------------------------------------------------------------------------
-    | COMBUSTIBLE
-    |--------------------------------------------------------------------------
-    */
-
-    [
-        'header' => 'COMBUSTIBLE',
-    ],
-
-    [
-        'text' => 'Combustible',
-        'icon' => 'bi bi-fuel-pump-fill',
-        'active' => [
-            'lotes-vales/*',
-            'vales-combustible/*',
-            'entregas-policia/*',
-            'partes-diarios/*',
-        ],
-
-        'submenu' => [
-
-            [
-                'text' => 'Lotes de vales',
-                'route' => 'lotes-vales.index',
-                'icon' => 'bi bi-collection',
-                'can' => 'puede-operar',
-                'active' => ['lotes-vales/*'],
-            ],
-
-            [
-                'text' => 'Entregas a Policía',
-                'route' => 'entregas-policia.index',
-                'icon' => 'bi bi-journals',
-                'can' => 'puede-operar',
-                'active' => ['entregas-policia/*'],
-            ],
-
-            [
-                'text' => 'Vales de combustible',
-                'route' => 'vales-combustible.index',
-                'icon' => 'bi bi-ticket-perforated',
-                'active' => ['vales-combustible/*'],
-            ],
-
-            [
-                'text' => 'Partes diarios',
-                'route' => 'partes-diarios.index',
-                'icon' => 'bi bi-journal-check',
-                'active' => ['partes-diarios/*'],
-            ],
-
-        ],
-    ],
-
-
-    /*
-    |--------------------------------------------------------------------------
-    | CONFIGURACIÓN - SOLO ADMINISTRADOR
-    |--------------------------------------------------------------------------
-    */
-
-    [
-        'header' => 'CONFIGURACIÓN',
-        'can' => 'administrador',
-    ],
-
-    [
-        'text' => 'Configuración',
-        'icon' => 'bi bi-gear-fill',
-        'can' => 'administrador',
-        'active' => [
-            'periodos/*',
-            'tipos-combustible/*',
-            'estaciones-servicio/*',
-            'aperturas-programaticas/*',
-            'fuentes-financiamiento/*',
-            'organismos-financiadores/*',
-        ],
-
-        'submenu' => [
-
-            [
-                'text' => 'Periodos',
-                'route' => 'periodos.index',
-                'icon' => 'bi bi-calendar3',
-                'active' => ['periodos/*'],
-            ],
-
-            [
-                'text' => 'Tipos de combustible',
-                'route' => 'tipos-combustible.index',
-                'icon' => 'bi bi-droplet-fill',
-                'active' => ['tipos-combustible/*'],
-            ],
-
-            [
-                'text' => 'Estaciones de servicio',
-                'route' => 'estaciones-servicio.index',
-                'icon' => 'bi bi-geo-alt',
-                'active' => ['estaciones-servicio/*'],
-            ],
-
-            [
-                'text' => 'Aperturas programáticas',
-                'route' => 'aperturas-programaticas.index',
-                'icon' => 'bi bi-diagram-3',
-                'active' => ['aperturas-programaticas/*'],
-            ],
-
-            [
-                'text' => 'Fuentes de financiamiento',
-                'route' => 'fuentes-financiamiento.index',
-                'icon' => 'bi bi-cash-stack',
-                'active' => ['fuentes-financiamiento/*'],
-            ],
-
-            [
-                'text' => 'Organismos financiadores',
-                'route' => 'organismos-financiadores.index',
-                'icon' => 'bi bi-bank',
-                'active' => ['organismos-financiadores/*'],
-            ],
-
-        ],
-    ],
-
-
-    /*
-    |--------------------------------------------------------------------------
-    | REPORTES
-    |--------------------------------------------------------------------------
-    */
-
-    [
-        'header' => 'REPORTES',
-    ],
-
-    [
-        'text' => 'Reportes',
-        'icon' => 'bi bi-bar-chart-fill',
-        'active' => ['reportes/*'],
-
-        'submenu' => [
-
-            [
-                'text' => 'Reporte general',
-                'route' => 'reportes.consumo',
-                'icon' => 'bi bi-file-earmark-bar-graph',
-            ],
-
-            [
-                'text' => 'Reporte por vehículo',
-                'route' => 'reportes.vehiculos',
-                'icon' => 'bi bi-car-front-fill',
-            ],
-
-            [
-                'text' => 'Reporte individual',
-                'route' => 'reportes.vehiculo-individual',
-                'icon' => 'bi bi-file-earmark-person',
-            ],
-
-            [
-                'text' => 'Reporte por apertura',
-                'route' => 'reportes.aperturas',
-                'icon' => 'bi bi-diagram-3-fill',
-            ],
-
-        ],
-    ],
-
-
-    /*
-    |--------------------------------------------------------------------------
-    | AUDITORÍA - SOLO ADMINISTRADOR
-    |--------------------------------------------------------------------------
-    */
-
-    [
-        'header' => 'AUDITORÍA',
-        'can' => 'administrador',
-    ],
-
-    [
-        'text' => 'Registro de actividades',
-        'route' => 'auditoria.index',
-        'icon' => 'bi bi-clock-history',
-        'can' => 'administrador',
-        'active' => ['auditoria/*'],
-    ],
-    /*
-/*
-|--------------------------------------------------------------------------
-| BARRA SUPERIOR
-|--------------------------------------------------------------------------
-*/
-
-[
-    'text' => 'Gestión de Provisión de Combustible',
-    'icon' => 'bi bi-fuel-pump-fill',
-    'topnav' => true,
-],
-
-/*
-|--------------------------------------------------------------------------
-| PANTALLA COMPLETA
-|--------------------------------------------------------------------------
-*/
-
-[
-    'type' => 'fullscreen-widget',
-    'topnav_right' => true,
-],
-
-],
-    /*
-    |--------------------------------------------------------------------------
-    | Menu Filters
-    |--------------------------------------------------------------------------
-    |
-    | Here we can modify the menu filters of the admin panel.
-    |
-    | For detailed instructions you can look the menu filters section here:
-    | https://jeroennoten.github.io/Laravel-AdminLTE/sections/configuration/menu.html
-    |
-    */
+ 'menu' => [
+    ['text'=>'DASHBOARD','icon'=>'bi bi-speedometer2','can'=>'dashboard-acceso','submenu'=>[
+        ['text'=>'Dashboard','route'=>'dashboard','icon'=>'bi bi-speedometer2','can'=>'dashboard-acceso','active'=>'dashboard'],
+    ]],
+    ['text'=>'PARQUE AUTOMOTOR','icon'=>'bi bi-car-front-fill','can'=>'combustible-consultar','submenu'=>[
+        ['text'=>'Vehículos','route'=>'vehiculos.index','icon'=>'bi bi-car-front','active'=>'vehiculos*'],
+        ['text'=>'Conductores','route'=>'conductores.index','icon'=>'bi bi-person-vcard','active'=>'conductores*'],
+        ['text'=>'Unidades','route'=>'unidades.index','icon'=>'bi bi-building','active'=>'unidades*'],
+    ]],
+    ['text'=>'GESTIÓN DE VALES','icon'=>'bi bi-ticket-perforated','can'=>'vales-gams-consultar','submenu'=>[
+        ['text'=>'Lotes y entregas','route'=>'lotes-vales.index','can'=>'combustible-consultar','icon'=>'bi bi-collection','active'=>['lotes-vales*','entregas-policia*']],
+    ]],
+    ['text'=>'SOLICITUDES Y CARGAS','icon'=>'bi bi-inbox','can'=>'vales-gams-consultar','submenu'=>[
+        ['text'=>'Solicitudes GAMS','route'=>'solicitudes-vales.index','can'=>'vales-gams-consultar','icon'=>'bi bi-inbox','active'=>'solicitudes-vales*'],
+        ['text'=>'Cargas de combustible','route'=>'cargas-conductores.index','can'=>'vales-gams-consultar','icon'=>'bi bi-clipboard-check','active'=>['cargas-conductores*','vales-combustible*']],
+        ['text'=>'Partes diarios','route'=>'partes-diarios.index','can'=>'combustible-consultar','icon'=>'bi bi-journal-check','active'=>'partes-diarios*'],
+    ]],
+    ['text'=>'SEGURIDAD Y CONFIGURACIÓN','icon'=>'bi bi-shield-lock','can'=>'administrador','submenu'=>[
+        ['text'=>'Usuarios','route'=>'usuarios.index','can'=>'administrador','icon'=>'bi bi-people','active'=>'usuarios*'],
+        ['text'=>'Roles','route'=>'roles.index','can'=>'administrador','icon'=>'bi bi-person-badge','active'=>'roles*'],
+        ['text'=>'Auditoría','route'=>'auditoria.index','can'=>'administrador','icon'=>'bi bi-clock-history','active'=>'auditoria*'],
+    ]],
+    ['text'=>'CONFIGURACIÓN OPERATIVA','can'=>['vales-gams-consultar','combustible-consultar'],'icon'=>'bi bi-gear','submenu'=>[
+        ['text'=>'Series correlativas','route'=>'series-correlativas.index','can'=>'vales-gams-consultar','icon'=>'bi bi-layers','active'=>'series-correlativas*'],
+        ['text'=>'Precios de combustible','route'=>'precios-combustible.index','can'=>'combustible-consultar','icon'=>'bi bi-currency-dollar','active'=>'precios-combustible*'],
+        ['text'=>'Períodos','route'=>'periodos.index','can'=>'combustible-consultar','active'=>'periodos*'],
+        ['text'=>'Tipos de combustible','route'=>'tipos-combustible.index','can'=>'combustible-consultar','active'=>'tipos-combustible*'],
+        ['text'=>'Estaciones de servicio','route'=>'estaciones-servicio.index','can'=>'combustible-consultar','active'=>'estaciones-servicio*'],
+        ['text'=>'Aperturas programáticas','route'=>'aperturas-programaticas.index','can'=>'combustible-consultar','active'=>'aperturas-programaticas*'],
+        ['text'=>'Fuentes de financiamiento','route'=>'fuentes-financiamiento.index','can'=>'combustible-consultar','active'=>'fuentes-financiamiento*'],
+        ['text'=>'Organismos financiadores','route'=>'organismos-financiadores.index','can'=>'combustible-consultar','active'=>'organismos-financiadores*'],
+    ]],
+    ['text'=>'REPORTES E HISTORIAL','icon'=>'bi bi-bar-chart-fill','can'=>'combustible-reportes','submenu'=>[
+        ['text'=>'Reportes','route'=>'reportes.index','can'=>'combustible-reportes','icon'=>'bi bi-bar-chart-fill','active'=>'reportes*'],
+        ['text'=>'Auditoría operativa','route'=>'auditoria.index','can'=>'combustible-auditoria','icon'=>'bi bi-clock-history','active'=>'auditoria*'],
+    ]],
+    ['text'=>'Mi bandeja','route'=>'conductor.inicio','icon'=>'bi bi-person-vcard','can'=>'es-conductor','active'=>['mi-conductor*','mis-solicitudes*','mis-cargas*']],
+    ['type'=>'fullscreen-widget','topnav_right'=>true],
+ ],
 
     'filters' => [
         JeroenNoten\LaravelAdminLte\Menu\Filters\GateFilter::class,

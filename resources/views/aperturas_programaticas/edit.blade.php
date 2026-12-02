@@ -43,7 +43,7 @@
 
 <label class="form-label">Estado *</label>
 
-<select name="estado" class="form-select">
+<select name="estado" data-estado-actual="{{ (int) $aperturaProgramatica->estado }}" class="form-select">
 
 <option value="1"
 {{ old('estado', $aperturaProgramatica->estado) == 1 ? 'selected' : '' }}>
@@ -57,17 +57,6 @@ Inactivo
 
 </select>
 
-</div>
-
-<div class="col-12 mb-3">
-    <label class="form-label">
-        Descripción
-        <span class="text-muted">(opcional)</span>
-    </label>
-
-    <textarea name="descripcion"
-              class="form-control"
-              rows="3">{{ old('descripcion') }}</textarea>
 </div>
 
 <div class="col-md-6 mb-3">
@@ -118,10 +107,14 @@ Inactivo
 
 </div>
 
-<button class="btn btn-primary">Actualizar</button>
+<button type="submit" class="btn btn-primary">
+    <i class="bi bi-save me-1" aria-hidden="true"></i>
+    Actualizar
+</button>
 
 <a href="{{ route('aperturas-programaticas.index') }}"
    class="btn btn-secondary">
+    <i class="bi bi-x-lg me-1" aria-hidden="true"></i>
 Cancelar
 </a>
 

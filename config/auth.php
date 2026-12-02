@@ -4,6 +4,8 @@ use App\Models\Usuario;
 
 return [
 
+    'contacto_recuperacion_usuario_id' => env('SIGECOM_CONTACTO_RECUPERACION_USUARIO_ID'),
+
     /*
     |--------------------------------------------------------------------------
     | Authentication Defaults

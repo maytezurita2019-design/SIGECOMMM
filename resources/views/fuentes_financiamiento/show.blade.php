@@ -4,13 +4,14 @@
 
 @section('content')
 
-<h2>Detalle de fuente de financiamiento</h2>
+<div class="d-flex flex-column align-items-start gap-2 mb-3">
+    <x-navigation.back-link :href="route('fuentes-financiamiento.index')" />
+    <h2 class="mb-0">Detalle de fuente de financiamiento</h2>
+</div>
 
 <div class="card shadow-sm">
 <div class="card-body">
 
-<p><strong>ID:</strong> {{ $fuenteFinanciamiento->id }}</p>
-<hr>
 
 <p><strong>Código:</strong> {{ $fuenteFinanciamiento->codigo }}</p>
 <hr>
@@ -35,15 +36,13 @@
     @endif
 </p>
 
+@can('puede-operar')
 <a href="{{ route('fuentes-financiamiento.edit', $fuenteFinanciamiento) }}"
    class="btn btn-warning">
+    <i class="bi bi-pencil me-1" aria-hidden="true"></i>
     Editar
 </a>
-
-<a href="{{ route('fuentes-financiamiento.index') }}"
-   class="btn btn-secondary">
-    Volver
-</a>
+@endcan
 
 </div>
 </div>

@@ -5,24 +5,40 @@ namespace App\Models;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Database\Eloquent\Relations\HasMany;
+use Illuminate\Database\Eloquent\Relations\HasOne;
 
 class LoteVale extends Model
 {
     protected $table = 'lotes_vales';
 
     protected $fillable = [
-        'serie_vale_id',
+        'serie_correlativa_id',
         'numero_inicial',
         'numero_final',
         'fecha_recepcion',
         'periodo_id',
         'estado',
+        'usuario_id',
     ];
 
     protected $casts = [
         'fecha_recepcion' => 'date',
         'estado' => 'boolean',
     ];
+
+    /*
+    |--------------------------------------------------------------------------
+    | USUARIO QUE CREÓ EL LOTE
+    |--------------------------------------------------------------------------
+    */
+
+    public function usuario(): BelongsTo
+    {
+        return $this->belongsTo(
+            Usuario::class,
+            'usuario_id'
+        );
+    }
 
     /*
     |--------------------------------------------------------------------------
@@ -44,12 +60,27 @@ class LoteVale extends Model
     |--------------------------------------------------------------------------
     */
 
-    public function serie(): BelongsTo
+    public function serieCorrelativa(): BelongsTo
     {
         return $this->belongsTo(
-            SerieVale::class,
-            'serie_vale_id'
+            SerieCorrelativa::class,
+            'serie_correlativa_id'
         );
+    }
+
+    public function getRellenoAttribute(): int
+    {
+        return (int) ($this->serieCorrelativa?->relleno ?? NumeracionVale::relleno('POL-GAS', (int) ($this->periodo?->anio ?? now()->year)));
+    }
+
+    public function getNumeroInicialFormateadoAttribute(): string
+    {
+        return str_pad((string) $this->numero_inicial, $this->relleno, '0', STR_PAD_LEFT);
+    }
+
+    public function getNumeroFinalFormateadoAttribute(): string
+    {
+        return str_pad((string) $this->numero_final, $this->relleno, '0', STR_PAD_LEFT);
     }
 
     /*
@@ -66,6 +97,11 @@ class LoteVale extends Model
         );
     }
 
+    public function entregasPolicia(): HasOne
+    {
+        return $this->hasOne(EntregaPolicia::class, 'lote_vale_id');
+    }
+
     /*
     |--------------------------------------------------------------------------
     | SIGUIENTE NÚMERO DISPONIBLE
@@ -74,7 +110,9 @@ class LoteVale extends Model
 
     public function getSiguienteNumeroAttribute(): ?int
     {
-        $ultimoNumero = (int) $this->serie->ultimo_numero;
+        $ultimoNumero = (int) (
+            $this->serieCorrelativa?->ultimo_numero ?? 0
+        );
 
         $siguiente = $ultimoNumero + 1;
 
@@ -92,8 +130,9 @@ class LoteVale extends Model
 
     public function getDisponiblesAttribute(): int
     {
-        $siguiente =
-            ((int) $this->serie->ultimo_numero) + 1;
+        $siguiente = ((int) (
+            $this->serieCorrelativa?->ultimo_numero ?? 0
+        )) + 1;
 
         return max(
             0,

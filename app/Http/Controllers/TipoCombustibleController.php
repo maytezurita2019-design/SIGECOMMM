@@ -5,7 +5,9 @@ namespace App\Http\Controllers;
 use App\Models\TipoCombustible;
 use App\Models\ValeCombustible;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\DB;
 use Illuminate\Validation\Rule;
+use Illuminate\Validation\ValidationException;
 
 class TipoCombustibleController extends Controller
 {
@@ -59,7 +61,7 @@ class TipoCombustibleController extends Controller
             'estado' => 'required|boolean',
         ]);
 
-        $tipoCombustible->update($datos);
+        $this->guardar($tipoCombustible, $datos);
 
         return redirect()->route('tipos-combustible.index')
             ->with('success', 'Tipo de combustible actualizado correctamente.');
@@ -67,22 +69,29 @@ class TipoCombustibleController extends Controller
 
     public function destroy(TipoCombustible $tipoCombustible)
     {
-        $tieneVales = ValeCombustible::where(
-            'tipo_combustible_id',
-            $tipoCombustible->id
-        )->exists();
-
-        if ($tieneVales) {
+        try {
+            $this->guardar($tipoCombustible, ['estado' => false]);
+        } catch (ValidationException $e) {
             return redirect()->route('tipos-combustible.index')
-                ->with(
-                    'error',
-                    'No se puede eliminar porque está siendo utilizado en vales de combustible.'
-                );
+                ->with('error', $e->errors()['estado'][0]);
         }
 
-        $tipoCombustible->delete();
-
         return redirect()->route('tipos-combustible.index')
-            ->with('success', 'Tipo de combustible eliminado correctamente.');
+            ->with('success', 'Tipo de combustible desactivado. Se conserva su historial.');
+    }
+
+    private function guardar(TipoCombustible $tipoCombustible, array $datos): void
+    {
+        DB::transaction(function () use ($tipoCombustible, $datos) {
+            $actual = TipoCombustible::lockForUpdate()->findOrFail($tipoCombustible->id);
+            if ($actual->estado && !(bool) $datos['estado']
+                && ValeCombustible::where('tipo_combustible_id', $actual->id)->exists()) {
+                throw ValidationException::withMessages([
+                    'estado' => 'No se puede desactivar este tipo de combustible porque tiene vales asociados.',
+                ]);
+            }
+
+            $actual->update($datos);
+        }, 3);
     }
 }

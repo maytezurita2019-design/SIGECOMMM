@@ -88,7 +88,7 @@ class FuenteFinanciamientoController extends Controller
         $fuenteFinanciamiento->update($datos);
 
         return redirect()
-            ->route('fuentes-financiamiento.index')
+            ->route('fuentes-financiamiento.index', ['estado' => $datos['estado'] ? 'activos' : 'inactivos'])
             ->with(
                 'success',
                 'Fuente de financiamiento actualizada correctamente.'

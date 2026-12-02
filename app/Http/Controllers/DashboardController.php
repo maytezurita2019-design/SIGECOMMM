@@ -6,12 +6,19 @@ use App\Models\LoteVale;
 use App\Models\Usuario;
 use App\Models\ValeCombustible;
 use App\Models\Vehiculo;
-use Carbon\Carbon;
+use App\Support\ConsumoReporte;
+use App\Support\FiltrosReporte;
+use Illuminate\Http\Request;
+use Illuminate\Support\Facades\DB;
 
 class DashboardController extends Controller
 {
-    public function index()
+    public function index(Request $request)
     {
+        if (\App\Support\ActoresSistema::permite($request->user(), ['ADMINISTRADOR'])) {
+            return redirect()->route('usuarios.index');
+        }
+
         /*
         |--------------------------------------------------------------------------
         | DATOS GENERALES
@@ -19,8 +26,20 @@ class DashboardController extends Controller
         */
 
         $vehiculosActivos = Vehiculo::where('estado', true)->count();
+        $solicitudesPendientes = null;
+        if (\App\Support\ActoresSistema::permite($request->user(), ['TECNICO'])
+            && $request->user()->can('vales-gams-operar')
+            && \Illuminate\Support\Facades\Schema::hasTable('solicitudes_vales')) {
+            $solicitudesPendientes = \App\Models\SolicitudVale::where('estado', 'PENDIENTE')->count();
+        }
 
-        $totalVales = ValeCombustible::count();
+        FiltrosReporte::periodo($request);
+        $filtros = $request->validate(['ambito' => 'nullable|in:todos,gams,policia']);
+        $ambito = $filtros['ambito'] ?? 'todos';
+        $emisiones = FiltrosReporte::consumo(ValeCombustible::query(), $request, 'fecha')
+            ->when($ambito === 'gams', fn ($q) => $q->whereNull('entrega_policia_id'))
+            ->when($ambito === 'policia', fn ($q) => $q->whereNotNull('entrega_policia_id'));
+        $totalVales = (clone $emisiones)->count();
 
         $lotesActivos = LoteVale::where('estado', true)->count();
 
@@ -42,21 +61,8 @@ class DashboardController extends Controller
         |
         */
 
-        $consumoReal = ValeCombustible::where(function ($q) {
-
-            $q->where(function ($gams) {
-
-                $gams->whereNull('entrega_policia_id')
-                    ->where('estado', 'COMPLETADO');
-
-            })->orWhere(function ($policia) {
-
-                $policia->whereNotNull('entrega_policia_id')
-                    ->where('estado', 'UTILIZADO');
-
-            });
-
-        });
+        $fechaConsumo = DB::raw(ConsumoReporte::fechaSql());
+        $consumoReal = FiltrosReporte::consumo(ConsumoReporte::confirmados($ambito), $request);
 
 
         /*
@@ -78,15 +84,17 @@ class DashboardController extends Controller
         |--------------------------------------------------------------------------
         */
 
-        $pendientes = ValeCombustible::whereNull('entrega_policia_id')
-            ->where('estado', 'EMITIDO')
+        $pendientes = $ambito === 'policia' ? 0
+            : FiltrosReporte::consumo(ConsumoReporte::sinCarga(), $request, 'fecha')->count();
+
+        $completados = (clone $consumoReal)->whereNull('entrega_policia_id')
             ->count();
 
-        $completados = ValeCombustible::whereNull('entrega_policia_id')
-            ->where('estado', 'COMPLETADO')
+        $pendientesPolicia = (clone $emisiones)->whereNotNull('entrega_policia_id')
+            ->whereIn('estado', ['ENTREGADO', 'ASIGNADO'])
             ->count();
 
-        $anulados = ValeCombustible::where('estado', 'ANULADO')
+        $anulados = (clone $emisiones)->where('estado', 'ANULADO')
             ->count();
 
 
@@ -96,7 +104,8 @@ class DashboardController extends Controller
         |--------------------------------------------------------------------------
         */
 
-        $hoy = now();
+        $fechaFiltro = $request->input('fecha_fin') ?? $request->input('fecha_inicio');
+        $hoy = $fechaFiltro === null ? now() : \Carbon\Carbon::parse($fechaFiltro);
 
         $anioActual = $hoy->year;
 
@@ -125,7 +134,7 @@ class DashboardController extends Controller
         */
 
         $litrosMesActual = (clone $consumoReal)
-            ->whereBetween('fecha', [
+            ->whereBetween($fechaConsumo, [
                 $inicioMesActual->toDateString(),
                 $finMesActual->toDateString(),
             ])
@@ -133,7 +142,7 @@ class DashboardController extends Controller
 
 
         $totalMesActual = (clone $consumoReal)
-            ->whereBetween('fecha', [
+            ->whereBetween($fechaConsumo, [
                 $inicioMesActual->toDateString(),
                 $finMesActual->toDateString(),
             ])
@@ -141,7 +150,7 @@ class DashboardController extends Controller
 
 
         $valesMesActual = (clone $consumoReal)
-            ->whereBetween('fecha', [
+            ->whereBetween($fechaConsumo, [
                 $inicioMesActual->toDateString(),
                 $finMesActual->toDateString(),
             ])
@@ -155,7 +164,7 @@ class DashboardController extends Controller
         */
 
         $litrosMesAnterior = (clone $consumoReal)
-            ->whereBetween('fecha', [
+            ->whereBetween($fechaConsumo, [
                 $inicioMesAnterior->toDateString(),
                 $finMesAnterior->toDateString(),
             ])
@@ -163,7 +172,7 @@ class DashboardController extends Controller
 
 
         $totalMesAnterior = (clone $consumoReal)
-            ->whereBetween('fecha', [
+            ->whereBetween($fechaConsumo, [
                 $inicioMesAnterior->toDateString(),
                 $finMesAnterior->toDateString(),
             ])
@@ -238,15 +247,30 @@ class DashboardController extends Controller
         */
 
         $registrosMes = (clone $consumoReal)
-            ->whereBetween('fecha', [
+            ->with('serieCorrelativa')
+            ->whereBetween($fechaConsumo, [
                 $inicioMesActual->toDateString(),
                 $finMesActual->toDateString(),
             ])
             ->get([
-                'fecha',
+                DB::raw(ConsumoReporte::fechaSql().' AS fecha'),
                 'cantidad_litros',
                 'total',
+                'serie_correlativa_id',
             ]);
+
+        // El mismo conjunto mensual alimenta el calendario y la distribución; cada vale se cuenta una vez.
+        $distribucionCombustible = [
+            'GAMS-GAS' => ['nombre' => 'GAMS Gasolina', 'litros' => 0.0, 'color' => '#087f5b'],
+            'GAMS-DIE' => ['nombre' => 'GAMS Diésel', 'litros' => 0.0, 'color' => '#69b578'],
+            'POL-GAS' => ['nombre' => 'Policía Gasolina', 'litros' => 0.0, 'color' => '#d5a441'],
+        ];
+        foreach ($registrosMes as $registro) {
+            $codigo = $registro->serieCorrelativa?->codigo_serie;
+            if (isset($distribucionCombustible[$codigo])) {
+                $distribucionCombustible[$codigo]['litros'] += (float) $registro->cantidad_litros;
+            }
+        }
 
 
         $diasDelMes = $hoy->copy()
@@ -316,9 +340,9 @@ class DashboardController extends Controller
         */
 
         $consumosAnio = (clone $consumoReal)
-            ->whereYear('fecha', $anioActual)
+            ->whereYear($fechaConsumo, $anioActual)
             ->get([
-                'fecha',
+                DB::raw(ConsumoReporte::fechaSql().' AS fecha'),
                 'cantidad_litros',
             ]);
 
@@ -363,21 +387,6 @@ class DashboardController extends Controller
 
         /*
         |--------------------------------------------------------------------------
-        | ÚLTIMOS VALES
-        |--------------------------------------------------------------------------
-        */
-
-        $ultimosVales = ValeCombustible::with([
-                'vehiculo.unidad'
-            ])
-            ->orderByDesc('fecha')
-            ->orderByDesc('id')
-            ->limit(6)
-            ->get();
-
-
-        /*
-        |--------------------------------------------------------------------------
         | LOTE ACTUAL
         |--------------------------------------------------------------------------
         */
@@ -415,10 +424,11 @@ class DashboardController extends Controller
             'usuariosActivos',
 
             'pendientes',
+            'pendientesPolicia',
+            'solicitudesPendientes',
+            'distribucionCombustible',
             'completados',
             'anulados',
-
-            'ultimosVales',
 
             'anioActual',
             'mesActual',

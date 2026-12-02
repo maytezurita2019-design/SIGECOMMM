@@ -4,7 +4,10 @@
 
 @section('content')
 
-<h2>Detalle de apertura programática</h2>
+<div class="d-flex flex-column align-items-start gap-2 mb-3">
+    <x-navigation.back-link :href="route('aperturas-programaticas.index')" />
+    <h2 class="mb-0">Detalle de apertura programática</h2>
+</div>
 
 <div class="card shadow-sm">
 <div class="card-body">
@@ -12,13 +15,6 @@
 <p>
 <strong>Código:</strong>
 {{ $aperturaProgramatica->codigo }}
-</p>
-
-<hr>
-
-<p>
-<strong>Descripción:</strong>
-{{ $aperturaProgramatica->descripcion }}
 </p>
 
 <hr>
@@ -51,15 +47,13 @@
 @endif
 </p>
 
+@can('puede-operar')
 <a href="{{ route('aperturas-programaticas.edit', $aperturaProgramatica) }}"
    class="btn btn-warning">
+    <i class="bi bi-pencil me-1" aria-hidden="true"></i>
 Editar
 </a>
-
-<a href="{{ route('aperturas-programaticas.index') }}"
-   class="btn btn-secondary">
-Volver
-</a>
+@endcan
 
 </div>
 </div>

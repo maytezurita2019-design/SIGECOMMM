@@ -12,7 +12,6 @@ class AperturaProgramatica extends Model
 
     protected $fillable = [
         'codigo',
-        'descripcion',
         'fuente_financiamiento_id',
         'organismo_financiador_id',
         'estado',

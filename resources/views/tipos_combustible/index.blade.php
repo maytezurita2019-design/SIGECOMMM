@@ -104,13 +104,15 @@
     </div>
 
 
-    <a href="{{ route('tipos-combustible.create') }}"
+    @can('puede-operar')
+<a href="{{ route('tipos-combustible.create') }}"
        class="btn btn-primary">
 
         <i class="bi bi-plus-circle me-1"></i>
         Nuevo tipo
 
     </a>
+@endcan
 
 </div>
 
@@ -129,6 +131,7 @@
                 <thead>
 
                     <tr>
+                        <th scope="col" class="numero-fila">N.º</th>
 
                         
 
@@ -152,6 +155,7 @@
                     @forelse($tiposCombustible as $tipoCombustible)
 
                         <tr>
+                            <td class="numero-fila">{{ $loop->iteration }}</td>
 
 
 
@@ -201,27 +205,33 @@
                                 <a
                                     href="{{ route('tipos-combustible.show', $tipoCombustible) }}"
                                     class="btn btn-sm btn-info text-white"
-                                    title="Ver">
+                                    title="Ver"
+                                    aria-label="Ver tipo de combustible">
 
                                     <i class="bi bi-eye"></i>
 
                                 </a>
 
 
-                                <a
+                                @can('puede-operar')
+<a
                                     href="{{ route('tipos-combustible.edit', $tipoCombustible) }}"
                                     class="btn btn-sm btn-warning"
-                                    title="Editar">
+                                    title="Editar"
+                                    aria-label="Editar tipo de combustible">
 
                                     <i class="bi bi-pencil"></i>
 
                                 </a>
+@endcan
 
 
-                                <form
+                                @if($tipoCombustible->estado && auth()->user()->can('puede-operar'))
+<form
                                     action="{{ route('tipos-combustible.destroy', $tipoCombustible) }}"
                                     method="POST"
-                                    class="d-inline">
+                                    class="d-inline"
+                                    data-confirmacion="¿Desactivar este tipo de combustible?">
 
                                     @csrf
                                     @method('DELETE')
@@ -230,14 +240,15 @@
                                     <button
                                         type="submit"
                                         class="btn btn-sm btn-danger"
-                                        title="Eliminar"
-                                        onclick="return confirm('¿Eliminar este tipo de combustible?')">
+                                        title="Desactivar"
+                                        aria-label="Desactivar tipo de combustible">
 
-                                        <i class="bi bi-trash"></i>
+                                        <i class="bi bi-pause-circle"></i>
 
                                     </button>
 
                                 </form>
+@endif
 
                             </td>
 

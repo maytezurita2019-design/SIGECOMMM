@@ -1,0 +1,35 @@
+.ep-calendario { position: relative; }
+.ep-campo-mes {
+    display: flex;
+    min-height: 42px;
+    align-items: center;
+    justify-content: space-between;
+    gap: .5rem;
+    cursor: pointer;
+    list-style: none;
+    border-radius: 7px;
+}
+.ep-campo-mes::-webkit-details-marker { display: none; }
+.ep-campo-mes .bi { color: #176c35; }
+.ep-calendario-panel {
+    position: absolute;
+    z-index: 5;
+    inset-block-start: calc(100% + .35rem);
+    inset-inline-start: 0;
+    width: min(16rem, calc(100vw - 4rem));
+    padding: .65rem;
+    border: 1px solid #dce6df;
+    border-radius: 8px;
+    background: #fff;
+    box-shadow: 0 5px 14px #173f3222;
+}
+.ep-calendario-panel button { border: 0; border-radius: 5px; background: transparent; color: #176c35; }
+.ep-calendario-panel button:hover { background: #e8f4ec; }
+.ep-calendario-panel button:focus-visible, .ep-campo-mes:focus-visible { outline: 2px solid #17833c; outline-offset: 1px; }
+.ep-calendario-gestion { display: flex; justify-content: space-between; align-items: center; font-weight: 700; }
+.ep-calendario-gestion button { min-width: 36px; min-height: 36px; }
+.ep-calendario-meses { display: grid; grid-template-columns: repeat(3, 1fr); gap: .2rem; }
+.ep-calendario-meses button, .ep-calendario-panel .ep-calendario-anual { min-height: 36px; }
+.ep-calendario-panel button[aria-pressed="true"], .ep-calendario-panel .ep-calendario-anual { background: #17833c; color: #fff; }
+.ep-calendario-panel .ep-calendario-anual { display: block; width: 100%; margin-top: .25rem; }
+.ep-calendario-panel .ep-calendario-anual:hover { background: #116b30; }

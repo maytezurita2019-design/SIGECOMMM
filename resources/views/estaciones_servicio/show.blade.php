@@ -4,7 +4,10 @@
 
 @section('content')
 
-<h2>Detalle de estación de servicio</h2>
+<div class="d-flex flex-column align-items-start gap-2 mb-3">
+    <x-navigation.back-link :href="route('estaciones-servicio.index')" />
+    <h2 class="mb-0">Detalle de estación de servicio</h2>
+</div>
 
 <div class="card shadow-sm">
     <div class="card-body">
@@ -44,16 +47,13 @@
             @endif
         </p>
 
-        <a href="{{ route('estaciones-servicio.edit', $estacionServicio) }}"
+        @can('puede-operar')
+<a href="{{ route('estaciones-servicio.edit', $estacionServicio) }}"
            class="btn btn-warning">
             <i class="bi bi-pencil me-1"></i>
             Editar
         </a>
-
-        <a href="{{ route('estaciones-servicio.index') }}"
-           class="btn btn-secondary">
-            Volver
-        </a>
+@endcan
 
     </div>
 </div>

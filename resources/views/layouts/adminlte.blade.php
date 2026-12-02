@@ -1,5 +1,12 @@
 @extends('adminlte::page')
 
+@section('usermenu_body')
+    <a href="{{ route('perfil.show') }}" class="dropdown-item">
+        <i class="bi bi-person-circle me-1" aria-hidden="true"></i> Mi perfil
+    </a>
+@endsection
+@section('classes_body', app(\JeroenNoten\LaravelAdminLte\Helpers\LayoutHelper::class)->makeBodyClasses().(auth()->user()?->can('es-conductor')?' sigecom-driver-shell':''))
+
 {{-- =========================================================
      TÍTULO
 ========================================================= --}}
@@ -252,6 +259,26 @@
             font-size: 13px;
         }
 
+        /* Administrative groups: wrap complete titles without changing the driver portal. */
+        body:not(.sigecom-driver-shell) .sidebar-menu .nav-link {
+            display: flex;
+            align-items: center;
+            padding: .6rem .7rem;
+        }
+        body:not(.sigecom-driver-shell) .sidebar-menu .nav-link p {
+            white-space: normal;
+            overflow: visible;
+            text-overflow: clip;
+            flex: 1;
+            min-width: 0;
+            padding-right: 1rem;
+            line-height: 1.3;
+        }
+        body:not(.sigecom-driver-shell) .sidebar-menu > .nav-item > .nav-link {
+            font-size: .79rem;
+            font-weight: 700;
+        }
+
 
         /* =====================================================
            NAVBAR SUPERIOR
@@ -294,6 +321,17 @@
         /* =====================================================
            BOTONES VERDES
         ===================================================== */
+
+        .btn:not(.btn-close) {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: .375rem;
+        }
+
+        .btn:not(.btn-close) > .bi {
+            line-height: 1;
+        }
 
         .btn-success {
             background-color: var(--sig-verde);
@@ -369,9 +407,13 @@
 
     </style>
 
-
     {{-- CSS PARTICULAR DE CADA VISTA --}}
     @stack('styles')
+    @can('es-conductor')<link rel="stylesheet" href="{{ asset('css/sigecom-conductor-bandeja.css') }}">@endcan
+
+    <link
+        href="{{ asset('css/sigecom-tipografia.css') }}"
+        rel="stylesheet">
 
 @endsection
 
@@ -427,6 +469,10 @@
 
                     form.addEventListener('submit', function (e) {
 
+                        if (e.defaultPrevented) {
+                            return;
+                        }
+
                         if (!form.checkValidity()) {
 
                             e.preventDefault();
@@ -437,6 +483,16 @@
                             return;
                         }
 
+                        const estado = form.querySelector('[data-estado-actual]');
+                        let confirmacion = form.dataset.confirmacion;
+                        if (estado && !estado.disabled && estado.value !== estado.dataset.estadoActual) {
+                            const accion = estado.value === '1' ? 'activar' : 'desactivar';
+                            confirmacion = '¿Desea ' + accion + ' este registro?';
+                        }
+                        if (confirmacion && !window.confirm(confirmacion)) {
+                            e.preventDefault();
+                            return;
+                        }
 
                         /*
                          * No modificar formularios pertenecientes
@@ -447,6 +503,9 @@
                             return;
                         }
 
+                        if (form.dataset.skipSubmitProcessing === 'true') {
+                            return;
+                        }
 
                         form
                             .querySelectorAll('button[type="submit"]')
@@ -502,6 +561,13 @@
 
 
     {{-- JAVASCRIPT PARTICULAR DE CADA VISTA --}}
+    @can('es-conductor') @include('conductores.partials.navegacion-movil') @endcan
+    <script src="{{ asset('js/filtros-listados.js') }}" defer></script>
     @stack('scripts')
 
+@endsection
+@section('content_top_nav_right')
+@cannot('administrador')
+@include('notificaciones.campana')
+@endcannot
 @endsection

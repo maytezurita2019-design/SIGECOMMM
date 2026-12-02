@@ -4,13 +4,19 @@
 
 @section('content')
 
-<div class="d-flex justify-content-between align-items-center mb-4">
+@php
+    $nombreTipoActual = mb_strtoupper((string) ($valeCombustible->tipoCombustible?->nombre ?? ''), 'UTF-8');
+    $tipoActualDiesel = str_contains($nombreTipoActual, 'DIESEL') || str_contains($nombreTipoActual, 'DIÉSEL');
+@endphp
+
+<div class="d-flex flex-column align-items-start gap-2 mb-4">
+    <x-navigation.back-link :href="route('vales-combustible.show', $parametrosVale)" />
 
     <div>
 
         <h2>
             Completar vale N.º
-            {{ sprintf('%06d', (int) $valeCombustible->numero_vale) }}
+            {{ $valeCombustible->numero_vale_formateado }}
         </h2>
 
         <p class="text-muted mb-0">
@@ -18,13 +24,6 @@
         </p>
 
     </div>
-
-    <a
-        href="{{ route('vales-combustible.show', $valeCombustible) }}"
-        class="btn btn-secondary"
-    >
-        Volver
-    </a>
 
 </div>
 
@@ -51,10 +50,7 @@
                     <strong>N.º de vale</strong>
 
                     <div>
-                        {{ sprintf(
-                            '%06d',
-                            (int) $valeCombustible->numero_vale
-                        ) }}
+                        {{ $valeCombustible->numero_vale_formateado }}
                     </div>
 
                 </div>
@@ -204,7 +200,7 @@
         <form
             action="{{ route(
                 'vales-combustible.completar',
-                $valeCombustible
+                $parametrosVale
             ) }}"
             method="POST"
         >
@@ -220,14 +216,20 @@
             for="tipo_combustible_id"
             class="form-label"
         >
-            Tipo de combustible *
+            Tipo de combustible
+            @if($valeCombustible->tipo_combustible_id === null)
+                *
+            @endif
         </label>
 
         <select
             id="tipo_combustible_id"
             name="tipo_combustible_id"
             class="form-select @error('tipo_combustible_id') is-invalid @enderror"
-            required
+            @disabled($valeCombustible->tipo_combustible_id !== null)
+            @if($valeCombustible->tipo_combustible_id === null)
+                required
+            @endif
         >
             <option value="">
                 Seleccione combustible...
@@ -236,7 +238,11 @@
             @foreach($tiposCombustible as $tipo)
                 <option
                     value="{{ $tipo->id }}"
-                    @selected(old('tipo_combustible_id') == $tipo->id)
+                    data-ubicacion="{{ str_contains(mb_strtoupper($tipo->nombre, 'UTF-8'), 'DIESEL') || str_contains(mb_strtoupper($tipo->nombre, 'UTF-8'), 'DIÉSEL') ? 'diesel' : 'gasolina' }}"
+                    @selected(
+                        ($valeCombustible->tipo_combustible_id ?? old('tipo_combustible_id'))
+                            == $tipo->id
+                    )
                 >
                     {{ $tipo->nombre }}
                 </option>
@@ -253,21 +259,21 @@
     </div>
 
 
-    {{-- ESTACIÓN DE SERVICIO --}}
-    <div class="col-md-6 mb-3">
+    {{-- UBICACIÓN DEL COMBUSTIBLE --}}
+    <div class="col-md-6 mb-3 {{ $tipoActualDiesel ? 'd-none' : '' }}" id="estacionServicioContainer">
 
         <label
             for="estacion_servicio_id"
             class="form-label"
         >
-            Estación de servicio *
+            Estación de servicio
         </label>
 
         <select
             id="estacion_servicio_id"
             name="estacion_servicio_id"
             class="form-select @error('estacion_servicio_id') is-invalid @enderror"
-            required
+            @disabled($tipoActualDiesel || $valeCombustible->estacion_servicio_id !== null)
         >
             <option value="">
                 Seleccione estación...
@@ -276,7 +282,10 @@
             @foreach($estacionesServicio as $estacion)
                 <option
                     value="{{ $estacion->id }}"
-                    @selected(old('estacion_servicio_id') == $estacion->id)
+                    @selected(
+                        ($valeCombustible->estacion_servicio_id ?? old('estacion_servicio_id'))
+                            == $estacion->id
+                    )
                 >
                     {{ $estacion->nombre }}
                 </option>
@@ -291,6 +300,8 @@
         @enderror
 
     </div>
+
+    @include('vales_combustible.partials.lugar_entrega', ['visible' => $tipoActualDiesel, 'valorLugar' => $valeCombustible->lugar_entrega])
 
 </div>
             <div class="row">
@@ -326,27 +337,28 @@
                 </div>
 
 
-                {{-- PRECIO UNITARIO --}}
+                {{-- FECHA DE CARGA --}}
                 <div class="col-md-4 mb-3">
 
                     <label
-                        for="precio_unitario"
+                        for="fecha_carga"
                         class="form-label"
                     >
-                        Precio unitario (Bs) *
+                        Fecha de carga *
                     </label>
 
                     <input
-                        id="precio_unitario"
-                        name="precio_unitario"
-                        type="text"
-                        inputmode="decimal"
-                        class="form-control @error('precio_unitario') is-invalid @enderror"
-                        value="{{ old('precio_unitario') }}"
+                        id="fecha_carga"
+                        name="fecha_carga"
+                        type="date"
+                        class="form-control @error('fecha_carga') is-invalid @enderror"
+                        value="{{ old('fecha_carga', $valeCombustible->fecha_carga?->toDateString()) }}"
+                        min="{{ $valeCombustible->fecha?->toDateString() }}"
+                        max="{{ now()->toDateString() }}"
                         required
                     >
 
-                    @error('precio_unitario')
+                    @error('fecha_carga')
 
                         <div class="invalid-feedback">
                             {{ $message }}
@@ -357,25 +369,14 @@
                 </div>
 
 
-                {{-- TOTAL --}}
                 <div class="col-md-4 mb-3">
-
-                    <label
-                        for="total_visual"
-                        class="form-label"
-                    >
-                        Total calculado (Bs)
-                    </label>
-
-                    <input
-                        id="total_visual"
-                        type="text"
-                        class="form-control bg-light"
-                        readonly
-                    >
-
+                    <label for="precio_unitario_visual" class="form-label">Precio unitario (Bs)</label>
+                    <input id="precio_unitario_visual" class="form-control" readonly>
                 </div>
-
+                <div class="col-md-4 mb-3">
+                    <label for="total_visual" class="form-label">Total estimado (Bs)</label>
+                    <input id="total_visual" class="form-control" readonly>
+                </div>
 
                 {{-- NÚMERO DE FACTURA --}}
                 <div class="col-md-6 mb-3">
@@ -418,9 +419,7 @@
 
                 Use coma o punto decimal sin separador de miles.
 
-                Litros: hasta 13 decimales;
-
-                precio: hasta 4.
+                Los litros admiten hasta 13 decimales. El sistema calcula el importe con el precio de la fecha de carga.
 
             </p>
 
@@ -440,10 +439,11 @@
             <a
                 href="{{ route(
                     'vales-combustible.show',
-                    $valeCombustible
+                    $parametrosVale
                 ) }}"
                 class="btn btn-outline-secondary"
             >
+                <i class="bi bi-x-lg me-1" aria-hidden="true"></i>
                 Cancelar
             </a>
 
@@ -455,5 +455,55 @@
 
 
 <script src="{{ asset('js/total-vale.js') }}"></script>
+
+<script>
+document.addEventListener('DOMContentLoaded', function () {
+    const tipo = document.getElementById('tipo_combustible_id');
+    const estacion = document.getElementById('estacion_servicio_id');
+    const lugar = document.getElementById('lugar_entrega');
+    const estaciones = document.getElementById('estacionServicioContainer');
+    const lugares = document.getElementById('lugarEntregaContainer');
+    const fecha = document.getElementById('fecha_carga');
+    const litros = document.getElementById('cantidad_litros');
+    const precio = document.getElementById('precio_unitario_visual');
+    const total = document.getElementById('total_visual');
+    const precios = {{ Illuminate\Support\Js::from($preciosPorTipo) }};
+
+    const formatoDecimal = new Intl.NumberFormat('es-BO', {
+        minimumFractionDigits: 2, maximumFractionDigits: 2, useGrouping: 'always',
+    });
+
+    function actualizarImporte() {
+        const vigentes = (precios[tipo.value] ?? []).filter(({ inicio, fin }) =>
+            fecha.value && inicio <= fecha.value && (fin === null || fin >= fecha.value)
+        );
+        const precioHistorico = vigentes.length === 1 ? vigentes[0].precio : null;
+        const cantidad = Number(litros.value.trim().replace(',', '.'));
+        precio.value = precioHistorico === null ? '' : 'Bs ' + formatoDecimal.format(precioHistorico) + '/L';
+        total.value = precioHistorico !== null && cantidad > 0
+            ? 'Bs ' + formatoDecimal.format((cantidad * Number(precioHistorico)).toFixed(2)) : '';
+    }
+
+    tipo.addEventListener('change', actualizarImporte);
+    fecha.addEventListener('change', actualizarImporte);
+    litros.addEventListener('input', actualizarImporte);
+    actualizarImporte();
+    function actualizarUbicacion() {
+        const diesel = tipo?.selectedOptions[0]?.dataset.ubicacion === 'diesel';
+        estaciones?.classList.toggle('d-none', diesel);
+        lugares?.classList.toggle('d-none', !diesel);
+        if (estacion && !{{ $valeCombustible->estacion_servicio_id !== null ? 'true' : 'false' }}) {
+            estacion.disabled = diesel;
+        }
+        if (lugar) {
+            lugar.disabled = !diesel;
+            lugar.required = diesel;
+        }
+    }
+
+    tipo?.addEventListener('change', actualizarUbicacion);
+    actualizarUbicacion();
+});
+</script>
 
 @endsection

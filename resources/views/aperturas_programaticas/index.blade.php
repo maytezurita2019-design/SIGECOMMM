@@ -56,27 +56,21 @@
     ========================================== */
 
     /* Código */
-    .tabla-aperturas th:nth-child(1),
-    .tabla-aperturas td:nth-child(1) {
-        width: 12%;
-    }
-
-    /* Descripción */
     .tabla-aperturas th:nth-child(2),
     .tabla-aperturas td:nth-child(2) {
-        width: 27%;
+        width: 17%;
     }
 
     /* Fuente */
     .tabla-aperturas th:nth-child(3),
     .tabla-aperturas td:nth-child(3) {
-        width: 19%;
+        width: 30%;
     }
 
     /* Organismo */
     .tabla-aperturas th:nth-child(4),
     .tabla-aperturas td:nth-child(4) {
-        width: 19%;
+        width: 30%;
     }
 
     /* Estado */
@@ -99,8 +93,6 @@
 
 
 @section('content')
-
-
 <div class="d-flex justify-content-between align-items-center mb-4">
 
     <div>
@@ -116,7 +108,8 @@
     </div>
 
 
-    <a href="{{ route('aperturas-programaticas.create') }}"
+    @can('puede-operar')
+<a href="{{ route('aperturas-programaticas.create') }}"
        class="btn btn-primary">
 
         <i class="bi bi-plus-circle me-1"></i>
@@ -124,6 +117,7 @@
         Nueva apertura
 
     </a>
+@endcan
 
 </div>
 
@@ -142,13 +136,10 @@
                 <thead>
 
                     <tr>
+                        <th scope="col" class="numero-fila">N.º</th>
 
                         <th>
                             Código
-                        </th>
-
-                        <th>
-                            Descripción
                         </th>
 
                         <th>
@@ -179,6 +170,7 @@
                     @forelse($aperturas as $aperturaProgramatica)
 
                         <tr>
+                            <td class="numero-fila">{{ $loop->iteration }}</td>
 
 
                             <!-- CÓDIGO -->
@@ -187,13 +179,6 @@
                                 <strong>
                                     {{ $aperturaProgramatica->codigo }}
                                 </strong>
-                            </td>
-
-
-                            <!-- DESCRIPCIÓN -->
-
-                            <td>
-                                {{ $aperturaProgramatica->descripcion }}
                             </td>
 
 
@@ -239,21 +224,25 @@
                                 <a
                                     href="{{ route('aperturas-programaticas.show', $aperturaProgramatica) }}"
                                     class="btn btn-sm btn-info text-white"
-                                    title="Ver">
+                                    title="Ver"
+                                    aria-label="Ver apertura programática">
 
                                     <i class="bi bi-eye"></i>
 
                                 </a>
 
 
-                                <a
+                                @can('puede-operar')
+<a
                                     href="{{ route('aperturas-programaticas.edit', $aperturaProgramatica) }}"
                                     class="btn btn-sm btn-warning"
-                                    title="Editar">
+                                    title="Editar"
+                                    aria-label="Editar apertura programática">
 
                                     <i class="bi bi-pencil"></i>
 
                                 </a>
+@endcan
 
 
                                

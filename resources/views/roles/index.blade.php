@@ -12,6 +12,7 @@
     .tabla-roles {
         table-layout: fixed;
         width: 100%;
+        min-width: 620px;
         border-collapse: collapse;
     }
 
@@ -21,8 +22,9 @@
     .tabla-roles th,
     .tabla-roles td {
         border: 1px solid #d6e2da !important;
-        padding: 12px 15px;
+        padding: .45rem .65rem;
         vertical-align: middle;
+        overflow-wrap: anywhere;
     }
 
 
@@ -58,25 +60,48 @@
 
     .tabla-roles th:nth-child(2),
     .tabla-roles td:nth-child(2) {
-        width: 23%;
+        width: 22%;
     }
 
     .tabla-roles th:nth-child(3),
     .tabla-roles td:nth-child(3) {
-        width: 40%;
+        width: 43%;
     }
 
     .tabla-roles th:nth-child(4),
     .tabla-roles td:nth-child(4) {
-        width: 15%;
+        width: 12%;
         text-align: center;
     }
 
     .tabla-roles th:nth-child(5),
     .tabla-roles td:nth-child(5) {
-        width: 15%;
+        width: 16%;
         text-align: center;
     }
+
+    .tabla-roles .rol-accion {
+        --bs-btn-color: #fff;
+        --bs-btn-bg: var(--rol-accion-fondo);
+        --bs-btn-border-color: var(--rol-accion-fondo);
+        --bs-btn-hover-color: #fff;
+        --bs-btn-hover-bg: var(--rol-accion-fondo);
+        --bs-btn-hover-border-color: var(--rol-accion-fondo);
+        --bs-btn-active-color: #fff;
+        --bs-btn-active-bg: var(--rol-accion-fondo);
+        --bs-btn-active-border-color: var(--rol-accion-fondo);
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        width: 34px;
+        height: 34px;
+        padding: 0;
+        border-radius: .4rem;
+    }
+
+    .tabla-roles .rol-ver { --rol-accion-fondo: #087b9f; }
+    .tabla-roles .rol-editar { --rol-accion-fondo: #aa4a05; }
+    .tabla-roles .rol-accion:focus-visible { outline: 2px solid #174c2b; outline-offset: 2px; }
 
 </style>
 
@@ -85,7 +110,7 @@
 
 @section('content')
 
-<div class="d-flex justify-content-between align-items-center mb-4">
+<div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-4">
 
     <div>
 
@@ -100,17 +125,12 @@
     </div>
 
 
-    <a href="{{ route('roles.create') }}"
-       class="btn btn-primary">
-
-        <i class="bi bi-plus-circle me-1"></i>
-
-        Nuevo rol
-
-    </a>
-
+    @can('administrador')
+        <a href="{{ route('roles.create') }}" class="btn btn-primary">
+            <i class="bi bi-plus-lg me-1" aria-hidden="true"></i>Nuevo rol
+        </a>
+    @endcan
 </div>
-
 
 <div class="card shadow-sm">
 
@@ -128,7 +148,7 @@
 
                     <tr>
 
-                        <th>ID</th>
+                        <th scope="col" class="numero-fila">N.º</th>
 
                         <th>Nombre</th>
 
@@ -152,11 +172,7 @@
                         <tr>
 
 
-                            <!-- ID -->
-
-                            <td>
-                                {{ $rol->id }}
-                            </td>
+                            <td class="numero-fila">{{ $loop->iteration }}</td>
 
 
                             <!-- NOMBRE -->
@@ -164,7 +180,10 @@
                             <td>
 
                                 <strong>
-                                    {{ $rol->nombre }}
+                                    {{ $rol->nombre_visible }}
+                                    @if(strtoupper(trim($rol->nombre)) === 'TECNICO_II')
+                                        <small class="text-muted">Legado · no seleccionable</small>
+                                    @endif
                                 </strong>
 
                             </td>
@@ -203,26 +222,16 @@
                             <!-- ACCIONES -->
 
                             <td>
-
-                                <a
-                                    href="{{ route('roles.show', $rol) }}"
-                                    class="btn btn-sm btn-info text-white"
-                                    title="Ver">
-
-                                    <i class="bi bi-eye"></i>
-
-                                </a>
-
-
-                                <a
-                                    href="{{ route('roles.edit', $rol) }}"
-                                    class="btn btn-sm btn-warning"
-                                    title="Editar">
-
-                                    <i class="bi bi-pencil"></i>
-
-                                </a>
-
+                                <div class="d-inline-flex align-items-center gap-1">
+                                    <a href="{{ route('roles.show', $rol) }}" class="btn btn-sm rol-accion rol-ver" title="Ver rol" aria-label="Ver rol">
+                                        <i class="bi bi-eye" aria-hidden="true"></i>
+                                    </a>
+                                    @can('administrador')
+                                        <a href="{{ route('roles.edit', $rol) }}" class="btn btn-sm rol-accion rol-editar" title="Editar rol" aria-label="Editar rol">
+                                            <i class="bi bi-pencil" aria-hidden="true"></i>
+                                        </a>
+                                    @endcan
+                                </div>
                             </td>
 
 

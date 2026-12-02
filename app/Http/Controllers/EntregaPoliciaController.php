@@ -7,157 +7,109 @@ use App\Models\{
     LoteVale,
     NumeracionVale,
     ValeCombustible,
-    AperturaProgramatica
+    TipoCombustible
 };
 
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Str;
+use Illuminate\Validation\Rule;
 use Illuminate\Validation\ValidationException;
 
 class EntregaPoliciaController extends Controller
 {
+    private const CANTIDADES_PAGINA = [10, 30];
+
     public function index(Request $request)
     {
-        $request->validate([
-            'mes' => 'nullable|integer|between:1,12',
-            'anio' => 'nullable|integer',
-            'estado' => 'nullable|in:ENTREGADO,UTILIZADO,DEVUELTO,ANULADO',
-            'por_pagina' => 'nullable|integer|in:10,30',
+        $cantidadesPagina = self::CANTIDADES_PAGINA;
+        $filtros = $request->validate([
+            'mes' => ['nullable', Rule::in([...range(1, 12), 'todo'])],
+            'anio' => 'required_if:mes,todo|nullable|integer|between:1900,2200',
+            'por_pagina' => 'nullable|integer|in:'.implode(',', $cantidadesPagina),
         ]);
+        $mes = $filtros['mes'] ?? null;
+        if ($mes === null || $mes === '') {
+            unset($filtros['anio']);
+        }
+        $porPagina = (int) ($filtros['por_pagina'] ?? 30);
+        $consulta=EntregaPolicia::with('loteVale.serieCorrelativa')
+            ->withExists('vales')
+            ->when($mes && $mes !== 'todo', fn ($q) => $q->whereMonth('fecha_entrega', $mes))
+            ->when($filtros['anio'] ?? null, fn ($q, $anio) => $q
+                ->whereYear('fecha_entrega', $anio)
+                ->whereHas('loteVale.periodo', fn ($periodo) => $periodo->where('anio', $anio)));
+        $entregas=$consulta->orderByDesc('fecha_entrega')->orderByDesc('id')->paginate($porPagina)->appends($filtros);
+        if ($request->expectsJson()) {
+            return response()->json([
+                'tabla' => view('entregas_policia.partials.filas_entregas', compact('entregas', 'filtros'))->render(),
+                'paginacion' => (string) $entregas->links('conductores.partials.paginacion-solicitudes', [
+                    'etiquetaPaginacion' => 'Páginas de entregas',
+                ]),
+                'resultados' => [
+                    'inicio' => $entregas->firstItem() ?? 0,
+                    'fin' => $entregas->lastItem() ?? 0,
+                    'total' => $entregas->total(),
+                ],
+            ])->header('Cache-Control', 'private,no-store');
+        }
+        return view('entregas_policia.index', compact('entregas', 'filtros', 'porPagina', 'cantidadesPagina'));
+    }
 
-        $porPagina = (int) $request->input('por_pagina', 30);
+    public function show(Request $request, EntregaPolicia $entregaPolicia)
+    {
+        $entregaPolicia->load(['loteVale.periodo', 'loteVale.serieCorrelativa', 'usuario']);
+        $resumen = app(\App\Services\DetalleEntregaPolicial::class)->resumen($entregaPolicia);
+        $volver = route('entregas-policia.index', $request->only(['mes', 'anio', 'por_pagina', 'page']));
 
-        $anios = LoteVale::query()
-            ->join(
-                'periodos',
-                'periodos.id',
-                '=',
-                'lotes_vales.periodo_id'
-            )
-            ->select('periodos.anio')
-            ->distinct()
-            ->orderByDesc('periodos.anio')
-            ->pluck('periodos.anio');
-
-        $entregas = EntregaPolicia::with('loteVale.periodo')
-            ->withCount([
-                'vales as pendientes' => fn ($q) =>
-                    $q->where('estado', 'ENTREGADO'),
-
-                'vales as utilizados' => fn ($q) =>
-                    $q->where('estado', 'UTILIZADO'),
-
-                'vales as devueltos' => fn ($q) =>
-                    $q->where('estado', 'DEVUELTO'),
-
-                'vales as anulados' => fn ($q) =>
-                    $q->where('estado', 'ANULADO'),
-            ])
-
-            ->when(
-                $request->filled('mes'),
-                function ($query) use ($request) {
-                    $query->whereMonth(
-                        'fecha_entrega',
-                        $request->mes
-                    );
-                }
-            )
-
-            ->when(
-                $request->filled('anio'),
-                function ($query) use ($request) {
-                    $query->whereHas(
-                        'loteVale.periodo',
-                        function ($q) use ($request) {
-                            $q->where(
-                                'anio',
-                                $request->anio
-                            );
-                        }
-                    );
-                }
-            )
-
-            ->when(
-                $request->filled('estado'),
-                function ($query) use ($request) {
-                    $query->whereHas(
-                        'vales',
-                        function ($q) use ($request) {
-                            $q->where(
-                                'estado',
-                                $request->estado
-                            );
-                        }
-                    );
-                }
-            )
-
-            ->latest('fecha_entrega')
-            ->paginate($porPagina)
-            ->withQueryString();
-
-        return view(
-            'entregas_policia.index',
-            compact(
-                'entregas',
-                'porPagina',
-                'anios'
-            )
-        );
+        return view('entregas_policia.show', compact('entregaPolicia', 'resumen', 'volver'));
     }
 
     public function create()
     {
+        $fechaEntrega = now('America/La_Paz')->toDateString();
         $lotes = LoteVale::with('periodo')
             ->where('estado', true)
-            ->whereHas('periodo', function ($q) {
-                $q->where('estado', true);
+            ->whereHas('periodo', function ($q) use ($fechaEntrega) {
+                $q->where('estado', true)
+                    ->where('fecha_inicio', '<=', $fechaEntrega)
+                    ->where('fecha_fin', '>=', $fechaEntrega);
             })
             ->whereDoesntHave('valesCombustible')
+            ->whereDoesntHave('entregasPolicia')
+            ->where(fn($q)=>$q->whereNull('serie_correlativa_id')->orWhereHas('serieCorrelativa',fn($s)=>$s->where('codigo_serie','POL-GAS')))
             ->orderBy('numero_inicial')
-            ->get();
-
-        $aperturas = AperturaProgramatica::where('estado', true)
-            ->orderBy('codigo')
             ->get();
 
         $token = (string) Str::uuid();
 
         return view(
             'entregas_policia.create',
-            compact('lotes', 'aperturas', 'token')
+            compact('lotes', 'token', 'fechaEntrega')
         );
     }
 
     public function store(Request $request)
     {
+        \App\Support\ActoresSistema::exigirOperacion();
         $datos = $request->validate([
             'lote_vale_id' =>
-                'required|exists:lotes_vales,id',
+                'required|integer|exists:lotes_vales,id',
 
             'contrato' =>
-                'required|string|max:150',
-
-            'dependencia' =>
                 'required|string|max:150',
 
             'recibido_por' =>
                 'required|string|max:150',
 
-            'fecha_entrega' =>
-                'required|date',
-
-            'apertura_programatica_id' =>
-                'required|exists:aperturas_programaticas,id',
-
             'solicitud_token' =>
                 'required|uuid',
         ]);
 
-        $entrega = DB::transaction(function () use ($datos) {
+        $ahora = now('America/La_Paz');
+        $fechaEntrega = $ahora->toDateString();
+        $usuarioId = $request->user()->id;
+        DB::transaction(function () use ($datos, $ahora, $fechaEntrega, $usuarioId) {
 
             $existente = EntregaPolicia::where(
                 'solicitud_token',
@@ -172,6 +124,12 @@ class EntregaPoliciaController extends Controller
                 ->lockForUpdate()
                 ->findOrFail($datos['lote_vale_id']);
 
+            if (EntregaPolicia::where('lote_vale_id', $lote->id)->exists()) {
+                throw ValidationException::withMessages([
+                    'lote_vale_id' => 'Este lote ya fue entregado a la Polic?a.',
+                ]);
+            }
+
             if (
                 !$lote->estado ||
                 !$lote->periodo ||
@@ -179,19 +137,16 @@ class EntregaPoliciaController extends Controller
             ) {
                 throw ValidationException::withMessages([
                     'lote_vale_id' =>
-                        'El lote seleccionado no está disponible.',
+                        'El lote seleccionado no est? disponible.',
                 ]);
             }
 
-            $loteUtilizado = ValeCombustible::where(
-                'lote_vale_id',
-                $lote->id
-            )->exists();
+            $loteUtilizado = ValeCombustible::delLote((int) $lote->id)->exists();
 
             if ($loteUtilizado) {
                 throw ValidationException::withMessages([
                     'lote_vale_id' =>
-                        'Este lote ya tiene vales registrados y no puede entregarse completo a la Policía.',
+                        'Este lote ya tiene vales registrados y no puede entregarse completo a la Polic?a.',
                 ]);
             }
 
@@ -204,12 +159,11 @@ class EntregaPoliciaController extends Controller
                 ->format('Y-m-d');
 
             if (
-                $datos['fecha_entrega'] < $fechaInicio ||
-                $datos['fecha_entrega'] > $fechaFin
+                $fechaEntrega < $fechaInicio ||
+                $fechaEntrega > $fechaFin
             ) {
                 throw ValidationException::withMessages([
-                    'fecha_entrega' =>
-                        'La fecha de entrega debe estar dentro del período del lote.',
+                    'lote_vale_id' => 'El período del lote debe incluir la fecha de hoy.',
                 ]);
             }
 
@@ -218,35 +172,55 @@ class EntregaPoliciaController extends Controller
 
             $cantidad = $fin - $inicio + 1;
 
+            $tipoGasolina = TipoCombustible::query()
+                ->whereRaw("UPPER(nombre) LIKE ?", ['%GASOLINA%'])
+                ->orderBy('id')->first();
+            if (!$tipoGasolina) {
+                throw ValidationException::withMessages([
+                    'lote_vale_id' => 'Configure el tipo de combustible Gasolina antes de registrar esta entrega.',
+                ]);
+            }
+
+
             if ($cantidad < 1) {
                 throw ValidationException::withMessages([
                     'lote_vale_id' =>
-                        'El rango del lote seleccionado no es válido.',
+                        'El rango del lote seleccionado no es v?lido.',
                 ]);
             }
 
            $serie = NumeracionVale::bloquear(
-    (int) $lote->periodo->anio
+    (int) $lote->periodo->anio,
+    'POL-GAS'
 );
+
+            if (
+                $lote->serie_correlativa_id !== null
+                && (int) $lote->serie_correlativa_id !== (int) $serie->id
+            ) {
+                throw ValidationException::withMessages([
+                    'lote_vale_id' => 'El lote no corresponde a la serie POL-GAS de su gesti?n.',
+                ]);
+            }
 
 /*
 |--------------------------------------------------------------------------
-| VERIFICAR NÚMEROS DUPLICADOS DENTRO DE LA SERIE ACTIVA
+| VERIFICAR N?MEROS DUPLICADOS DENTRO DE LA SERIE ACTIVA
 |--------------------------------------------------------------------------
 |
-| Un mismo número puede existir en una serie anterior.
+| Un mismo n?mero puede existir en una serie anterior.
 | Por ejemplo:
 |
 | Serie 1 -> 000001
 | Serie 2 -> 000001
 |
-| Lo que no puede existir es el mismo número dos veces
+| Lo que no puede existir es el mismo n?mero dos veces
 | dentro de la misma serie.
 |
 */
 
 $numeroDuplicado = ValeCombustible::query()
-    ->where('serie_vale_id', $serie->id)
+    ->where('serie_correlativa_id', $serie->id)
     ->whereBetween(
         'numero_vale',
         [$inicio, $fin]
@@ -256,171 +230,90 @@ $numeroDuplicado = ValeCombustible::query()
 if ($numeroDuplicado) {
     throw ValidationException::withMessages([
         'lote_vale_id' =>
-            'Uno o más números de este lote ya están registrados en la serie activa.',
+            'Uno o m?s n?meros de este lote ya est?n registrados en la serie activa.',
     ]);
 }
 
             $entrega = EntregaPolicia::create([
                 'lote_vale_id' => $lote->id,
 
-                'cantidad' => $cantidad,
-
-                'numero_inicial' =>
-                    sprintf('%06d', $inicio),
-
-                'numero_final' =>
-                    sprintf('%06d', $fin),
-
                 'contrato' =>
                     $datos['contrato'],
 
-                'dependencia' =>
-                    $datos['dependencia'],
+                'dependencia' => 'POLICIA',
 
                 'recibido_por' =>
                     $datos['recibido_por'],
 
                 'fecha_entrega' =>
-                    $datos['fecha_entrega'],
+                    $fechaEntrega,
 
                 'solicitud_token' =>
                     $datos['solicitud_token'],
 
                 'usuario_id' =>
-                    auth()->id(),
+                    $usuarioId,
             ]);
 
-$ahora = now();
 $bloque = [];
+$tablaEmision = (new ValeCombustible())->tablaEmision();
+$esPostgres = DB::connection()->getDriverName() === 'pgsql';
+$qrDisponible = \Illuminate\Support\Facades\Schema::hasColumn($tablaEmision, 'qr_token');
+if ($esPostgres && (int) DB::table('tipos_serie_correlativa')->where('codigo_serie', $serie->codigo_serie)->value('tipo_combustible_id') !== (int) $tipoGasolina->id) {
+    throw ValidationException::withMessages(['lote_vale_id' => 'El combustible no corresponde a la serie de la entrega policial.']);
+}
 
 for ($numero = $inicio; $numero <= $fin; $numero++) {
 
-$bloque[] = [
-    'serie_vale_id' => $serie->id,
+$registroQr = $qrDisponible ? ValeCombustible::generarDatosQr() : [];
+$fila = $registroQr + [
+    'serie_correlativa_id' => $serie->id,
     'numero_vale' => $numero,
-    'anio' => $lote->periodo->anio,
-    'lote_vale_id' => $lote->id,
-    'periodo_id' => $lote->periodo_id,
+    'fecha' => $fechaEntrega,
+    'anio' => (int) $serie->anio,
     'entrega_policia_id' => $entrega->id,
-    'usuario_id' => auth()->id(),
-    'apertura_programatica_id' =>
-        $datos['apertura_programatica_id'],
+    'usuario_id' => $usuarioId,
+    'apertura_programatica_id' => null,
+    'tipo_combustible_id' => $tipoGasolina->id,
     'estado' => 'ENTREGADO',
     'created_at' => $ahora,
     'updated_at' => $ahora,
 ];
+    if ($esPostgres) {
+        unset($fila['tipo_combustible_id']);
+        $fila['serie_correlativa_id'] = null;
+    }
+    $bloque[] = $fila;
 
     if (count($bloque) === 1000) {
-        DB::table('vales_combustible')->insert($bloque);
+        DB::table($tablaEmision)->insert($bloque);
         $bloque = [];
     }
 }
 
 if (!empty($bloque)) {
-    DB::table('vales_combustible')->insert($bloque);
+    DB::table($tablaEmision)->insert($bloque);
 }
-
-/*
-|--------------------------------------------------------------------------
-| ACTUALIZAR ÚLTIMO NÚMERO DE LA SERIE ACTIVA
-|--------------------------------------------------------------------------
-|
-| Después de entregar el lote a Policía, la serie debe continuar
-| desde el número final de ese lote.
-|
-*/
-
-DB::table('series_vales')
-    ->where('id', $serie->id)
-    ->update([
-        'ultimo_numero' => max(
-            (int) $serie->ultimo_numero,
-            (int) $fin
-        ),
-        'updated_at' => now(),
-    ]);
-            return $entrega;
 
         }, 3);
 
-        return redirect()
-            ->route(
-                'entregas-policia.show',
-                $entrega
-            )
-            ->with(
-                'success',
-                'Entrega registrada correctamente. Se asignaron ' .
-                $entrega->cantidad .
-                ' vales a la Policía.'
-            );
+        return redirect()->route('entregas-policia.index')
+            ->with('success', 'Lote entregado correctamente a Policía');
     }
 
-    public function show(
-        Request $request,
-        EntregaPolicia $entregaPolicia
-    ) {
-        $request->validate([
-            'numero' =>
-                ['nullable', 'regex:/^[0-9]+$/'],
-
-            'estado' =>
-                'nullable|in:ENTREGADO,UTILIZADO,DEVUELTO,ANULADO',
-
-            'por_pagina' =>
-    'nullable|integer|in:10,30',
-        ]);
-
-        $porPagina = (int) $request->input(
-            'por_pagina',
-            30
-        );
-
-        $vales = $entregaPolicia
-            ->vales()
-            ->with('vehiculo')
-
-            ->when(
-                $request->filled('numero'),
-                function ($q) use ($request) {
-
-                    $numero = ltrim(
-                        (string) $request->numero,
-                        '0'
-                    );
-
-                    if ($numero === '') {
-                        $numero = '0';
-                    }
-
-                    $q->whereRaw(
-                        'CAST(numero_vale AS TEXT) LIKE ?',
-                        ['%' . $numero . '%']
-                    );
-                }
-            )
-
-            ->when(
-                $request->filled('estado'),
-                fn ($q) =>
-                    $q->where(
-                        'estado',
-                        $request->estado
-                    )
-            )
-
-            ->orderBy('numero_vale')
-            ->paginate($porPagina)
-            ->withQueryString();
-
-        return view(
-            'entregas_policia.show',
-            compact(
-                'entregaPolicia',
-                'vales',
-                'porPagina'
-            )
-        );
+    /** Consulta del QR ya impreso: no asigna vales ni registra consumos. */
+    public function consultaQr(string $token)
+    {
+        $vale=ValeCombustible::where('qr_token',$token)->whereNotNull('entrega_policia_id')->whereHas('serieCorrelativa',fn($q)=>$q->where('codigo_serie','POL-GAS'))->firstOrFail();
+        return response()->view('entregas_policia.consulta_qr',compact('vale'))->header('Cache-Control','no-store')->header('Referrer-Policy','no-referrer')->header('X-Robots-Tag','noindex, nofollow');
+    }
+    public function vale(EntregaPolicia $entregaPolicia,ValeCombustible $valeCombustible)
+    {
+        abort_unless((int)$valeCombustible->entrega_policia_id===(int)$entregaPolicia->id,404);
+        $lector=app(\App\Services\DetalleEntregaPolicial::class);
+        $fila=$lector->filas(new \Illuminate\Database\Eloquent\Collection([$valeCombustible]))->first();
+        $historial=$lector->historial($valeCombustible);
+        return view('entregas_policia.vale',compact('entregaPolicia','valeCombustible','fila','historial'));
     }
 
     public function imprimir(
@@ -428,64 +321,22 @@ DB::table('series_vales')
     ) {
         $vales = $entregaPolicia
             ->vales()
-            ->where('estado', 'ENTREGADO')
-            ->with('periodo')
+            ->whereIn('estado', ['ENTREGADO','ASIGNADO'])
+            ->with(['periodo', 'serieCorrelativa', 'tipoCombustible', 'vehiculo'])
             ->orderBy('numero_vale')
             ->get();
 
-        return view(
+        return response()->view(
             'entregas_policia.imprimir',
             compact(
                 'entregaPolicia',
                 'vales'
             )
-        );
+        )->header('Cache-Control', 'private, no-store, max-age=0');
     }
 
-    public function cerrar(
-        Request $request,
-        ValeCombustible $valeCombustible
-    ) {
-        $datos = $request->validate([
-            'estado' =>
-                'required|in:DEVUELTO,ANULADO',
-
-            'motivo' =>
-                'required|string|max:1000',
-        ]);
-
-        DB::transaction(function () use (
-            $valeCombustible,
-            $datos
-        ) {
-
-            $vale = ValeCombustible::lockForUpdate()
-                ->findOrFail(
-                    $valeCombustible->id
-                );
-
-            abort_unless(
-                $vale->entrega_policia_id &&
-                $vale->estado === 'ENTREGADO',
-                409,
-                'Solo se pueden cerrar vales pendientes.'
-            );
-
-            $vale->update([
-                'estado' =>
-                    $datos['estado'],
-
-                'motivo_anulacion' =>
-                    $datos['motivo'],
-
-                'fecha_anulacion' =>
-                    now(),
-            ]);
-        });
-
-        return back()->with(
-            'success',
-            'Estado actualizado. El número se conserva y no se reutiliza.'
-        );
+    public function cerrar(Request $request, ValeCombustible $valeCombustible)
+    {
+        abort(410, 'Registre la anulaci?n de sobrantes desde el detalle de la entrega a Polic?a.');
     }
 }

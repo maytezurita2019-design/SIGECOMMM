@@ -65,7 +65,7 @@ rows="3">{{ old('descripcion', $unidad->descripcion) }}</textarea>
 
 <label class="form-label">Estado</label>
 
-<select name="estado"
+<select name="estado" data-estado-actual="{{ (int) $unidad->estado }}"
 class="form-select">
 
 <option value="1"
@@ -84,12 +84,14 @@ Inactivo
 
 </div>
 
-<button class="btn btn-primary">
+<button type="submit" class="btn btn-primary">
+    <i class="bi bi-save me-1" aria-hidden="true"></i>
 Actualizar
 </button>
 
 <a href="{{ route('unidades.index') }}"
 class="btn btn-secondary">
+<i class="bi bi-x-lg me-1" aria-hidden="true"></i>
 Cancelar
 </a>
 

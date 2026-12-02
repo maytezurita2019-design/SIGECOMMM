@@ -9,12 +9,12 @@
 
     <!-- Bootstrap -->
     <link
-        href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css"
+        href="{{ asset('vendor/adminlte/dist/css/adminlte.min.css') }}"
         rel="stylesheet">
 
     <!-- Bootstrap Icons -->
     <link
-        href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css"
+        href="{{ asset('vendor/bootstrap-icons/font/bootstrap-icons.min.css') }}"
         rel="stylesheet">
 
     <style>
@@ -53,13 +53,13 @@
             justify-content: center;
             align-items: center;
             position: relative;
-            padding: 105px 20px 50px;
+            padding: 96px 20px 24px;
             overflow-x: hidden;
 
             font-family: Arial, Helvetica, sans-serif;
 
             background-image:
-                url("{{ asset('images/fondo-parque-automotor.png') }}");
+                url("{{ asset('images/filtro verde.png') }}");
 
             background-size: cover;
             background-position: center;
@@ -128,7 +128,7 @@
             width: 100%;
             max-width: 535px;
 
-            padding: 100px 45px 30px;
+            padding: 90px 40px 26px;
 
             background:
                 linear-gradient(
@@ -216,22 +216,19 @@
                 0 0 0 7px rgba(255, 255, 255, .72);
         }
 
-        .circulo .auto {
-            font-size: 47px;
+        .circulo .auto,
+        .circulo .combustible {
+            flex: 0 0 auto;
+            line-height: 1;
+            font-size: 43px;
             color: var(--verde-oscuro);
 
             filter:
                 drop-shadow(0 3px 4px rgba(0, 0, 0, .12));
         }
 
-        .circulo .combustible {
-            margin-left: -5px;
-
-            font-size: 41px;
-            color: var(--verde-medio);
-
-            filter:
-                drop-shadow(0 3px 4px rgba(0, 0, 0, .10));
+        .circulo .auto {
+            margin-right: 6px;
         }
 
         /* =====================================================
@@ -416,7 +413,7 @@
 
         .enlaces {
             display: flex;
-            justify-content: space-between;
+            justify-content: center;
 
             gap: 15px;
 
@@ -596,12 +593,9 @@
                 top: -63px;
             }
 
-            .circulo .auto {
-                font-size: 40px;
-            }
-
+            .circulo .auto,
             .circulo .combustible {
-                font-size: 35px;
+                font-size: 36px;
             }
 
             .encabezado h2 {
@@ -643,8 +637,8 @@
 
         <!-- CÍRCULO SUPERIOR -->
         <div class="circulo">
-            <i class="bi bi-car-front-fill auto"></i>
-            <i class="bi bi-fuel-pump-fill combustible"></i>
+            <i class="bi bi-car-front-fill auto" aria-hidden="true"></i>
+            <i class="bi bi-fuel-pump-fill combustible" aria-hidden="true"></i>
         </div>
 
         <!-- ENCABEZADO -->
@@ -681,38 +675,19 @@
              ERRORES
         ====================================================== -->
 
-        @if ($errors->any())
-
-            <div class="alert alert-danger">
-
-                <div class="fw-semibold mb-1">
-
-                    <i class="bi bi-exclamation-triangle-fill me-1"></i>
-
-                    No se pudo iniciar sesión
-
-                </div>
-
-                @foreach ($errors->all() as $error)
-
-                    <div>
-                        {{ $error }}
-                    </div>
-
-                @endforeach
-
-            </div>
-
-        @endif
 
         <!-- =====================================================
              FORMULARIO
         ====================================================== -->
 
+        @if (session('sesion_caducada'))
+            <div class="alert alert-warning" role="alert">{{ session('sesion_caducada') }}</div>
+        @endif
+
         <div class="formulario">
 
             <form
-                action="{{ route('login.procesar') }}"
+                action="{{ route('login.procesar', [], false) }}"
                 method="POST">
 
                 @csrf
@@ -743,13 +718,16 @@
                             type="email"
                             id="correo"
                             name="correo"
-                            class="form-control"
+                            class="form-control @error('correo') is-invalid @enderror"
                             value="{{ old('correo') }}"
                             placeholder="Ingrese su correo"
                             autocomplete="email"
                             required>
 
                     </div>
+                    @error('correo')
+                        <div class="invalid-feedback d-block">{{ $message }}</div>
+                    @enderror
 
                 </div>
 
@@ -779,7 +757,7 @@
                             type="password"
                             id="contrasena"
                             name="contrasena"
-                            class="form-control"
+                            class="form-control @error('contrasena') is-invalid @enderror"
                             placeholder="Ingrese su contraseña"
                             autocomplete="current-password"
                             required>
@@ -798,6 +776,9 @@
                         </button>
 
                     </div>
+                    @error('contrasena')
+                        <div class="invalid-feedback d-block">{{ $message }}</div>
+                    @enderror
 
                 </div>
 
@@ -857,9 +838,11 @@
 
                     <i class="bi bi-box-arrow-in-right me-2"></i>
 
-                    Iniciar sesión
+                    Ingresar
 
                 </button>
+
+                
 
             </form>
 

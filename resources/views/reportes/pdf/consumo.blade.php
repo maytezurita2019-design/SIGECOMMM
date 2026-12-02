@@ -4,9 +4,16 @@
     <meta charset="UTF-8">
 
     <title>Reporte General de Consumo</title>
+    @php
+        // Conserva el escudo aun cuando el controlador no lo haya incluido en los datos.
+        $archivoChapare = public_path('images/logo-chapare.png');
+        $logoChapare = ($logoChapare ?? null) ?: (is_file($archivoChapare)
+            ? 'data:image/png;base64,' . base64_encode(file_get_contents($archivoChapare))
+            : null);
+    @endphp
 
     <style>
-        @page {
+        @page { size: letter landscape;
             margin: 10mm 12mm;
         }
 
@@ -225,6 +232,7 @@
             text-align: justify;
         }
     </style>
+@include('reportes.partials.pdf-carta')
 </head>
 
 <body>
@@ -351,7 +359,7 @@
                 </div>
 
                 <div class="indicador-valor">
-                    {{ number_format($totalVales, 0, ',', '.') }}
+                    {{ \App\Support\FormatoCombustible::decimal($totalVales, 0) }}
                 </div>
 
             </td>
@@ -364,7 +372,7 @@
                 </div>
 
                 <div class="indicador-valor">
-                    {{ number_format($totalVehiculos, 0, ',', '.') }}
+                    {{ \App\Support\FormatoCombustible::decimal($totalVehiculos, 0) }}
                 </div>
 
             </td>
@@ -377,7 +385,7 @@
                 </div>
 
                 <div class="indicador-valor">
-                    {{ number_format($totalLitros, 2, ',', '.') }} L
+                    {{ \App\Support\FormatoCombustible::litros($totalLitros, 'No registrado') }}
                 </div>
 
             </td>
@@ -390,7 +398,7 @@
                 </div>
 
                 <div class="indicador-valor">
-                    Bs {{ number_format($totalMonto, 2, ',', '.') }}
+                    {{ \App\Support\FormatoCombustible::importe($totalMonto, 'No registrado') }}
                 </div>
 
             </td>
@@ -471,23 +479,23 @@
                     </td>
 
                     <td class="numero">
-                        {{ number_format($fila->gasolina, 2, ',', '.') }}
+                        {{ \App\Support\FormatoCombustible::litros($fila->gasolina, 'No registrado') }}
                     </td>
 
                     <td class="numero">
-                        {{ number_format($fila->diesel, 2, ',', '.') }}
+                        {{ \App\Support\FormatoCombustible::litros($fila->diesel, 'No registrado') }}
                     </td>
 
                     <td class="numero">
-                        {{ number_format($fila->otros, 2, ',', '.') }}
+                        {{ \App\Support\FormatoCombustible::litros($fila->otros, 'No registrado') }}
                     </td>
 
                     <td class="numero">
-                        {{ number_format($fila->litros, 2, ',', '.') }}
+                        {{ \App\Support\FormatoCombustible::litros($fila->litros, 'No registrado') }}
                     </td>
 
                     <td class="numero">
-                        {{ number_format($fila->total, 2, ',', '.') }}
+                        {{ \App\Support\FormatoCombustible::importe($fila->total, 'No registrado') }}
                     </td>
 
                 </tr>
@@ -500,7 +508,7 @@
                         colspan="8"
                         style="text-align:center; padding:15px;"
                     >
-                        No existen registros para los filtros seleccionados.
+                        Sin registros para los filtros seleccionados.
                     </td>
 
                 </tr>
@@ -525,23 +533,23 @@
                     </td>
 
                     <td class="numero">
-                        {{ number_format($totalGasolina, 2, ',', '.') }}
+                        {{ \App\Support\FormatoCombustible::litros($totalGasolina, 'No registrado') }}
                     </td>
 
                     <td class="numero">
-                        {{ number_format($totalDiesel, 2, ',', '.') }}
+                        {{ \App\Support\FormatoCombustible::litros($totalDiesel, 'No registrado') }}
                     </td>
 
                     <td class="numero">
-                        {{ number_format($totalOtros, 2, ',', '.') }}
+                        {{ \App\Support\FormatoCombustible::litros($totalOtros, 'No registrado') }}
                     </td>
 
                     <td class="numero">
-                        {{ number_format($totalLitros, 2, ',', '.') }}
+                        {{ \App\Support\FormatoCombustible::litros($totalLitros, 'No registrado') }}
                     </td>
 
                     <td class="numero">
-                        {{ number_format($totalMonto, 2, ',', '.') }}
+                        {{ \App\Support\FormatoCombustible::importe($totalMonto, 'No registrado') }}
                     </td>
 
                 </tr>
@@ -565,5 +573,8 @@
 
     @endif
 
+@include('reportes.partials.resumen-institucional')
+@include('reportes.partials.revision')
+@include('reportes.partials.observaciones')
 </body>
 </html>

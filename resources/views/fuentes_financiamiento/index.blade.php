@@ -73,13 +73,15 @@
         </p>
     </div>
 
-    <a href="{{ route('fuentes-financiamiento.create') }}"
+    @can('puede-operar')
+<a href="{{ route('fuentes-financiamiento.create') }}"
        class="btn btn-primary">
 
         <i class="bi bi-plus-circle me-1"></i>
         Nueva fuente
 
     </a>
+@endcan
 
 </div>
 
@@ -168,19 +170,23 @@
 
                                 <a href="{{ route('fuentes-financiamiento.show', $fuenteFinanciamiento) }}"
                                    class="btn btn-sm btn-info text-white"
-                                   title="Ver">
+                                   title="Ver"
+                                   aria-label="Ver fuente de financiamiento">
 
                                     <i class="bi bi-eye"></i>
 
                                 </a>
 
-                                <a href="{{ route('fuentes-financiamiento.edit', $fuenteFinanciamiento) }}"
+                                @can('puede-operar')
+<a href="{{ route('fuentes-financiamiento.edit', $fuenteFinanciamiento) }}"
                                    class="btn btn-sm btn-warning"
-                                   title="Editar">
+                                   title="Editar"
+                                   aria-label="Editar fuente de financiamiento">
 
                                     <i class="bi bi-pencil"></i>
 
                                 </a>
+@endcan
 
                             </td>
 

@@ -1,0 +1,54 @@
+/* Presentación exclusiva del formulario de emisión GAMS. */
+.emision-gams { width: 100%; max-width: 1150px; min-width: 0; margin-inline: auto; padding: 8px 0 24px; }
+.app-content:has(.emision-gams), .content-wrapper:has(.emision-gams) { background: #f4f6f9; }
+.emision-eyebrow { color: #086a2d; font-size: 1rem; font-weight: 800; text-transform: uppercase; margin-bottom: 16px; }
+.emision-shell { background: #fff; border: 1px solid #cdd8d2; border-radius: 24px; box-shadow: 0 24px 38px -15px #23392f55, 0 8px 14px -6px #23392f40; }
+.emision-header { position: relative; isolation: isolate; overflow: hidden; display: flex; justify-content: space-between; align-items: center; gap: 24px; padding: 24px 32px; border-radius: 23px 23px 0 0; color: #fff; background: linear-gradient(125deg,#126b45 0%,#00502f 70%,#16834a 70%,#218b30 100%); box-shadow: inset 0 2px 4px #ffffff55; }
+.emision-header > div { position: relative; padding-left: 70px; min-width: 0; }
+.emision-header-icon { position: absolute; left: 0; top: 2px; font-size: 48px; line-height: 1.2; filter: drop-shadow(0 2px 2px #003b2866); }
+.emision-gams .emision-header .page-title { color: #fff; font-size: clamp(24px,2.5vw,34px) !important; font-weight: 800; text-shadow: 0 2px 2px #003c2966; }
+.emision-header .page-subtitle { color: #fff; line-height: 1.5; margin-top: 4px; }
+.emision-gams .btn.emision-back { background: #fff !important; color: #085d32 !important; border: 1px solid #d7e9dc !important; border-radius: 13px; padding: 10px 18px; flex-shrink: 0; box-shadow: 0 3px 6px #003d3050; font-weight: 700; }
+.emision-gams #formVale { padding: 24px 32px 32px; }
+.emision-gams .emision-shell > .alert { margin: 20px 32px 0; }
+.emision-gams .emision-fields.card { border: 0; box-shadow: none; background: #fff; margin: 0; }
+.emision-gams .emision-fields > .card-body { padding: 0 !important; }
+.emision-section { display: flex; align-items: center; gap: 14px; padding: 9px 18px; margin-bottom: 16px; color: #173f32; background: linear-gradient(110deg,#e5f4e9,#cee6d5); border: 1px solid #bbdfc6; border-radius: 12px; }
+.emision-section .sig-kpi-icon { width: auto; height: auto; min-width: 30px; padding: 0; background: transparent; color: #086531; font-size: 28px; box-shadow: none; border: 0; }
+.emision-section h2 { color: #123d2b; font-size: 22px; }
+.emision-section-space { height: 28px; }
+.emision-gams .form-label { color: #142d24; font-weight: 700; margin-bottom: 5px; }
+.emision-gams .form-control, .emision-gams .form-select, .emision-gams .input-group-text { min-height: 46px; border-color: #cdd2d6; border-radius: 10px; background-color: #fff; }
+.emision-gams .form-control, .emision-gams .form-select { box-shadow: inset 0 1px 2px #173f3207, 0 1px 2px #173f3208; }
+.emision-gams .form-control.is-invalid, .emision-gams .form-select.is-invalid { border-color: #dc3545; }
+.emision-gams .form-control:focus, .emision-gams .form-select:focus { border-color: #16834a; box-shadow: 0 0 0 3px #16834a20; }
+.emision-gams .input-group > .input-group-text { border-radius: 10px 0 0 10px; border-right: 0; color: #173f32; }
+.emision-gams .input-group > .form-control { border-radius: 0 10px 10px 0; border-left: 0; }
+.emision-summary { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; margin-top: 12px; padding: 24px; border: 1px solid #badfc7; border-radius: 16px; background: linear-gradient(120deg,#f7fcf8,#e5f4e9); box-shadow: inset 0 1px 1px #fff; }
+.emision-next { display: flex; gap: 20px; align-items: center; min-width: 0; }
+.emision-next > div { min-width: 0; }
+.emision-ticket { font-size: 58px; color: #096d30; transform: rotate(-30deg); flex-shrink: 0; }
+.emision-next-label { font-weight: 750; font-size: 18px; color: #173f32; }
+.emision-gams #numeroSiguiente { color: #096d30 !important; font-size: clamp(30px,4vw,54px); font-weight: 800 !important; line-height: 1.2; margin: 4px 0 8px !important; overflow-wrap: anywhere; text-shadow: 0 1px 0 #fff; }
+.emision-number-help { color: #486657; line-height: 1.4; max-width: 32em; }
+.emision-automatic { border-left: 1px solid #83bd96; padding-left: 28px; align-content: center; color: #173f32; }
+.emision-automatic .bi { color: #16834a; }
+.emision-actions { display: grid; grid-template-columns: 1.15fr 1.15fr .9fr; gap: 20px; margin-top: 28px; }
+.emision-gams .emision-actions .btn { display: flex; align-items: center; justify-content: center; gap: 8px; min-height: 62px; padding: 12px; border-radius: 13px; color: #fff !important; white-space: normal; font-size: 18px; font-weight: 700; box-shadow: inset 0 2px 3px #ffffff66, 0 5px 7px #173f322b; text-shadow: 0 1px 2px #0005; }
+.emision-gams .emision-submit-print { background: linear-gradient(140deg,#168d41,#005631) !important; border: 1px solid #08612d !important; }
+.emision-gams .emision-submit-only { background: linear-gradient(140deg,#268af0,#094ba7) !important; border: 1px solid #0758bf !important; }
+.emision-gams .emision-cancel { background: linear-gradient(140deg,#83909a,#49515a) !important; border: 1px solid #4b5661 !important; }
+.emision-actions .bi { font-size: 26px; }
+.emision-gams .emision-actions .btn:hover { filter: brightness(.95); }
+.emision-gams .btn:focus-visible { outline: 3px solid #16834a; outline-offset: 3px; }
+@media (max-width: 767.98px) {
+    .emision-header { padding: 20px; gap: 16px; flex-wrap: wrap; }
+    .emision-header > div { padding-left: 48px; }
+    .emision-header-icon { font-size: 34px; }
+    .emision-gams #formVale { padding: 20px 16px; }
+    .emision-summary { grid-template-columns: 1fr; gap: 18px; padding: 18px; }
+    .emision-automatic { border-left: 0; border-top: 1px solid #badfc7; padding: 18px 0 0; }
+    .emision-actions { grid-template-columns: 1fr; gap: 12px; margin-top: 20px; }
+    .emision-section h2 { font-size: 20px; }
+    .emision-gams .emision-shell > .alert { margin-inline: 16px; }
+}

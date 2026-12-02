@@ -20,8 +20,8 @@ class EstacionServicio extends Model
         'estado' => 'boolean',
     ];
 
-    public function lotesVales(): HasMany
+    public function vales(): HasMany
     {
-        return $this->hasMany(LoteVale::class, 'estacion_servicio_id');
+        return $this->hasMany(ValeEmision::class, 'estacion_servicio_id');
     }
 }

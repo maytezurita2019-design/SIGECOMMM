@@ -22,6 +22,7 @@
             </div>
         @endif
 
+        @can('administrador')
         <form action="{{ route('roles.update', $rol) }}" method="POST">
 
             @csrf
@@ -30,16 +31,15 @@
             <div class="mb-3">
 
                 <label for="nombre" class="form-label">
-                    Nombre *
+                    Nombre
                 </label>
 
                 <input
                     type="text"
-                    name="nombre"
                     id="nombre"
                     class="form-control"
-                    value="{{ old('nombre', $rol->nombre) }}"
-                    required>
+                    value="{{ $rol->nombre }}"
+                    readonly>
 
             </div>
 
@@ -53,6 +53,7 @@
                     name="descripcion"
                     id="descripcion"
                     class="form-control"
+                    maxlength="255"
                     rows="3">{{ old('descripcion', $rol->descripcion) }}</textarea>
 
             </div>
@@ -65,20 +66,21 @@
 
                 <select
                     name="estado"
+                    data-estado-actual="{{ (int) $rol->estado }}"
                     id="estado"
                     class="form-select"
                     required>
 
                     <option
                         value="1"
-                        {{ old('estado', $rol->estado) == 1 ? 'selected' : '' }}>
-                        Activo
+                        @selected(in_array(old('estado', (int) $rol->estado), [1, '1', true], true))>
+                        ACTIVO
                     </option>
 
                     <option
                         value="0"
-                        {{ old('estado', $rol->estado) == 0 ? 'selected' : '' }}>
-                        Inactivo
+                        @selected(in_array(old('estado', (int) $rol->estado), [0, '0', false], true))>
+                        INACTIVO
                     </option>
 
                 </select>
@@ -89,17 +91,19 @@
 
                 <button type="submit" class="btn btn-primary">
                     <i class="bi bi-save me-1"></i>
-                    Actualizar
+                    Guardar cambios
                 </button>
 
                 <a href="{{ route('roles.index') }}"
                    class="btn btn-secondary">
+                    <i class="bi bi-x-lg me-1" aria-hidden="true"></i>
                     Cancelar
                 </a>
 
             </div>
 
         </form>
+        @endcan
 
     </div>
 </div>

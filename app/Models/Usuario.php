@@ -8,6 +8,25 @@ use Illuminate\Notifications\Notifiable;
 
 class Usuario extends Authenticatable
 {
+    public const AUTORIZACION_ESTADO_CONDUCTOR = 'AUTORIZAR CAMBIO DE ACCESO CONDUCTOR';
+
+    public function autorizacionEstadoConductor(): ?Auditoria
+    {
+        $evento = Auditoria::where('tabla', 'usuarios')->where('registro_id', $this->id)
+            ->whereIn('accion', [self::AUTORIZACION_ESTADO_CONDUCTOR, 'ACTIVAR USUARIO', 'DESACTIVAR USUARIO'])
+            ->latest('id')->first();
+
+        return $evento?->accion === self::AUTORIZACION_ESTADO_CONDUCTOR
+            && ($evento->datos_anteriores['estado'] ?? null) === $this->estado
+            ? $evento : null;
+    }
+
+    public function invalidarSesiones(): void
+    {
+        $this->version_credenciales = (int) $this->version_credenciales + 1;
+        $this->setRememberToken(null);
+    }
+
     use HasFactory, Notifiable;
 
     protected $table = 'usuarios';
@@ -32,6 +51,8 @@ class Usuario extends Authenticatable
         return [
             'estado' => 'boolean',
             'contrasena' => 'hashed',
+            'debe_cambiar_password' => 'boolean',
+            'version_credenciales' => 'integer',
         ];
     }
 
@@ -49,6 +70,12 @@ class Usuario extends Authenticatable
     {
         return $this->belongsTo(Rol::class, 'rol_id');
     }
+
+    public function conductor() { return $this->hasOne(Conductor::class); }
+    public function esPolicia(): bool {
+        return mb_strtoupper(trim((string) $this->rol?->nombre)) === 'ENCARGADO_POLICIA';
+    }
+    public function esConductor(): bool { return mb_strtoupper(trim((string)$this->rol?->nombre))==='CONDUCTOR'; }
 
     public function valesCombustible()
     {
@@ -70,6 +97,6 @@ class Usuario extends Authenticatable
 
 public function adminlte_desc(): string
 {
-    return $this->rol->nombre ?? 'USUARIO';
+    return $this->rol?->nombre_visible ?? 'USUARIO';
 }
 }

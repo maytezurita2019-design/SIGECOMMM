@@ -4,17 +4,14 @@
 
 @section('content')
 
-<h2>Detalle de unidad</h2>
+<div class="d-flex flex-column align-items-start gap-2 mb-3">
+    <x-navigation.back-link :href="route('unidades.index')" />
+    <h2 class="mb-0">Detalle de unidad</h2>
+</div>
 
 <div class="card shadow-sm">
 <div class="card-body">
 
-<p>
-<strong>ID:</strong>
-{{ $unidad->id }}
-</p>
-
-<hr>
 
 <p>
 <strong>Nombre:</strong>
@@ -55,17 +52,35 @@
 
 </p>
 
+@can('puede-operar')
 <a href="{{ route('unidades.edit', $unidad) }}"
 class="btn btn-warning">
+<i class="bi bi-pencil me-1" aria-hidden="true"></i>
 Editar
 </a>
-
-<a href="{{ route('unidades.index') }}"
-class="btn btn-secondary">
-Volver
-</a>
+@endcan
 
 </div>
+</div>
+
+<div class="card shadow-sm mt-3">
+    <div class="card-header"><h3 class="h5 mb-0">Vehículos de la unidad</h3></div>
+    <div class="table-responsive">
+        <table class="table table-hover mb-0">
+            <thead><tr><th scope="col">Código</th><th scope="col">Placa</th><th scope="col">Conductor asignado</th></tr></thead>
+            <tbody>
+                @forelse($vehiculos as $vehiculo)
+                    <tr>
+                        <td><a href="{{ route('vehiculos.show', $vehiculo) }}">{{ $vehiculo->codigo }}</a></td>
+                        <td>{{ $vehiculo->placa }}</td>
+                        <td>{{ $vehiculo->asignacionActiva?->conductor?->nombre_visible ?? 'Sin conductor asignado' }}</td>
+                    </tr>
+                @empty
+                    <tr><td colspan="3">No hay vehículos en esta unidad.</td></tr>
+                @endforelse
+            </tbody>
+        </table>
+    </div>
 </div>
 
 @endsection

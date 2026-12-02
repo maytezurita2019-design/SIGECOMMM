@@ -26,6 +26,15 @@
 
 <div class="row">
 
+    <div class="col-md-6 mb-3">
+        <label for="capacidad_tanque_litros" class="form-label">Capacidad del tanque (litros)</label>
+        <input type="number" id="capacidad_tanque_litros" name="capacidad_tanque_litros"
+               min="0.01" max="99999999.99" step="0.01" inputmode="decimal"
+               class="form-control @error('capacidad_tanque_litros') is-invalid @enderror"
+               value="{{ old('capacidad_tanque_litros', $vehiculo->capacidad_tanque_litros) }}" placeholder="Ej.: 60">
+        @error('capacidad_tanque_litros')<div class="invalid-feedback">{{ $message }}</div>@enderror
+    </div>
+
     {{-- CÓDIGO --}}
     <div class="col-md-6 mb-3">
         <label class="form-label">Código *</label>
@@ -129,12 +138,27 @@
                         ) == $unidad->id
                     )
                 >
-                    {{ $unidad->nombre }}
+                    {{ $unidad->sigla ? $unidad->sigla . ' · ' : '' }}{{ $unidad->nombre }}
                 </option>
 
             @endforeach
 
         </select>
+    </div>
+
+
+    {{-- DETALLE DE ASIGNACIÓN --}}
+    <div class="col-12 mb-3">
+        <label for="detalle_asignacion_predeterminado" class="form-label">
+            Detalle de asignación
+        </label>
+
+        <textarea
+            name="detalle_asignacion_predeterminado"
+            id="detalle_asignacion_predeterminado"
+            class="form-control"
+            rows="3"
+        >{{ old('detalle_asignacion_predeterminado', $vehiculo->detalle_asignacion_predeterminado) }}</textarea>
     </div>
 
     {{-- APERTURA PROGRAMÁTICA --}}
@@ -196,6 +220,7 @@
 
         <select
             name="estado"
+            data-estado-actual="{{ (int) $vehiculo->estado }}"
             class="form-select"
             required
         >
@@ -234,6 +259,7 @@
     type="submit"
     class="btn btn-primary"
 >
+    <i class="bi bi-save me-1" aria-hidden="true"></i>
     Actualizar
 </button>
 
@@ -241,6 +267,7 @@
     href="{{ route('vehiculos.index') }}"
     class="btn btn-secondary"
 >
+    <i class="bi bi-x-lg me-1" aria-hidden="true"></i>
     Cancelar
 </a>
 

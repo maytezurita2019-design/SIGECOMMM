@@ -1,4 +1,5 @@
-@extends('layouts.app')
+@extends(request()->boolean('fragment') ? 'reportes.layouts.fragmento' : 'layouts.app')
+@include('reportes.partials.auto-print')
 
 @section('title', 'Reporte por apertura programática')
 
@@ -53,57 +54,39 @@
     }
 
     .encabezado-reporte {
-        min-height: 3cm;
+        height: 2.5cm;
+        min-height: 2.5cm;
         position: relative;
         display: flex;
         align-items: center;
         justify-content: center;
         border-bottom: 2px solid #174c2b;
-        margin-bottom: 18px;
-        padding: 0 2.8cm;
+        margin-bottom: 12px;
+        padding: 0 1.8cm 0 3.8cm;
     }
 
-    .logo-sacaba {
-    position: absolute;
-    left: 0;
-    top: 50%;
-    transform: translateY(-50%);
+    .sig-report .logo-sacaba,
+    .sig-report .logo-chapare {
+        position: absolute;
+        top: 50%;
+        width: auto;
+        height: auto;
+        object-fit: contain;
+        transform: translateY(-50%);
+    }
 
-    width: 5.3cm;
-    height: 2.2cm;
+    .sig-report .logo-sacaba {
+        left: 0;
+        max-width: 3.5cm;
+        max-height: 1.2cm;
+        object-position: left center;
+    }
 
-    object-fit: contain;
-    object-position: left center;
-}
-
-.logo-chapare {
-    position: absolute;
-    right: 0;
-    top: 50%;
-    transform: translateY(-50%);
-
-    width: 2.2cm;
-    height: 2.4cm;
-
-    object-fit: contain;
-}
-
-.encabezado-reporte {
-    height: 3cm;
-    min-height: 3cm;
-
-    position: relative;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-
-    border-bottom: 2px solid #174c2b;
-
-    margin-bottom: 18px;
-
-    padding-left: 5.6cm;
-    padding-right: 2.6cm;
-}
+    .sig-report .logo-chapare {
+        right: 0;
+        max-width: 1.4cm;
+        max-height: 1.4cm;
+    }
 
 .encabezado-centro {
     width: 100%;
@@ -113,13 +96,13 @@
 }
 
 .encabezado-centro .secretaria {
-    font-size: 14px;
+    font-size: 12px;
     font-weight: 700;
     text-transform: uppercase;
 }
 
 .encabezado-centro .direccion {
-    font-size: 13px;
+    font-size: 11px;
     font-weight: 700;
     text-transform: uppercase;
     margin-top: 4px;
@@ -127,24 +110,24 @@
 
     .fecha-reporte {
         text-align: right;
-        font-size: 12px;
-        margin-bottom: 15px;
+        font-size: 10px;
+        margin-bottom: 10px;
     }
 
     .titulo-documento {
         text-align: center;
         font-weight: 700;
-        font-size: 15px;
+        font-size: 13px;
         text-transform: uppercase;
-        margin: 12px 0 5px;
+        margin: 8px 0 5px;
     }
 
     .subtitulo-documento {
         text-align: center;
         font-weight: 600;
-        font-size: 13px;
+        font-size: 11px;
         text-transform: uppercase;
-        margin-bottom: 20px;
+        margin-bottom: 12px;
     }
 
     .detalle-asignacion {
@@ -155,6 +138,7 @@
     .tabla-reporte {
         width: 100%;
         border-collapse: collapse;
+        table-layout: fixed;
         margin-bottom: 15px;
     }
 
@@ -211,6 +195,56 @@
         font-size: 12px;
     }
 
+    .sig-report.reporte-apertura-policia .encabezado-reporte {
+        height: 2.5cm;
+        min-height: 2.5cm;
+        margin-bottom: 10px;
+        padding: 0 1.8cm 0 3.8cm;
+    }
+
+    .sig-report.reporte-apertura-policia .logo-sacaba {
+        width: auto !important;
+        height: auto !important;
+        max-width: 3.5cm !important;
+        max-height: 1.2cm !important;
+    }
+
+    .sig-report.reporte-apertura-policia .logo-chapare {
+        width: auto !important;
+        height: auto !important;
+        max-width: 1.4cm !important;
+        max-height: 1.4cm !important;
+    }
+
+    .sig-report.reporte-apertura-policia .encabezado-centro .secretaria {
+        font-size: 12px;
+    }
+
+    .sig-report.reporte-apertura-policia .encabezado-centro .direccion {
+        font-size: 11px;
+    }
+
+    .sig-report.reporte-apertura-policia .fecha-reporte {
+        margin-bottom: 8px;
+        font-size: 10px;
+    }
+
+    .sig-report.reporte-apertura-policia .titulo-documento {
+        margin-top: 6px;
+        font-size: 13px;
+    }
+
+    .sig-report.reporte-apertura-policia .subtitulo-documento {
+        margin-bottom: 10px;
+        font-size: 11px;
+    }
+
+    .sig-report.reporte-apertura-policia .tabla-reporte th,
+    .sig-report.reporte-apertura-policia .tabla-reporte td {
+        padding: 5px 4px;
+        font-size: 10px;
+    }
+
     @media print {
 
         @page {
@@ -249,7 +283,23 @@
         }
 
         .encabezado-reporte {
-            min-height: 3cm;
+            height: 2.5cm;
+            min-height: 2.5cm;
+        }
+
+        .sig-report.reporte-apertura-policia .encabezado-reporte {
+            break-inside: avoid;
+            page-break-inside: avoid;
+        }
+
+        .sig-report.reporte-apertura-policia .logo-sacaba {
+            max-width: 3.5cm !important;
+            max-height: 1.2cm !important;
+        }
+
+        .sig-report.reporte-apertura-policia .logo-chapare {
+            max-width: 1.4cm !important;
+            max-height: 1.4cm !important;
         }
 
         .tabla-reporte {
@@ -282,7 +332,11 @@
 </style>
 @endpush
 
+@include('reportes.partials.impresion-carta')
 @section('content')
+<div class="sig-report {{ request('ambito') === 'policia' ? 'reporte-apertura-policia' : '' }}">
+@include('reportes.partials.observaciones')
+@include('reportes.partials.revision')
 
 <div class="d-flex justify-content-end gap-2 flex-wrap mb-3 no-print">
 
@@ -326,160 +380,12 @@
     </div>
 
 
-    {{-- FILTROS --}}
-    <div class="card reporte-card shadow-sm mb-4 no-print">
-
-        <div class="card-body">
-
-            <h5 class="reporte-titulo mb-3">
-                <i class="bi bi-funnel me-2"></i>
-                Filtros
-            </h5>
-
-            <form method="GET"
-                  action="{{ route('reportes.aperturas') }}">
-
-                <div class="row g-3">
-
-                    <div class="col-md-4">
-
-                        <label class="form-label fw-semibold">
-                            Apertura programática
-                        </label>
-
-                        <select name="apertura_programatica_id"
-                                class="form-select">
-
-                            <option value="">
-                                Todas las aperturas
-                            </option>
-
-                            @foreach($aperturas as $apertura)
-
-                                <option value="{{ $apertura->id }}"
-                                    {{ request('apertura_programatica_id') == $apertura->id
-                                        ? 'selected'
-                                        : '' }}>
-
-                                    {{ $apertura->codigo }}
-
-                                    @if($apertura->descripcion)
-                                        - {{ $apertura->descripcion }}
-                                    @endif
-
-                                </option>
-
-                            @endforeach
-
-                        </select>
-
-                    </div>
-
-
-                    <div class="col-md-3">
-
-                        <label class="form-label fw-semibold">
-                            Período
-                        </label>
-
-                        <select name="periodo_id"
-                                class="form-select">
-
-                            <option value="">
-                                Todos los períodos
-                            </option>
-
-                            @php
-                                $nombresMeses = [
-                                    1 => 'Enero',
-                                    2 => 'Febrero',
-                                    3 => 'Marzo',
-                                    4 => 'Abril',
-                                    5 => 'Mayo',
-                                    6 => 'Junio',
-                                    7 => 'Julio',
-                                    8 => 'Agosto',
-                                    9 => 'Septiembre',
-                                    10 => 'Octubre',
-                                    11 => 'Noviembre',
-                                    12 => 'Diciembre',
-                                ];
-                            @endphp
-
-                            @foreach($periodos as $periodo)
-
-                                <option value="{{ $periodo->id }}"
-                                    {{ request('periodo_id') == $periodo->id
-                                        ? 'selected'
-                                        : '' }}>
-
-                                    {{ $nombresMeses[$periodo->mes] ?? $periodo->mes }}
-                                    {{ $periodo->anio }}
-
-                                </option>
-
-                            @endforeach
-
-                        </select>
-
-                    </div>
-
-
-                    <div class="col-md-2">
-
-                        <label class="form-label fw-semibold">
-                            Fecha inicial
-                        </label>
-
-                        <input type="date"
-                               name="fecha_inicio"
-                               class="form-control"
-                               value="{{ request('fecha_inicio') }}">
-
-                    </div>
-
-
-                    <div class="col-md-2">
-
-                        <label class="form-label fw-semibold">
-                            Fecha final
-                        </label>
-
-                        <input type="date"
-                               name="fecha_fin"
-                               class="form-control"
-                               value="{{ request('fecha_fin') }}">
-
-                    </div>
-
-                </div>
-
-
-                <div class="mt-3 d-flex gap-2">
-
-                    <button type="submit"
-                            class="btn btn-verde">
-
-                        <i class="bi bi-search me-1"></i>
-                        Consultar
-
-                    </button>
-
-                    <a href="{{ route('reportes.aperturas') }}"
-                       class="btn btn-outline-secondary">
-
-                        <i class="bi bi-arrow-counterclockwise me-1"></i>
-                        Limpiar
-
-                    </a>
-
-                </div>
-
-            </form>
-
-        </div>
-
-    </div>
+    @unless(request()->boolean('fragment') || request()->boolean('imprimir'))
+        <a class="btn btn-outline-success mb-3 no-print"
+           href="{{ route('reportes.index', ['seleccionar' => 'apertura'] + request()->only(['tipo_combustible_id', 'periodicidad', 'mes', 'anio', 'fecha_inicio', 'fecha_fin', 'apertura_programatica_id'])) }}">
+            Modificar filtros
+        </a>
+    @endunless
 
 
     {{-- RESUMEN EN PANTALLA --}}
@@ -489,7 +395,7 @@
             <div class="resumen-card">
                 <small>Vehículos atendidos</small>
                 <h4>
-                    {{ number_format($totalVehiculos, 0, ',', '.') }}
+                    {{ \App\Support\FormatoCombustible::decimal($totalVehiculos, 0) }}
                 </h4>
             </div>
         </div>
@@ -498,7 +404,7 @@
             <div class="resumen-card">
                 <small>Vales utilizados</small>
                 <h4>
-                    {{ number_format($totalVales, 0, ',', '.') }}
+                    {{ \App\Support\FormatoCombustible::decimal($totalVales, 0) }}
                 </h4>
             </div>
         </div>
@@ -507,7 +413,7 @@
             <div class="resumen-card">
                 <small>Total de litros</small>
                 <h4>
-                    {{ number_format($totalLitros, 2, ',', '.') }} L
+                    {{ \App\Support\FormatoCombustible::litros($totalLitros, 'No registrado') }}
                 </h4>
             </div>
         </div>
@@ -516,7 +422,7 @@
             <div class="resumen-card">
                 <small>Monto total</small>
                 <h4>
-                    Bs {{ number_format($totalMonto, 2, ',', '.') }}
+                    {{ \App\Support\FormatoCombustible::importe($totalMonto, 'No registrado') }}
                 </h4>
             </div>
         </div>
@@ -542,7 +448,7 @@
                 class="form-control"
                 rows="3"
                 placeholder="Escriba el texto que acompañará al reporte..."
-                oninput="actualizarTextosReporte()"></textarea>
+                oninput="actualizarTextosReporte()">{{ request('texto_informe', '') }}</textarea>
         </div>
 
         <div class="mb-3">
@@ -555,7 +461,7 @@
                 class="form-control"
                 rows="2"
                 placeholder="Escriba una nota si corresponde..."
-                oninput="actualizarTextosReporte()"></textarea>
+                oninput="actualizarTextosReporte()">{{ request('nota_reporte', '') }}</textarea>
 
             <small class="text-muted">
                 Opcional. Si se deja vacío, no aparecerá en el documento.
@@ -571,7 +477,7 @@
                 type="text"
                 id="cierreReporteInput"
                 class="form-control"
-                value="Atentamente."
+                value="{{ request('cierre_reporte', 'Atentamente.') }}"
                 oninput="actualizarTextosReporte()">
         </div>
 
@@ -641,39 +547,39 @@
 
                     <tr>
 
-                        <th style="width: 15%;">
+                        <th style="width:12%">
                             APERTURA<br>
                             PROGRAMÁTICA
                         </th>
 
-                        <th style="width: 8%;">
+                        <th style="width:4%">
                             FF
                         </th>
 
-                        <th style="width: 8%;">
+                        <th style="width:4%">
                             OF
                         </th>
 
-                        <th style="width: 31%;">
+                        <th style="width:18%">
                             NOMBRE DE LA UNIDAD O PROYECTO
                         </th>
 
-                        <th style="width: 13%;">
+                        <th style="width:15%">
                             CANTIDAD<br>
                             LITROS
                         </th>
 
-                        <th style="width: 12%;">
+                        <th style="width:11%">
                             PRECIO UNITARIO<br>
                             (Bs./Litro)
                         </th>
 
-                        <th style="width: 13%;">
+                        <th style="width:10%">
                             PRECIO TOTAL<br>
                             (Bs.)
                         </th>
 
-                    </tr>
+                    <th style="width:10%">COMBUSTIBLE</th><th style="width:8%">PERÍODO</th><th style="width:8%">INSTITUCIÓN</th></tr>
 
                 </thead>
 
@@ -701,39 +607,24 @@
                             </td>
 
                             <td class="numero">
-                                {{ number_format(
-                                    $fila->litros,
-                                    2,
-                                    ',',
-                                    '.'
-                                ) }}
+                                {{ \App\Support\FormatoCombustible::litros($fila->litros, 'No registrado') }}
                             </td>
 
                             <td class="numero">
-                                {{ number_format(
-                                    $fila->precio_unitario,
-                                    2,
-                                    ',',
-                                    '.'
-                                ) }}
+                                {{ \App\Support\FormatoCombustible::precio($fila->precio_unitario, 'No registrado') }}
                             </td>
 
                             <td class="numero fw-semibold">
-                                {{ number_format(
-                                    $fila->total,
-                                    2,
-                                    ',',
-                                    '.'
-                                ) }}
+                                {{ \App\Support\FormatoCombustible::importe($fila->total, 'No registrado') }}
                             </td>
 
-                        </tr>
+                        <td>{{ $fila->combustible }}</td><td>{{ $fila->periodo }}</td><td>{{ $fila->institucion }}</td></tr>
 
                     @empty
 
                         <tr>
 
-                            <td colspan="7"
+                            <td colspan="10"
                                 class="text-center text-muted py-4">
 
                                 No existen registros para los filtros seleccionados.
@@ -758,12 +649,7 @@
 
                             <td class="numero">
 
-                                {{ number_format(
-                                    $totalLitros,
-                                    2,
-                                    ',',
-                                    '.'
-                                ) }}
+                                {{ \App\Support\FormatoCombustible::litros($totalLitros, 'No registrado') }}
 
                             </td>
 
@@ -771,16 +657,11 @@
 
                             <td class="numero">
 
-                                {{ number_format(
-                                    $totalMonto,
-                                    2,
-                                    ',',
-                                    '.'
-                                ) }}
+                                {{ \App\Support\FormatoCombustible::importe($totalMonto, 'No registrado') }}
 
                             </td>
 
-                        </tr>
+                        <td colspan="3"></td></tr>
 
                     @endif
 
@@ -901,41 +782,9 @@ document.addEventListener('DOMContentLoaded', function () {
 <script>
 function exportarPdf() {
 
-    const params = new URLSearchParams();
-
-    // FILTROS ACTUALES
-    const apertura = document.querySelector(
-        '[name="apertura_programatica_id"]'
-    )?.value;
-
-    const periodo = document.querySelector(
-        '[name="periodo_id"]'
-    )?.value;
-
-    const fechaInicio = document.querySelector(
-        '[name="fecha_inicio"]'
-    )?.value;
-
-    const fechaFin = document.querySelector(
-        '[name="fecha_fin"]'
-    )?.value;
-
-
-    if (apertura) {
-        params.append('apertura_programatica_id', apertura);
-    }
-
-    if (periodo) {
-        params.append('periodo_id', periodo);
-    }
-
-    if (fechaInicio) {
-        params.append('fecha_inicio', fechaInicio);
-    }
-
-    if (fechaFin) {
-        params.append('fecha_fin', fechaFin);
-    }
+    const params = new URLSearchParams({{ \Illuminate\Support\Js::from(request()->only([
+        'periodicidad', 'mes', 'anio', 'tipo_combustible_id', 'fecha_inicio', 'fecha_fin', 'apertura_programatica_id',
+    ])) }});
 
 
     // TEXTOS PERSONALIZADOS

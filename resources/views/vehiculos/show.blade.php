@@ -4,7 +4,10 @@
 
 @section('content')
 
-<h2>Detalle del vehículo</h2>
+<div class="d-flex flex-column align-items-start gap-2 mb-3">
+    <x-navigation.back-link :href="route('vehiculos.index')" />
+    <h2 class="mb-0">Detalle del vehículo</h2>
+</div>
 
 <div class="card shadow-sm">
 <div class="card-body">
@@ -13,6 +16,8 @@
 <hr>
 
 <p><strong>Placa:</strong> {{ $vehiculo->placa }}</p>
+<hr>
+<p><strong>Capacidad del tanque (litros):</strong> {{ $vehiculo->capacidad_tanque_formateada }}</p>
 <hr>
 
 <p><strong>Tipo:</strong> {{ $vehiculo->tipo ?? '-' }}</p>
@@ -32,6 +37,20 @@
     {{ $vehiculo->unidad->nombre ?? 'Sin unidad' }}
 </p>
 
+<p>
+    <strong>Conductor asignado:</strong>
+    {{ $vehiculo->asignacionActiva?->conductor?->nombre_visible ?? 'Sin conductor asignado' }}
+</p>
+
+<hr>
+
+<p>
+    <strong>Detalle de asignación:</strong><br>
+    {{ filled($vehiculo->detalle_asignacion_predeterminado)
+        ? $vehiculo->detalle_asignacion_predeterminado
+        : 'Sin detalle de asignación registrado' }}
+</p>
+
 <hr>
 
 <p>
@@ -44,15 +63,13 @@
     @endif
 </p>
 
+@can('puede-operar')
 <a href="{{ route('vehiculos.edit', $vehiculo) }}"
    class="btn btn-warning">
+    <i class="bi bi-pencil me-1" aria-hidden="true"></i>
     Editar
 </a>
-
-<a href="{{ route('vehiculos.index') }}"
-   class="btn btn-secondary">
-    Volver
-</a>
+@endcan
 
 </div>
 </div>

@@ -109,23 +109,20 @@
     <div>
 
         <h2 class="mb-1">
-            Periodos
-        </h2>
-
-        <p class="text-muted mb-0">
             Gestión de periodos
-        </p>
-
+        </h2>
     </div>
 
 
-    <a href="{{ route('periodos.create') }}"
+    @can('puede-operar')
+<a href="{{ route('periodos.create') }}"
        class="btn btn-primary">
 
         <i class="bi bi-plus-circle me-1"></i>
         Nuevo periodo
 
     </a>
+@endcan
 
 </div>
 
@@ -245,24 +242,29 @@
                                 <a
                                     href="{{ route('periodos.show', $periodo) }}"
                                     class="btn btn-sm btn-info text-white"
-                                    title="Ver">
+                                    title="Ver"
+                                    aria-label="Ver período">
 
                                     <i class="bi bi-eye"></i>
 
                                 </a>
 
 
-                                <a
+                                @can('puede-operar')
+<a
                                     href="{{ route('periodos.edit', $periodo) }}"
                                     class="btn btn-sm btn-warning"
-                                    title="Editar">
+                                    title="Editar"
+                                    aria-label="Editar período">
 
                                     <i class="bi bi-pencil"></i>
 
                                 </a>
+@endcan
 
 
-                                <form
+                                @can('puede-operar')
+<form
                                     action="{{ route('periodos.destroy', $periodo) }}"
                                     method="POST"
                                     class="d-inline">
@@ -275,6 +277,7 @@
                                         type="submit"
                                         class="btn btn-sm btn-danger"
                                         title="Eliminar"
+                                        aria-label="Eliminar período"
                                         onclick="return confirm('¿Eliminar este periodo?')">
 
                                         <i class="bi bi-trash"></i>
@@ -282,6 +285,7 @@
                                     </button>
 
                                 </form>
+@endcan
 
                             </td>
 
@@ -292,7 +296,7 @@
 
                         <tr>
 
-                            <td colspan="7"
+                            <td colspan="6"
                                 class="text-center text-muted py-4">
 
                                 <i class="bi bi-inbox fs-3 d-block mb-2"></i>

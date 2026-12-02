@@ -6,13 +6,8 @@
 
 <div class="d-flex justify-content-between align-items-center mb-3">
     <div>
+        <x-navigation.back-link :href="route('lotes-vales.index')" />
         <h2 class="mb-1">Detalle del lote</h2>
-
-        <p class="text-muted mb-0">
-            {{ sprintf('%06d', $loteVale->numero_inicial) }}
-            –
-            {{ sprintf('%06d', $loteVale->numero_final) }}
-        </p>
     </div>
 
 
@@ -48,14 +43,14 @@
             <div class="col-md-3">
                 <small class="text-muted d-block">Número inicial</small>
                 <strong>
-                    {{ sprintf('%06d', $loteVale->numero_inicial) }}
+                    {{ $loteVale->numero_inicial_formateado }}
                 </strong>
             </div>
 
             <div class="col-md-3">
                 <small class="text-muted d-block">Número final</small>
                 <strong>
-                    {{ sprintf('%06d', $loteVale->numero_final) }}
+                    {{ $loteVale->numero_final_formateado }}
                 </strong>
             </div>
 
@@ -135,37 +130,12 @@
 
         @if($entregaPolicia)
 
-            <div class="d-flex justify-content-between align-items-center">
-
-                <div>
-                    <h5 class="mb-2">
-                        <i class="bi bi-shield-check me-1"></i>
-                        Policía
-                    </h5>
-
-                    <p class="mb-1">
-                        Este lote tiene una asignación registrada a Policía.
-                    </p>
-
-                    <p class="text-muted mb-0">
-                        Rango:
-                        <strong>
-                            {{ sprintf('%06d', $loteVale->numero_inicial) }}
-                            –
-                            {{ sprintf('%06d', $loteVale->numero_final) }}
-                        </strong>
-                    </p>
-                </div>
-
-                <a
-                    href="{{ route('entregas-policia.show', $entregaPolicia->id) }}"
-                    class="btn btn-outline-primary">
-
-                    <i class="bi bi-eye me-1"></i>
-                    Ver entrega
-
-                </a>
-
+            <div class="d-flex align-items-center gap-2 flex-wrap">
+                <h5 class="mb-0">
+                    <i class="bi bi-shield-check me-1"></i>
+                    Policía
+                </h5>
+                <span class="badge bg-success">Entregado</span>
             </div>
 
         @else
@@ -178,7 +148,8 @@
                     Este lote todavía no tiene una entrega a Policía registrada.
                 </p>
 
-                <a
+                @can('puede-operar')
+<a
                     href="{{ route('entregas-policia.create', ['lote_vale_id' => $loteVale->id]) }}"
                     class="btn btn-success">
 
@@ -186,6 +157,7 @@
                     Nueva entrega a Policía
 
                 </a>
+@endcan
 
             </div>
 
@@ -200,7 +172,8 @@
 
     <div class="card-body d-flex gap-2 flex-wrap">
 
-        <a
+        @can('puede-operar')
+<a
             href="{{ route('lotes-vales.edit', $loteVale) }}"
             class="btn btn-warning">
 
@@ -208,8 +181,10 @@
             Editar lote
 
         </a>
+@endcan
 
-        <form
+        @can('puede-operar')
+<form
             method="POST"
             action="{{ route('lotes-vales.destroy', $loteVale) }}">
 
@@ -227,15 +202,7 @@
             </button>
 
         </form>
-
-        <a
-            href="{{ route('lotes-vales.index') }}"
-            class="btn btn-secondary">
-
-            <i class="bi bi-arrow-left me-1"></i>
-            Volver
-
-        </a>
+@endcan
 
     </div>
 

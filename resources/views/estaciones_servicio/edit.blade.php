@@ -87,7 +87,7 @@
                         Estado
                     </label>
 
-                    <select name="estado" class="form-select">
+                    <select name="estado" data-estado-actual="{{ (int) $estacionServicio->estado }}" class="form-select">
 
                         <option value="1"
                             {{ old('estado', $estacionServicio->estado) == 1 ? 'selected' : '' }}>
@@ -107,11 +107,13 @@
 
 
             <button type="submit" class="btn btn-primary">
+                <i class="bi bi-save me-1" aria-hidden="true"></i>
                 Actualizar
             </button>
 
             <a href="{{ route('estaciones-servicio.index') }}"
                class="btn btn-secondary">
+                <i class="bi bi-x-lg me-1" aria-hidden="true"></i>
                 Cancelar
             </a>
 

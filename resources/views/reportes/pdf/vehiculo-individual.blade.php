@@ -196,6 +196,7 @@
 
     </style>
 
+@include('reportes.partials.pdf-carta')
 </head>
 
 
@@ -344,11 +345,11 @@
                 </td>
 
                 <td>
-                    {{ $vehiculo->industria ?: '-' }}
+                    {{ $vehiculo->industria ?: 'No registrado' }}
                 </td>
 
                 <td>
-                    {{ $vehiculo->color ?: '-' }}
+                    {{ $vehiculo->color ?: 'No registrado' }}
                 </td>
 
                 <td>
@@ -356,7 +357,7 @@
                 </td>
 
                 <td>
-                    {{ $vehiculo->marca ?: '-' }}
+                    {{ $vehiculo->marca ?: 'No registrado' }}
                 </td>
 
             
@@ -439,8 +440,8 @@
 
                     <td class="centro">
 
-                        {{ $vale->fecha
-                            ? $vale->fecha->format('d/m/Y')
+                        {{ $vale->fecha_consumo_reporte
+                            ? $vale->fecha_consumo_reporte->format('d/m/Y')
                             : '-' }}
 
                     </td>
@@ -450,10 +451,7 @@
 
                     <td class="centro">
 
-                        {{ sprintf(
-                            '%06d',
-                            (int) $vale->numero_vale
-                        ) }}
+                        {{ $vale->numero_vale_completo }}
 
                     </td>
 
@@ -462,12 +460,7 @@
 
                     <td class="derecha">
 
-                        {{ number_format(
-                            (float) $vale->cantidad_litros,
-                            2,
-                            ',',
-                            '.'
-                        ) }}
+                        {{ \App\Support\FormatoCombustible::litros($vale->cantidad_litros, 'No registrado') }}
 
                     </td>
 
@@ -476,12 +469,7 @@
 
                     <td class="derecha">
 
-                        {{ number_format(
-                            (float) $vale->precio_unitario,
-                            2,
-                            ',',
-                            '.'
-                        ) }}
+                        {{ \App\Support\FormatoCombustible::precio($vale->precio_unitario, 'No registrado') }}
 
                     </td>
 
@@ -490,12 +478,7 @@
 
                     <td class="derecha">
 
-                        {{ number_format(
-                            (float) $vale->total,
-                            2,
-                            ',',
-                            '.'
-                        ) }}
+                        {{ \App\Support\FormatoCombustible::importe($vale->total, 'No registrado') }}
 
                     </td>
 
@@ -515,12 +498,7 @@
 
                         @if($vale->kilometraje !== null)
 
-                            {{ number_format(
-                                (int) $vale->kilometraje,
-                                0,
-                                ',',
-                                '.'
-                            ) }}
+                            {{ $vale->kilometraje ?? 'No registrado' }}
 
                         @else
 
@@ -531,22 +509,8 @@
                     </td>
 
 
-                    {{-- DETALLE AUTOMÁTICO --}}
-
                     <td class="centro">
-
-                        ASIGNADO A
-                        {{ mb_strtoupper($vehiculo->tipo ?: 'VEHÍCULO') }}
-
-                        @if($vehiculo->unidad)
-
-                            DE
-                            {{ mb_strtoupper(
-                                $vehiculo->unidad->nombre ?? ''
-                            ) }}
-
-                        @endif
-
+                        {{ $vale->detalle_asignacion ?: '—' }}
                     </td>
 
 
@@ -554,7 +518,7 @@
 
                     <td class="centro">
 
-                        {{ $vale->aperturaProgramatica->codigo ?? '-' }}
+                        {{ $vale->apertura_codigo_reporte ?? '-' }}
 
                     </td>
 
@@ -568,7 +532,7 @@
                     <td colspan="9"
                         class="centro">
 
-                        No existen registros de combustible
+                        Sin registros de combustible
                         para este vehículo en el período seleccionado.
 
                     </td>
@@ -594,12 +558,7 @@
 
                     <td class="derecha total-dato">
 
-                        {{ number_format(
-                            $totalLitros,
-                            2,
-                            ',',
-                            '.'
-                        ) }}
+                        {{ \App\Support\FormatoCombustible::litros($totalLitros, 'No registrado') }}
 
                     </td>
 
@@ -611,12 +570,7 @@
 
                     <td class="derecha total-dato">
 
-                        {{ number_format(
-                            $totalMonto,
-                            2,
-                            ',',
-                            '.'
-                        ) }}
+                        {{ \App\Support\FormatoCombustible::importe($totalMonto, 'No registrado') }}
 
                     </td>
 
@@ -656,6 +610,8 @@
 
     </div>
 
+@include('reportes.partials.observaciones')
+@include('reportes.partials.revision')
 </body>
 
 </html>

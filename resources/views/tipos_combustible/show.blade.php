@@ -4,13 +4,14 @@
 
 @section('content')
 
-<h2>Detalle del tipo de combustible</h2>
+<div class="d-flex flex-column align-items-start gap-2 mb-3">
+    <x-navigation.back-link :href="route('tipos-combustible.index')" />
+    <h2 class="mb-0">Detalle del tipo de combustible</h2>
+</div>
 
 <div class="card shadow-sm">
     <div class="card-body">
 
-        <p><strong>ID:</strong> {{ $tipoCombustible->id }}</p>
-        <hr>
 
         <p><strong>Nombre:</strong> {{ $tipoCombustible->nombre }}</p>
         <hr>
@@ -31,15 +32,13 @@
             @endif
         </p>
 
-        <a href="{{ route('tipos-combustible.edit', $tipoCombustible) }}"
+        @can('puede-operar')
+<a href="{{ route('tipos-combustible.edit', $tipoCombustible) }}"
            class="btn btn-warning">
+            <i class="bi bi-pencil me-1" aria-hidden="true"></i>
             Editar
         </a>
-
-        <a href="{{ route('tipos-combustible.index') }}"
-           class="btn btn-secondary">
-            Volver
-        </a>
+@endcan
 
     </div>
 </div>

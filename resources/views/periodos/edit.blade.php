@@ -78,7 +78,7 @@
 
 <label class="form-label">Estado</label>
 
-<select name="estado" class="form-select">
+<select name="estado" data-estado-actual="{{ (int) $periodo->estado }}" class="form-select">
 
 <option value="1"
 {{ old('estado', $periodo->estado) == 1 ? 'selected' : '' }}>
@@ -96,10 +96,14 @@ Inactivo
 
 </div>
 
-<button class="btn btn-primary">Actualizar</button>
+<button type="submit" class="btn btn-primary">
+    <i class="bi bi-save me-1" aria-hidden="true"></i>
+    Actualizar
+</button>
 
 <a href="{{ route('periodos.index') }}"
    class="btn btn-secondary">
+    <i class="bi bi-x-lg me-1" aria-hidden="true"></i>
 Cancelar
 </a>
 

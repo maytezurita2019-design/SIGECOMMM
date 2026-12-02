@@ -1,0 +1,66 @@
+.gestion-head h2 { color: #173f32; font-weight: 700; font-size: 1.5rem; margin: 0; }
+.gestion-nav { gap: .5rem; border-bottom: 2px solid #dfe8e3; }
+.gestion-nav .nav-link { color: #294c3e; padding: .8rem 1.1rem; font-weight: 600; border-radius: .5rem .5rem 0 0; }
+.gestion-nav .nav-link.active { color: #173f32; background: #eaf5ef; border-color: #dfe8e3 #dfe8e3 #eaf5ef; border-top: 3px solid #287a55; }
+.btn.gestion-create { --gestion-btn-bg: #16A34A; }
+.btn.gestion-primary { --gestion-btn-bg: #287a55; }
+.btn.gestion-clear { --gestion-btn-bg: #64748B; }
+.btn.gestion-create, .btn.gestion-primary, .btn.gestion-clear {
+    --bs-btn-bg: var(--gestion-btn-bg);
+    --bs-btn-color: #fff;
+    --bs-btn-hover-bg: var(--gestion-btn-bg);
+    --bs-btn-hover-color: #fff;
+    --bs-btn-hover-border-color: transparent;
+    --bs-btn-active-bg: var(--gestion-btn-bg);
+    --bs-btn-active-color: #fff;
+    --bs-btn-active-border-color: transparent;
+    --bs-btn-disabled-bg: var(--gestion-btn-bg);
+    --bs-btn-disabled-color: #fff;
+    --bs-btn-disabled-border-color: transparent;
+}
+.gestion-view { background-color: #0891B2; }
+.gestion-print { background-color: #2563EB; }
+.gestion-edit { background-color: #D97706; }
+.gestion-delete { background-color: #DC2626; }
+.gestion-unavailable { background-color: #64748B; }
+.btn.gestion-create, .btn.gestion-primary, .btn.gestion-clear, .btn.gestion-icon { color: #fff; border: 1px solid transparent; border-radius: .4rem; min-height: 44px; }
+.btn.gestion-icon { display: inline-flex; align-items: center; justify-content: center; width: 44px; height: 44px; padding: 0; flex: 0 0 44px; font-size: 1rem; }
+.btn.gestion-create:hover, .btn.gestion-primary:hover, .btn.gestion-clear:hover, .btn.gestion-icon:hover { color: #fff; filter: brightness(.9); }
+.btn.gestion-icon:disabled { opacity: .5; }
+.btn.gestion-create:focus-visible, .btn.gestion-primary:focus-visible, .btn.gestion-clear:focus-visible, .btn.gestion-icon:focus-visible, .gestion-nav .nav-link:focus-visible { outline: 3px solid #173f32; outline-offset: 3px; box-shadow: none; }
+.btn.gestion-lote-detalle {
+    --bs-btn-hover-bg: #0891B2;
+    --bs-btn-hover-color: #fff;
+    --bs-btn-active-bg: #0891B2;
+    --bs-btn-active-color: #fff;
+    --bs-btn-active-border-color: transparent;
+}
+.gestion-table { width: 100%; table-layout: fixed; }
+.gestion-table thead th { background: #eaf5ef; color: #234d3a; vertical-align: middle; white-space: normal; }
+.gestion-table th, .gestion-table td { padding: .65rem .5rem; overflow-wrap: anywhere; }
+.gestion-table .badge { white-space: normal; line-height: 1.4; }
+.gestion-range { display: inline-block; white-space: nowrap; font-variant-numeric: tabular-nums; font-weight: 600; }
+.gestion-lotes th:nth-child(1) { width: 13%; }
+.gestion-lotes th:nth-child(2) { width: 15%; }
+.gestion-lotes th:nth-child(3) { width: 12%; }
+.gestion-lotes th:nth-child(4) { width: 22%; }
+.gestion-lotes th:nth-child(5) { width: 9%; }
+.gestion-lotes th:nth-child(6) { width: 13%; }
+.gestion-lotes th:nth-child(7) { width: 16%; }
+.gestion-actions form { margin: 0; }
+.pol-card { border: 1px solid #dfe8e3; border-radius: .6rem; }
+.pol-num { font-weight: 700; color: #245d42; }
+.pol-resumen { display: flex; gap: .35rem; flex-wrap: wrap; }
+.pol-resumen span { background: #f1f5f3; color: #294c3e; border: 1px solid #dfe8e3; border-radius: .4rem; padding: .25rem .5rem; font-size: .85rem; }
+.pol-resumen span:nth-child(1) { background: #fff7ed; color: #9a3412; border-color: #fed7aa; }
+.pol-resumen span:nth-child(2) { background: #f0fdf4; color: #166534; border-color: #bbf7d0; }
+.pol-resumen span:nth-child(3) { background: #eff6ff; color: #1e40af; border-color: #bfdbfe; }
+.pol-resumen span:nth-child(4) { background: #fef2f2; color: #991b1b; border-color: #fecaca; }
+.pol-filtros label { color: #294c3e; }
+.pol-filtros .form-select, .gestion-filters .form-select, .gestion-filters .form-control { min-height: 44px; }
+.tabla-pol th:nth-child(4) { width: 27%; }
+.tabla-pol th:last-child { width: 116px; }
+@media (max-width: 767.98px) {
+    .gestion-table { min-width: 720px; }
+    .gestion-nav .nav-link { padding: .75rem; }
+}

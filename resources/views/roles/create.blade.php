@@ -24,6 +24,10 @@
             </div>
         @endif
 
+        @can('administrador')
+        <div class="alert alert-info">
+            Los permisos se definen en las rutas de SIGECOM. Los roles nuevos se registran en el catálogo sin acceso a la aplicación.
+        </div>
         <form action="{{ route('roles.store') }}" method="POST">
 
             @csrf
@@ -87,12 +91,14 @@
 
                 <a href="{{ route('roles.index') }}"
                    class="btn btn-secondary">
+                    <i class="bi bi-x-lg me-1" aria-hidden="true"></i>
                     Cancelar
                 </a>
 
             </div>
 
         </form>
+        @endcan
 
     </div>
 </div>

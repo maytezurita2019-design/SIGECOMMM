@@ -32,7 +32,7 @@
         background-color: #f3faf5;
     }
 
-    /* ID */
+    /* Numeración */
     .tabla-unidades th:nth-child(1),
     .tabla-unidades td:nth-child(1) {
         width: 7%;
@@ -117,13 +117,15 @@
 
     </div>
 
-    <a href="{{ route('unidades.create') }}"
+    @can('puede-operar')
+<a href="{{ route('unidades.create') }}"
        class="btn btn-primary">
 
         <i class="bi bi-plus-circle me-1"></i>
         Nueva unidad
 
     </a>
+@endcan
 
 </div>
 
@@ -190,7 +192,7 @@
 
                     <tr>
 
-                        <th>Nro</th>
+                        <th scope="col" class="numero-fila">N.º</th>
                         <th>Nombre</th>
                         <th>Sigla</th>
                         <th>Tipo</th>
@@ -213,8 +215,8 @@
                             ($unidad->estado ? 'ACTIVO' : 'INACTIVO')
                         ) }}">
 
-                            {{-- ID --}}
-                            <td class="numero-fila"></td>
+                            {{-- NUMERACIÓN --}}
+                            <td class="numero-fila">{{ $loop->iteration }}</td>
 
 
                             {{-- NOMBRE --}}
@@ -264,39 +266,46 @@
 
                                 <a href="{{ route('unidades.show', $unidad) }}"
                                    class="btn btn-sm btn-info text-white"
-                                   title="Ver">
+                                   title="Ver"
+                                   aria-label="Ver unidad">
 
                                     <i class="bi bi-eye"></i>
 
                                 </a>
 
 
-                                <a href="{{ route('unidades.edit', $unidad) }}"
+                                @can('puede-operar')
+<a href="{{ route('unidades.edit', $unidad) }}"
                                    class="btn btn-sm btn-warning"
-                                   title="Editar">
+                                   title="Editar"
+                                   aria-label="Editar unidad">
 
                                     <i class="bi bi-pencil"></i>
 
                                 </a>
+@endcan
 
 
-                                <form action="{{ route('unidades.destroy', $unidad) }}"
+                                @if($unidad->estado && auth()->user()->can('puede-operar'))
+<form action="{{ route('unidades.destroy', $unidad) }}"
                                       method="POST"
-                                      class="d-inline">
+                                      class="d-inline"
+                                      data-confirmacion="¿Desactivar esta unidad?">
 
                                     @csrf
                                     @method('DELETE')
 
                                     <button type="submit"
                                             class="btn btn-sm btn-danger"
-                                            title="Eliminar"
-                                            onclick="return confirm('¿Eliminar esta unidad?')">
+                                            title="Desactivar"
+                                            aria-label="Desactivar unidad">
 
-                                        <i class="bi bi-trash"></i>
+                                        <i class="bi bi-pause-circle"></i>
 
                                     </button>
 
                                 </form>
+@endif
 
                             </td>
 

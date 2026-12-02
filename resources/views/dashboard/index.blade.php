@@ -3,14 +3,10 @@
 @section('title', 'Principal · SIGECOM')
 
 @section('content')
+<div class="sig-dashboard">
 
 @php
-    $rol = strtoupper(auth()->user()->rol->nombre ?? 'USUARIO');
-
-    $esAdmin = str_contains($rol, 'ADMIN');
-    $esAuxiliar = str_contains($rol, 'AUX');
-
-    $puedeOperar = $esAdmin || $esAuxiliar;
+    $puedeOperar = auth()->user()->can('combustible-operar');
 
     /*
     |--------------------------------------------------------------------------
@@ -100,28 +96,36 @@
     </div>
 
 
-    @if($puedeOperar)
+    {{-- Consultas disponibles para todos los roles del Dashboard. --}}
 
         <div class="dash-actions">
+            @isset($solicitudesPendientes)
+                <a href="{{ route('solicitudes-vales.index', ['estado' => 'PENDIENTE']) }}" class="btn btn-outline-success">
+                    Solicitudes pendientes <span class="badge bg-success">{{ $solicitudesPendientes }}</span>
+                </a>
+            @endisset
 
-            <a
-                href="{{ route('vales-combustible.create') }}"
+            @if($puedeOperar)
+<a
+                href="{{ route('solicitudes-vales.index',['estado'=>'APROBADA']) }}"
                 class="btn btn-success"
             >
                 <i class="bi bi-plus-circle-fill me-2"></i>
-                Emitir vale
+                Solicitudes aprobadas
             </a>
+@endif
 
 
             <a
-                href="{{ route('vales-combustible.index', [
-                    'estado' => 'EMITIDO',
-                    'tipo' => 'GAMS'
-                ]) }}"
+                href="{{ route('cargas-conductores.index', ['combustible'=>'GAMS-GAS']) }}"
                 class="btn btn-outline-secondary"
             >
                 <i class="bi bi-clock-history me-2"></i>
-                Pendientes
+                Cargas gasolina
+            </a>
+
+            <a href="{{ route('cargas-conductores.index', ['combustible'=>'GAMS-DIE']) }}" class="btn btn-outline-secondary">
+                <i class="bi bi-clock-history me-2" aria-hidden="true"></i>Cargas diésel
             </a>
 
 
@@ -135,7 +139,7 @@
 
         </div>
 
-    @endif
+
 
 </div>
 
@@ -144,153 +148,20 @@
      INDICADORES DEL MES
 ========================================================= --}}
 
-<div class="row g-3 mb-4">
-
-
-    {{-- VALES --}}
-    <div class="col-sm-6 col-xl-3">
-
-        <div class="dash-stat dash-stat-blue">
-
-            <div>
-
-                <div class="dash-stat-label">
-                    Vales del mes
-                </div>
-
-                <div class="dash-stat-value">
-                    {{ number_format($valesMesActual) }}
-                </div>
-
-                <div class="dash-stat-description">
-                    Consumos registrados
-                </div>
-
-            </div>
-
-            <div class="dash-stat-icon">
-                <i class="bi bi-ticket-perforated-fill"></i>
-            </div>
-
-        </div>
-
-    </div>
-
-
-    {{-- LITROS --}}
-    <div class="col-sm-6 col-xl-3">
-
-        <div class="dash-stat dash-stat-green">
-
-            <div>
-
-                <div class="dash-stat-label">
-                    Litros del mes
-                </div>
-
-                <div class="dash-stat-value dash-stat-value-medium">
-                    {{ number_format($litrosMesActual, 2, ',', '.') }}
-                </div>
-
-                <div class="dash-stat-description">
-                    Litros consumidos
-                </div>
-
-            </div>
-
-            <div class="dash-stat-icon">
-                <i class="bi bi-fuel-pump-fill"></i>
-            </div>
-
-        </div>
-
-    </div>
-
-
-    {{-- DINERO --}}
-    <div class="col-sm-6 col-xl-3">
-
-        <div class="dash-stat dash-stat-purple">
-
-            <div>
-
-                <div class="dash-stat-label">
-                    Consumo del mes
-                </div>
-
-                <div class="dash-stat-value dash-stat-money">
-                    Bs {{ number_format($totalMesActual, 2, ',', '.') }}
-                </div>
-
-                <div class="dash-stat-description">
-                    Importe registrado
-                </div>
-
-            </div>
-
-            <div class="dash-stat-icon">
-                <i class="bi bi-cash-stack"></i>
-            </div>
-
-        </div>
-
-    </div>
-
-
-    {{-- PENDIENTES --}}
-    <div class="col-sm-6 col-xl-3">
-
-        <a
-            href="{{ route('vales-combustible.index', [
-                'estado' => 'EMITIDO',
-                'tipo' => 'GAMS'
-            ]) }}"
-            class="text-decoration-none"
-        >
-
-            <div class="dash-stat dash-stat-orange">
-
-                <div>
-
-                    <div class="dash-stat-label">
-                        Pendientes GAMS
-                    </div>
-
-                    <div class="dash-stat-value">
-                        {{ number_format($pendientes) }}
-                    </div>
-
-                    <div class="dash-stat-description">
-                        Requieren completar
-                    </div>
-
-                </div>
-
-                <div class="dash-stat-icon">
-                    <i class="bi bi-clock-history"></i>
-                </div>
-
-            </div>
-
-        </a>
-
-    </div>
-
-</div>
-
+@include('dashboard.partials.indicadores')
 
 {{-- =========================================================
      GRÁFICO + CALENDARIO
 ========================================================= --}}
 
-<div class="row g-3 mb-4">
+<div class="dash-insights-grid mb-4">
 
 
     {{-- =====================================================
          GRÁFICO
     ===================================================== --}}
 
-    <div class="col-xl-7">
+    <div class="dash-daily-panel">
 
         <div class="card dash-card h-100">
 
@@ -311,7 +182,9 @@
 
                 <div class="dash-comparison">
 
-                    @if($variacionConsumo > 0)
+                    @if($litrosMesAnterior <= 0)
+                        <span class="comparison-equal">Sin base previa</span>
+                    @elseif($variacionConsumo > 0)
 
                         <span class="comparison-up">
 
@@ -354,12 +227,12 @@
 
             <div class="card-body">
 
-                <div class="dash-chart-container">
-
-                    <canvas id="consumoDiarioChart"></canvas>
-
-                </div>
-
+                @if($valesMesActual > 0)
+                <div class="dash-chart-container"><canvas id="consumoDiarioChart" role="img" aria-label="Litros consumidos por día del mes"></canvas></div>
+                <div id="consumoChartFallback" hidden>@include('dashboard.partials.grafico-diario')</div>
+                @else
+                <div class="dash-empty-chart"><i class="bi bi-bar-chart-line" aria-hidden="true"></i><p>Sin consumos registrados este mes</p><small>Los vales emitidos o entregados pendientes no se suman al consumo.</small></div>
+                @endif
 
                 <div class="dash-chart-summary">
 
@@ -368,7 +241,7 @@
                         <span>Mes anterior</span>
 
                         <strong>
-                            {{ number_format($litrosMesAnterior, 2, ',', '.') }} L
+                            {{ \App\Support\FormatoCombustible::litros($litrosMesAnterior) }}
                         </strong>
 
                     </div>
@@ -379,7 +252,7 @@
                         <span>Mes actual</span>
 
                         <strong>
-                            {{ number_format($litrosMesActual, 2, ',', '.') }} L
+                            {{ \App\Support\FormatoCombustible::litros($litrosMesActual) }}
                         </strong>
 
                     </div>
@@ -395,7 +268,7 @@
 
                                 Día {{ $diaMayorConsumo }}
                                 ·
-                                {{ number_format($mayorConsumo, 2, ',', '.') }} L
+                                {{ \App\Support\FormatoCombustible::litros($mayorConsumo) }}
 
                             @else
 
@@ -420,7 +293,9 @@
          CALENDARIO
     ===================================================== --}}
 
-    <div class="col-xl-5">
+    @include('dashboard.partials.distribucion')
+
+    <div class="dash-calendar-panel">
 
         <div class="card dash-card h-100">
 
@@ -523,9 +398,9 @@
                             data-bs-toggle="tooltip"
                             data-bs-placement="top"
                             title="
-                                {{ number_format($litrosDia, 2, ',', '.') }} L ·
+                                {{ \App\Support\FormatoCombustible::litros($litrosDia) }} ·
                                 {{ $datosDia['vales'] }} vale(s) ·
-                                Bs {{ number_format($datosDia['total'], 2, ',', '.') }}
+                                {{ \App\Support\FormatoCombustible::importe($datosDia['total']) }}
                             "
                         >
 
@@ -583,7 +458,7 @@
                             <strong>
                                 {{ $diaMayorConsumo }}
                                 de {{ strtolower($nombreMesActual) }}:
-                                {{ number_format($mayorConsumo, 2, ',', '.') }} litros
+                                {{ \App\Support\FormatoCombustible::litros($mayorConsumo) }}
                             </strong>
 
                         </div>
@@ -601,187 +476,8 @@
 </div>
 
 
-{{-- =========================================================
-     ACTIVIDAD RECIENTE
-========================================================= --}}
-
-<div class="card dash-card">
-
-    <div class="card-header dash-card-header">
-
-        <div>
-
-            <h2>
-                Actividad reciente
-            </h2>
-
-            <p>
-                Últimos movimientos registrados en SIGECOM
-            </p>
-
-        </div>
-
-
-        <a
-            href="{{ route('vales-combustible.index') }}"
-            class="btn btn-sm btn-outline-success"
-        >
-            Ver todos
-
-            <i class="bi bi-arrow-right ms-1"></i>
-        </a>
-
-    </div>
-
-
-    <div class="card-body p-0">
-
-        <div class="table-responsive">
-
-            <table class="table dash-table mb-0">
-
-                <thead>
-
-                    <tr>
-
-                        <th>Vale</th>
-
-                        <th>Vehículo</th>
-
-                        <th>Fecha</th>
-
-                        <th>Estado</th>
-
-                        <th class="text-end">
-                            Acción
-                        </th>
-
-                    </tr>
-
-                </thead>
-
-
-                <tbody>
-
-                    @forelse($ultimosVales as $vale)
-
-                        @php
-                            $estado = strtoupper(
-                                $vale->estado ?? ''
-                            );
-                        @endphp
-
-                        <tr>
-
-                            <td>
-
-                                <strong class="vale-number">
-                                    {{ $vale->numero_vale }}
-                                </strong>
-
-                            </td>
-
-
-                            <td>
-
-                                <div class="fw-semibold">
-                                    {{ $vale->vehiculo->codigo ?? '—' }}
-                                </div>
-
-                                <small class="text-muted">
-                                    {{ $vale->vehiculo->placa ?? 'Sin placa' }}
-                                </small>
-
-                            </td>
-
-
-                            <td>
-
-                                {{ $vale->fecha?->format('d/m/Y') ?? '—' }}
-
-                            </td>
-
-
-                            <td>
-
-                                @if(
-                                    $estado === 'COMPLETADO'
-                                    || $estado === 'UTILIZADO'
-                                )
-
-                                    <span class="status status-success">
-                                        {{ $vale->estado }}
-                                    </span>
-
-                                @elseif($estado === 'ANULADO')
-
-                                    <span class="status status-danger">
-                                        {{ $vale->estado }}
-                                    </span>
-
-                                @elseif($estado === 'EMITIDO')
-
-                                    <span class="status status-warning">
-                                        {{ $vale->estado }}
-                                    </span>
-
-                                @else
-
-                                    <span class="status status-info">
-                                        {{ $vale->estado }}
-                                    </span>
-
-                                @endif
-
-                            </td>
-
-
-                            <td class="text-end">
-
-                                <a
-                                    href="{{ route(
-                                        'vales-combustible.show',
-                                        $vale
-                                    ) }}"
-                                    class="btn btn-sm btn-light border"
-                                    title="Ver vale"
-                                >
-                                    <i class="bi bi-eye"></i>
-                                </a>
-
-                            </td>
-
-                        </tr>
-
-                    @empty
-
-                        <tr>
-
-                            <td
-                                colspan="5"
-                                class="text-center py-5 text-muted"
-                            >
-
-                                <i class="bi bi-inbox fs-2 d-block mb-2"></i>
-
-                                Todavía no existen movimientos registrados.
-
-                            </td>
-
-                        </tr>
-
-                    @endforelse
-
-                </tbody>
-
-            </table>
-
-        </div>
-
-    </div>
 
 </div>
-
 @endsection
 
 
@@ -1364,96 +1060,6 @@
 
 
     /* =========================================================
-       TABLA
-    ========================================================= */
-
-    .dash-table thead th {
-        padding: 11px 17px;
-
-        color: #7f8981;
-        background: #fafbfa;
-
-        border-bottom:
-            1px solid #e8ece9;
-
-        font-size: 9px;
-        font-weight: 800;
-
-        letter-spacing: .5px;
-        text-transform: uppercase;
-    }
-
-
-    .dash-table tbody td {
-        padding: 12px 17px;
-
-        color: #39483e;
-
-        border-bottom:
-            1px solid #f0f2f1;
-
-        font-size: 12px;
-
-        vertical-align: middle;
-    }
-
-
-    .dash-table tbody tr:last-child td {
-        border-bottom: 0;
-    }
-
-
-    .dash-table tbody tr:hover {
-        background: #fbfdfb;
-    }
-
-
-    .vale-number {
-        color: #08712f;
-    }
-
-
-    /* =========================================================
-       ESTADOS
-    ========================================================= */
-
-    .status {
-        display: inline-block;
-
-        padding: 4px 8px;
-
-        border-radius: 20px;
-
-        font-size: 9px;
-        font-weight: 800;
-    }
-
-
-    .status-success {
-        color: #166534;
-        background: #e9f7ee;
-    }
-
-
-    .status-warning {
-        color: #92400e;
-        background: #fff4dd;
-    }
-
-
-    .status-danger {
-        color: #b42318;
-        background: #feeceb;
-    }
-
-
-    .status-info {
-        color: #1d4ed8;
-        background: #eaf2ff;
-    }
-
-
-    /* =========================================================
        RESPONSIVE
     ========================================================= */
 
@@ -1576,7 +1182,7 @@ document.addEventListener('DOMContentLoaded', function () {
         .querySelectorAll('[data-bs-toggle="tooltip"]')
         .forEach(function (elemento) {
 
-            new bootstrap.Tooltip(elemento);
+            if (window.bootstrap?.Tooltip) new bootstrap.Tooltip(elemento);
 
         });
 
@@ -1591,6 +1197,12 @@ document.addEventListener('DOMContentLoaded', function () {
         @json($consumoDiario);
 
 
+    const fallback = document.getElementById('consumoChartFallback');
+    if (fallback && typeof Chart === 'undefined') {
+        fallback.hidden = false;
+        const graph = document.getElementById('consumoDiarioChart');
+        if (graph) graph.parentElement.hidden = true;
+    }
     const dias = [];
 
     const litros = [];
@@ -1622,8 +1234,11 @@ document.addEventListener('DOMContentLoaded', function () {
         );
 
 
-    if (canvas) {
+    if (canvas && typeof Chart !== 'undefined') {
 
+        const formatoLitros = new Intl.NumberFormat('es-BO', {
+            minimumFractionDigits: 2, maximumFractionDigits: 2, useGrouping: 'always',
+        });
         new Chart(canvas, {
 
             type: 'line',
@@ -1700,17 +1315,7 @@ document.addEventListener('DOMContentLoaded', function () {
 
                             label: function (context) {
 
-                                return (
-                                    context.parsed.y
-                                        .toLocaleString(
-                                            'es-BO',
-                                            {
-                                                minimumFractionDigits: 2,
-                                                maximumFractionDigits: 2
-                                            }
-                                        )
-                                    + ' litros'
-                                );
+                                return formatoLitros.format(context.parsed.y) + ' L';
 
                             }
 
@@ -1766,7 +1371,7 @@ document.addEventListener('DOMContentLoaded', function () {
                             },
 
                             callback: function (value) {
-                                return value + ' L';
+                                return formatoLitros.format(value) + ' L';
                             }
 
                         }
@@ -1785,4 +1390,7 @@ document.addEventListener('DOMContentLoaded', function () {
 
 </script>
 
+@endpush
+@push('styles')
+<link rel="stylesheet" href="{{ asset('css/sigecom-dashboard.css') }}">
 @endpush

@@ -4,7 +4,8 @@
 
 @section('content')
 
-<div class="d-flex justify-content-between align-items-center mb-4">
+<div class="d-flex flex-column align-items-start gap-2 mb-4">
+    <x-navigation.back-link :href="route('roles.index')" />
 
     <div>
         <h2>Detalle del rol</h2>
@@ -12,14 +13,6 @@
             Información registrada
         </p>
     </div>
-
-    <a href="{{ route('roles.index') }}"
-       class="btn btn-secondary">
-
-        <i class="bi bi-arrow-left me-1"></i>
-        Volver
-
-    </a>
 
 </div>
 
@@ -30,25 +23,14 @@
         <div class="row mb-3">
 
             <div class="col-md-3">
-                <strong>ID</strong>
-            </div>
-
-            <div class="col-md-9">
-                {{ $rol->id }}
-            </div>
-
-        </div>
-
-        <hr>
-
-        <div class="row mb-3">
-
-            <div class="col-md-3">
                 <strong>Nombre</strong>
             </div>
 
             <div class="col-md-9">
-                {{ $rol->nombre }}
+                {{ $rol->nombre_visible }}
+                @if(strtoupper(trim($rol->nombre)) === 'TECNICO_II')
+                    <small class="text-muted">Legado · no seleccionable</small>
+                @endif
             </div>
 
         </div>
@@ -97,13 +79,17 @@
 
         <hr>
 
-        <a href="{{ route('roles.edit', $rol) }}"
-           class="btn btn-warning">
-
-            <i class="bi bi-pencil me-1"></i>
-            Editar
-
-        </a>
+        <h3 class="h5">Permisos de acceso</h3>
+        @if($accesos)
+            <p class="text-muted">Rutas autenticadas habilitadas para este perfil. Cada operación puede aplicar validaciones adicionales.</p>
+            <ul class="mb-0">
+                @foreach($accesos as $acceso)
+                    <li><code>{{ $acceso }}</code></li>
+                @endforeach
+            </ul>
+        @else
+            <p class="text-muted mb-0">Este rol no tiene acceso a rutas autenticadas.</p>
+        @endif
 
     </div>
 

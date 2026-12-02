@@ -1,6 +1,9 @@
 @extends('layouts.app')
 
-@section('title', 'Auditoría · SIGECOM')
+@use('App\Support\EtiquetasAuditoria')
+
+@section('title', $general ? 'Auditoría · SIGECOM' : 'Auditoría operativa · SIGECOM')
+@section('plugins.Flatpickr', true)
 
 @section('content')
 
@@ -14,11 +17,11 @@
 
         <div class="audit-section">
             <i class="bi bi-shield-lock-fill me-1"></i>
-            SEGURIDAD
+            {{ $general ? 'SEGURIDAD' : 'GESTIÓN DE COMBUSTIBLE' }}
         </div>
 
         <h1 class="audit-title">
-            Auditoría del sistema
+            {{ $general ? 'Auditoría del sistema' : 'Auditoría operativa' }}
         </h1>
 
         <p class="audit-subtitle">
@@ -39,247 +42,7 @@
      FILTROS
 ========================================================= --}}
 
-<div class="card audit-card mb-4">
-
-    <div class="card-header audit-card-header">
-
-        <div>
-
-            <h2>
-                <i class="bi bi-funnel me-2"></i>
-                Filtros de auditoría
-            </h2>
-
-            <p>
-                Utilice uno o varios criterios para localizar operaciones.
-            </p>
-
-        </div>
-
-    </div>
-
-
-    <div class="card-body">
-
-        <form method="GET">
-
-            <div class="row g-3">
-
-
-                {{-- BUSCADOR GENERAL --}}
-
-                <div class="col-lg-4">
-
-                    <label class="form-label audit-label">
-                        Buscar
-                    </label>
-
-                    <div class="input-group">
-
-                        <span class="input-group-text bg-white">
-                            <i class="bi bi-search"></i>
-                        </span>
-
-                        <input
-                            type="text"
-                            name="buscar"
-                            value="{{ request('buscar') }}"
-                            class="form-control"
-                            placeholder="Usuario, acción, módulo, IP..."
-                        >
-
-                    </div>
-
-                </div>
-
-
-                {{-- USUARIO --}}
-
-                <div class="col-md-6 col-lg-2">
-
-                    <label class="form-label audit-label">
-                        Usuario
-                    </label>
-
-                    <select
-                        name="usuario_id"
-                        class="form-select"
-                    >
-
-                        <option value="">
-                            Todos
-                        </option>
-
-                        @foreach($usuarios as $usuario)
-
-                            <option
-                                value="{{ $usuario->id }}"
-                                @selected(
-                                    request('usuario_id') == $usuario->id
-                                )
-                            >
-                                {{ trim(
-                                    $usuario->nombre . ' ' .
-                                    $usuario->apellido
-                                ) }}
-                            </option>
-
-                        @endforeach
-
-                    </select>
-
-                </div>
-
-
-                {{-- ACCIÓN --}}
-
-                <div class="col-md-6 col-lg-2">
-
-                    <label class="form-label audit-label">
-                        Acción
-                    </label>
-
-                    <select
-                        name="accion"
-                        class="form-select"
-                    >
-
-                        <option value="">
-                            Todas
-                        </option>
-
-                        @foreach($acciones as $accion)
-
-                            <option
-                                value="{{ $accion }}"
-                                @selected(
-                                    request('accion') == $accion
-                                )
-                            >
-                                {{ strtoupper($accion) }}
-                            </option>
-
-                        @endforeach
-
-                    </select>
-
-                </div>
-
-
-                {{-- MÓDULO --}}
-
-                <div class="col-md-6 col-lg-2">
-
-                    <label class="form-label audit-label">
-                        Módulo
-                    </label>
-
-                    <select
-                        name="tabla"
-                        class="form-select"
-                    >
-
-                        <option value="">
-                            Todos
-                        </option>
-
-                        @foreach($tablas as $tabla)
-
-                            <option
-                                value="{{ $tabla }}"
-                                @selected(
-                                    request('tabla') == $tabla
-                                )
-                            >
-                                {{ ucfirst(
-                                    str_replace('_', ' ', $tabla)
-                                ) }}
-                            </option>
-
-                        @endforeach
-
-                    </select>
-
-                </div>
-
-
-                {{-- BOTÓN --}}
-
-                <div class="col-md-6 col-lg-2 d-flex align-items-end">
-
-                    <button
-                        type="submit"
-                        class="btn btn-success w-100"
-                    >
-                        <i class="bi bi-search me-1"></i>
-                        Buscar
-                    </button>
-
-                </div>
-
-
-{{-- FECHA DESDE --}}
-
-<div class="col-md-6 col-lg-3">
-
-    <label for="fecha_desde" class="form-label audit-label">
-        Fecha desde
-    </label>
-
-    <input
-        id="fecha_desde"
-        type="date"
-        name="fecha_desde"
-        value="{{ request('fecha_desde') }}"
-        class="form-control audit-date-input"
-        max="{{ now()->format('Y-m-d') }}"
-    >
-
-</div>
-
-
-{{-- FECHA HASTA --}}
-
-<div class="col-md-6 col-lg-3">
-
-    <label for="fecha_hasta" class="form-label audit-label">
-        Fecha hasta
-    </label>
-
-    <input
-        id="fecha_hasta"
-        type="date"
-        name="fecha_hasta"
-        value="{{ request('fecha_hasta') }}"
-        class="form-control audit-date-input"
-        max="{{ now()->format('Y-m-d') }}"
-    >
-
-</div>
-
-
-                {{-- LIMPIAR --}}
-
-                <div class="col-md-6 col-lg-2 d-flex align-items-end">
-
-                    <a
-                        href="{{ route('auditoria.index') }}"
-                        class="btn btn-outline-secondary w-100"
-                    >
-                        <i class="bi bi-arrow-counterclockwise me-1"></i>
-                        Limpiar
-                    </a>
-
-                </div>
-
-            </div>
-
-        </form>
-
-    </div>
-
-</div>
-
+@include('auditoria.partials.filtros')
 
 {{-- =========================================================
      TABLA
@@ -296,10 +59,12 @@
                 Historial de operaciones
             </h2>
 
-            <p>
-                {{ $auditorias->total() }}
-                movimiento(s) encontrado(s)
-            </p>
+            @unless($general)
+                <p>
+                    {{ $auditorias->total() }}
+                    movimiento(s) encontrado(s)
+                </p>
+            @endunless
 
         </div>
 
@@ -314,21 +79,17 @@
 
                 <tr>
 
-                    <th>Fecha / hora</th>
+                    <th scope="col" class="numero-fila">N.º</th>
 
-                    <th>Usuario</th>
+                    <th scope="col" class="audit-col-fecha">Fecha / hora</th>
 
-                    <th>Acción</th>
+                    <th scope="col" class="audit-col-usuario">Usuario</th>
 
-                    <th>Módulo</th>
+                    <th scope="col" class="audit-col-accion">Acción</th>
 
-                    <th>Registro</th>
+                    <th scope="col">Módulo</th>
 
-                    <th>Descripción</th>
-
-                    <th>IP</th>
-
-                    <th class="text-center">
+                    <th scope="col" class="text-center audit-col-detalle">
                         Detalle
                     </th>
 
@@ -418,9 +179,7 @@
                                 : 'Sistema';
 
 
-                        $rolUsuario =
-                            $a->usuario?->rol?->nombre
-                            ?? 'Sistema';
+                        $rolUsuario = $general ? ($a->usuario?->rol?->nombre_visible ?? 'Sistema') : null;
 
 
                         $modulo =
@@ -440,6 +199,7 @@
 
 
                     <tr>
+                        <td class="numero-fila">{{ $auditorias->firstItem() + $loop->index }}</td>
 
                         {{-- FECHA --}}
 
@@ -481,9 +241,9 @@
                                         {{ $nombreUsuario }}
                                     </strong>
 
-                                    <small>
-                                        {{ $rolUsuario }}
-                                    </small>
+                                    @if($general)
+                                        <small>{{ $rolUsuario }}</small>
+                                    @endif
 
                                 </div>
 
@@ -500,7 +260,7 @@
 
                                 <i class="bi {{ $icono }}"></i>
 
-                                {{ $accion ?: '—' }}
+                                {{ EtiquetasAuditoria::accion((string) $a->accion, $a) ?: '—' }}
 
                             </span>
 
@@ -522,45 +282,6 @@
                         </td>
 
 
-                        {{-- REGISTRO --}}
-
-                        <td>
-
-                            @if($a->registro_id)
-
-                                <strong>
-                                    #{{ $a->registro_id }}
-                                </strong>
-
-                            @else
-
-                                —
-
-                            @endif
-
-                        </td>
-
-
-                        {{-- DESCRIPCIÓN --}}
-
-                        <td class="audit-description">
-
-                            {{ $a->descripcion ?: 'Sin descripción adicional.' }}
-
-                        </td>
-
-
-                        {{-- IP --}}
-
-                        <td class="text-nowrap">
-
-                            <span class="audit-ip">
-                                {{ $a->ip ?: '—' }}
-                            </span>
-
-                        </td>
-
-
                         {{-- DETALLE --}}
 
                         <td class="text-center">
@@ -571,8 +292,9 @@
                                 data-bs-toggle="modal"
                                 data-bs-target="#{{ $modalId }}"
                                 title="Ver detalle"
+                                aria-label="Ver detalle de auditoría"
                             >
-                                <i class="bi bi-eye"></i>
+                                <i class="bi bi-eye" aria-hidden="true"></i>
                             </button>
 
                         </td>
@@ -586,7 +308,7 @@
                     <tr>
 
                         <td
-                            colspan="8"
+                            colspan="6"
                             class="text-center py-5"
                         >
 
@@ -633,13 +355,13 @@
 @foreach($auditorias as $a)
 
 @php
-    $accionModal = strtoupper($a->accion ?? '');
+    $accionModal = EtiquetasAuditoria::accion((string) $a->accion, $a);
 
     $nombreUsuarioModal = $a->usuario
         ? trim($a->usuario->nombre . ' ' . $a->usuario->apellido)
         : 'Sistema';
 
-    $rolUsuarioModal = $a->usuario?->rol?->nombre ?? 'Sistema';
+    $rolUsuarioModal = $general ? ($a->usuario?->rol?->nombre_visible ?? 'Sistema') : null;
 
     $moduloModal = ucfirst(
         str_replace('_', ' ', $a->tabla ?? '—')
@@ -693,7 +415,7 @@
                         class="modal-title"
                         id="{{ $modalId }}Label"
                     >
-                        Movimiento #{{ $a->id }}
+                        Detalle del movimiento
                     </h5>
                 </div>
 
@@ -720,9 +442,9 @@
                                 {{ $nombreUsuarioModal }}
                             </strong>
 
-                            <small>
-                                {{ $rolUsuarioModal }}
-                            </small>
+                            @if($general)
+                                <small>{{ $rolUsuarioModal }}</small>
+                            @endif
 
                         </div>
                     </div>
@@ -765,19 +487,15 @@
 
                     <div class="col-md-4">
                         <div class="audit-info-box">
-
-                            <span>Registro</span>
-
-                            <strong>
-                                {{ $a->registro_id ? '#' . $a->registro_id : '—' }}
-                            </strong>
-
+                            <span>Registro afectado</span>
+                            <strong>{{ $a->registro_id ? '#'.$a->registro_id : '—' }}</strong>
                         </div>
                     </div>
 
                 </div>
 
                 {{-- DESCRIPCIÓN --}}
+                @if($general)
                 <div class="audit-modal-section">
 
                     <h6>
@@ -786,10 +504,11 @@
                     </h6>
 
                     <div class="audit-description-box">
-                        {{ $a->descripcion ?: 'No se registró una descripción adicional.' }}
+                        {{ EtiquetasAuditoria::descripcion($a) ?? 'No se registró una descripción adicional.' }}
                     </div>
 
                 </div>
+                @endif
 
                 {{-- CAMBIOS --}}
                 @if(!empty($a->datos_anteriores) || !empty($a->datos_nuevos))
@@ -946,6 +665,7 @@
                 @endif
 
                 {{-- INFORMACIÓN TÉCNICA --}}
+                @if($general)
                 <div class="audit-modal-section mb-0">
 
                     <h6>
@@ -963,17 +683,10 @@
                             </strong>
                         </div>
 
-                        <div>
-                            <span>ID de auditoría</span>
-
-                            <strong>
-                                #{{ $a->id }}
-                            </strong>
-                        </div>
-
                     </div>
 
                 </div>
+                @endif
 
             </div>
 
@@ -1003,7 +716,7 @@
 @if($auditorias->hasPages())
 
     <div class="mt-3">
-        {{ $auditorias->links() }}
+        {{ $auditorias->links($general ? 'auditoria.partials.paginacion' : null) }}
     </div>
 
 @endif
@@ -1079,6 +792,167 @@
         font-size: 10px;
     }
 
+    .audit-filtros .audit-card-header { padding: .55rem .85rem; }
+    .audit-filtros .card-body { padding: .65rem .85rem; }
+    .audit-filtros { overflow: visible; }
+    .audit-filtros .audit-card-header { border-radius: 12px 12px 0 0; }
+    .audit-filtros .form-label { margin-bottom: .2rem; }
+    .audit-selector-control { position: relative; }
+    .audit-selector-control summary {
+        cursor: pointer;
+        list-style: none;
+        white-space: nowrap;
+        overflow: hidden;
+        text-overflow: ellipsis;
+    }
+    .audit-selector-control summary::-webkit-details-marker { display: none; }
+    .audit-selector-panel {
+        position: absolute;
+        z-index: 5;
+        inset-block-start: calc(100% + .25rem);
+        inset-inline-start: 0;
+        width: min(max(100%, 15rem), calc(100vw - 3rem));
+        display: flex;
+        flex-direction: column;
+        max-height: 250px;
+        padding: .45rem;
+        border: 1px solid #dce9e0;
+        border-radius: .6rem;
+        background: #fff;
+        box-shadow: 0 .25rem .85rem #173f3222;
+    }
+    .audit-selector-panel input { flex-shrink: 0; }
+    .audit-selector-opciones { min-height: 0; overflow-y: auto; margin-top: .25rem; }
+    .audit-selector-opciones button {
+        display: block;
+        width: 100%;
+        padding: .35rem .5rem;
+        border: 0;
+        border-radius: .3rem;
+        background: transparent;
+        color: #243b2c;
+        text-align: start;
+        overflow-wrap: anywhere;
+    }
+    .audit-selector-opciones button[hidden] { display: none; }
+    .audit-selector-opciones button:hover,
+    .audit-selector-opciones button[aria-pressed="true"] { background: #e5f4e9; color: #075c36; }
+    .audit-filtros-grid {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: .5rem;
+        align-items: end;
+    }
+    @media (min-width: 1200px) {
+        .audit-filtros-grid { grid-template-columns: repeat(2, minmax(0, 1fr)) minmax(16rem, 1.5fr) auto; }
+    }
+    .audit-filtros :is(.form-control, .form-select, .btn) {
+        min-height: 36px;
+        padding-block: .3rem;
+    }
+    .audit-rango { grid-column: 1 / -1; min-width: 0; }
+    @media (min-width: 768px) {
+        .audit-rango { grid-column: auto; }
+    }
+    .audit-rango-respaldo:not([hidden]) { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .5rem; }
+    .audit-rango .audit-rango-abrir { color: #08712f; background: #f8fbf9; }
+    .audit-rango .audit-rango-abrir:hover { background: #e5f4e9; }
+    .audit-rango input[readonly] { cursor: pointer; background: #fff; min-width: 0; }
+    .audit-filtros-sistema .card-body { container-type: inline-size; }
+    .audit-filtros-sistema .audit-filtros-grid { grid-template-columns: minmax(0, 1fr); }
+    .audit-filtros-sistema .audit-filtros-grid > [data-audit-selector],
+    .audit-filtros-sistema .audit-rango,
+    .audit-filtros-sistema .audit-filtros-acciones { grid-column: 1 / -1; }
+    .audit-cantidad-control { position: relative; width: 4.5rem; }
+    .audit-cantidad-control .form-control {
+        appearance: textfield;
+        background: #fff;
+        padding-inline: .65rem 1.65rem;
+    }
+    .audit-cantidad-control input::-webkit-inner-spin-button { -webkit-appearance: none; margin: 0; }
+    .audit-cantidad-flechas {
+        display: grid;
+        position: absolute;
+        inset-block: 1px;
+        inset-inline-end: 1px;
+        width: 1.4rem;
+    }
+    .audit-cantidad-flechas button {
+        border: 0;
+        border-radius: .3rem;
+        padding: 0;
+        background: transparent;
+        color: #08712f;
+        font-size: .65rem;
+        line-height: 1;
+    }
+    .audit-cantidad-flechas button:hover { background: #e5f4e9; }
+    .audit-cantidad-flechas button:focus-visible { outline: 2px solid #08712f; outline-offset: -2px; }
+    .audit-filtros-sistema .audit-rango input[readonly] { padding-inline: .55rem; }
+    @container (min-width: 28rem) {
+        .audit-filtros-sistema .audit-filtros-grid { grid-template-columns: repeat(2, minmax(0, 1fr)) 4.5rem; }
+        .audit-filtros-sistema .audit-filtros-grid > [data-audit-selector] { grid-column: auto; }
+        .audit-filtros-sistema .audit-filtros-grid > [data-audit-selector]:nth-child(2),
+        .audit-filtros-sistema .audit-rango { grid-column: span 2; }
+    }
+    @container (min-width: 45rem) {
+        .audit-filtros-sistema .audit-filtros-grid {
+            grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) minmax(15rem, 1.4fr) 4.5rem auto;
+        }
+        .audit-filtros-sistema .audit-filtros-grid > [data-audit-selector]:nth-child(2),
+        .audit-filtros-sistema .audit-rango,
+        .audit-filtros-sistema .audit-filtros-acciones { grid-column: auto; }
+        .audit-filtros-sistema .audit-filtros-acciones { flex-wrap: nowrap !important; }
+    }
+    .flatpickr-calendar.audit-calendario .flatpickr-current-month {
+        display: flex;
+        justify-content: center;
+        align-items: baseline;
+        gap: .35rem;
+    }
+    .flatpickr-calendar.audit-calendario .flatpickr-monthDropdown-months {
+        -webkit-appearance: none;
+        appearance: none;
+        margin: 0;
+        padding: 0;
+    }
+    .flatpickr-calendar.audit-calendario .flatpickr-monthDropdown-months:focus-visible {
+        outline: 2px solid #08712f;
+        outline-offset: 1px;
+    }
+    .flatpickr-calendar.audit-calendario .flatpickr-day {
+        color: #243b2c;
+        cursor: pointer;
+    }
+    .flatpickr-calendar.audit-calendario .flatpickr-day:is(.flatpickr-disabled, .notAllowed) {
+        color: #6c757d;
+        background: transparent;
+        cursor: not-allowed;
+    }
+    .flatpickr-calendar.audit-calendario .flatpickr-day:is(.selected, .startRange, .endRange):not(.flatpickr-disabled, .notAllowed) {
+        background: #08712f;
+        border-color: #08712f;
+        color: #fff;
+    }
+    .flatpickr-calendar.audit-calendario .flatpickr-day.inRange {
+        background: #e5f4e9;
+        border-color: #e5f4e9;
+        box-shadow: -5px 0 0 #e5f4e9, 5px 0 0 #e5f4e9;
+    }
+    .audit-calendario-anual {
+        display: block;
+        width: calc(100% - 1rem);
+        margin: .3rem .5rem .5rem;
+        padding: .35rem;
+        border: 1px solid #08712f;
+        border-radius: .35rem;
+        background: #08712f;
+        color: #fff;
+        font-weight: 600;
+    }
+    .audit-calendario-anual:hover { background: #065827; }
+    .audit-calendario-anual:focus-visible { outline: 2px solid #08712f; outline-offset: 2px; }
+
     .audit-label {
         color: #667269;
         font-size: 10px;
@@ -1087,23 +961,29 @@
     }
 
     .audit-table thead th {
-        padding: 12px 14px;
+        padding: .65rem .6rem;
         color: #526159;
         background: #eef7f1;
         border-bottom: 1px solid #dce9e0;
         font-size: 10px;
         font-weight: 800;
         text-transform: uppercase;
-        white-space: nowrap;
+        overflow-wrap: anywhere;
     }
 
     .audit-table tbody td {
-        padding: 12px 14px;
+        padding: .65rem .6rem;
         color: #3d4941;
         border-bottom: 1px solid #eff2f0;
         font-size: 11px;
         vertical-align: middle;
+        overflow-wrap: anywhere;
     }
+
+    .audit-table .audit-col-fecha { width: 15%; }
+    .audit-table .audit-col-usuario { width: 26%; }
+    .audit-table .audit-col-accion { width: 30%; }
+    .audit-table .audit-col-detalle { width: 1%; }
 
     .audit-date {
         font-weight: 700;
@@ -1117,7 +997,6 @@
         display: flex;
         align-items: center;
         gap: 8px;
-        min-width: 150px;
     }
 
     .audit-avatar {
@@ -1156,7 +1035,6 @@
         border-radius: 20px;
         font-size: 9px;
         font-weight: 800;
-        white-space: nowrap;
     }
 
     .audit-action-create {
@@ -1182,25 +1060,6 @@
     .audit-action-other {
         color: #5b6470;
         background: #f0f2f4;
-    }
-
-    .audit-module {
-        white-space: nowrap;
-    }
-
-    .audit-description {
-        min-width: 220px;
-        max-width: 350px;
-        color: #69736c !important;
-    }
-
-    .audit-ip {
-        padding: 4px 7px;
-        color: #526159;
-        background: #f4f6f5;
-        border-radius: 5px;
-        font-family: monospace;
-        font-size: 10px;
     }
 
     .audit-detail-btn {
@@ -1380,6 +1239,9 @@
     }
 
     @media (max-width: 767.98px) {
+        .audit-table :is(th, td) { padding-inline: .35rem; }
+        .audit-user { gap: .25rem; }
+        .audit-user .audit-avatar { display: none; }
 
         .audit-header-icon {
             display: none;
@@ -1396,47 +1258,15 @@
         .audit-technical > div {
             margin-bottom: 7px;
         }
-        .audit-date-input {
-    min-height: 38px;
-    cursor: pointer;
-    background-color: #fff;
-}
-
-.audit-date-input:focus {
-    border-color: #198754;
-    box-shadow: 0 0 0 .2rem rgba(25, 135, 84, .12);
-}
-
-.audit-date-input::-webkit-calendar-picker-indicator {
-    cursor: pointer;
-}
     }
 
 </style>
 
 @endpush
 @push('scripts')
-<script>
-document.addEventListener('DOMContentLoaded', function () {
-
-    const fechas = document.querySelectorAll('.audit-date-input');
-
-    fechas.forEach(function (input) {
-
-        input.addEventListener('click', function () {
-
-            if (typeof this.showPicker === 'function') {
-                try {
-                    this.showPicker();
-                } catch (error) {
-                    // El navegador usará su selector de fecha normal.
-                }
-            }
-
-        });
-
-    });
-
-});
-</script>
+<script src="{{ asset('js/auditoria-rango.js') }}" defer></script>
+<script src="{{ asset('js/auditoria-selectores.js') }}" defer></script>
+@if($general)
+    <script src="{{ asset('js/auditoria-cantidad.js') }}" defer></script>
+@endif
 @endpush

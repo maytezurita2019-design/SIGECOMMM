@@ -48,7 +48,7 @@
             <div class="mb-4">
                 <label class="form-label">Estado *</label>
 
-                <select name="estado" class="form-select">
+                <select name="estado" data-estado-actual="{{ (int) $tipoCombustible->estado }}" class="form-select">
                     <option value="1"
                         {{ old('estado', $tipoCombustible->estado) == 1 ? 'selected' : '' }}>
                         Activo
@@ -61,10 +61,14 @@
                 </select>
             </div>
 
-            <button class="btn btn-primary">Actualizar</button>
+            <button type="submit" class="btn btn-primary">
+                <i class="bi bi-save me-1" aria-hidden="true"></i>
+                Actualizar
+            </button>
 
             <a href="{{ route('tipos-combustible.index') }}"
                class="btn btn-secondary">
+                <i class="bi bi-x-lg me-1" aria-hidden="true"></i>
                 Cancelar
             </a>
         </form>

@@ -26,6 +26,17 @@
 <div class="row">
 
     <div class="col-md-6 mb-3">
+        <label for="capacidad_tanque_litros" class="form-label">Capacidad del tanque (litros) *</label>
+        <input type="number" id="capacidad_tanque_litros" name="capacidad_tanque_litros"
+               min="0.01" max="99999999.99" step="0.01" inputmode="decimal"
+               class="form-control @error('capacidad_tanque_litros') is-invalid @enderror"
+               value="{{ old('capacidad_tanque_litros') }}" placeholder="Ej.: 60" required
+               oninvalid="if(this.validity.valueMissing)this.setCustomValidity('Ingresa la capacidad del tanque')"
+               oninput="this.setCustomValidity('')">
+        @error('capacidad_tanque_litros')<div class="invalid-feedback">{{ $message }}</div>@enderror
+    </div>
+
+    <div class="col-md-6 mb-3">
         <label class="form-label">Código *</label>
 
         <input type="text"
@@ -101,16 +112,13 @@
                 <option value="{{ $unidad->id }}"
                     {{ old('unidad_id') == $unidad->id ? 'selected' : '' }}>
 
-                    {{ $unidad->nombre }}
-
-                    @if($unidad->sigla)
-                        - {{ $unidad->sigla }}
-                    @endif
+                    {{ $unidad->sigla ? $unidad->sigla . ' · ' : '' }}{{ $unidad->nombre }}
 
                 </option>
             @endforeach
         </select>
     </div>
+
 
 
     {{-- ASIGNACIÓN PRESUPUESTARIA --}}
@@ -236,6 +244,7 @@
 
 <a href="{{ route('vehiculos.index') }}"
    class="btn btn-secondary">
+    <i class="bi bi-x-lg me-1" aria-hidden="true"></i>
     Cancelar
 </a>
 

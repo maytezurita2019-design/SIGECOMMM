@@ -15,3 +15,46 @@
 @media(max-width:991.98px){.menu-lateral{transform:translateX(-105%);width:min(86vw,310px)!important;z-index:1000}.pagina{margin-left:0!important}.btn-menu-movil{display:inline-grid;place-items:center;flex:0 0 42px}.menu-movil-abierto .menu-lateral{transform:translateX(0)}.menu-movil-abierto .menu-backdrop{display:block}.menu-movil-abierto{overflow:hidden}.barra-superior{padding:10px 16px!important;gap:12px}.contenido{padding:18px!important}.titulo-superior strong{display:none}.usuario-nombre,.texto-salir{display:none}.acciones-superiores{gap:.6rem!important}}
 @media(max-width:767.98px){.contenido{padding:14px!important}.card{border-radius:16px!important}.card-body{padding:16px}.page-title{font-size:1.55rem}.sig-hero{padding:18px;border-radius:18px}.btn{min-height:44px}.form-control,.form-select{font-size:16px}.modal-dialog{margin:0;min-height:100%;display:flex;align-items:flex-end}.modal-content{border-radius:22px 22px 0 0;border:0;max-height:94vh;overflow:auto}.tabla-responsive-cards thead{display:none}.tabla-responsive-cards,.tabla-responsive-cards tbody,.tabla-responsive-cards tr,.tabla-responsive-cards td{display:block;width:100%}.tabla-responsive-cards tr{border:1px solid var(--sig-border);border-radius:15px;margin-bottom:12px;padding:12px;background:#fff}.tabla-responsive-cards td{border:0!important;padding:5px 0!important}.tabla-responsive-cards td[data-label]::before{content:attr(data-label);display:block;font-size:.7rem;color:var(--sig-muted);font-weight:700;text-transform:uppercase}}
 @media print{.menu-lateral,.barra-superior,.menu-backdrop,.no-print{display:none!important}.pagina{margin:0!important}.contenido{padding:0!important;max-width:none}.card{box-shadow:none!important}}
+
+.sigecom-back-link{display:inline-flex;align-items:center;justify-content:center;gap:.5rem;min-height:44px;padding:.55rem .9rem;white-space:nowrap;text-decoration:none}
+.sigecom-back-link:focus-visible{outline:3px solid rgba(25,135,84,.35);outline-offset:2px}
+/* Cuadrícula de los listados en pantalla y sus vistas de detalle. */
+@media screen {
+    .app-content table :is(th, td).numero-fila {
+        width: 3.25rem;
+        padding-inline: .45rem;
+        text-align: center;
+        white-space: nowrap;
+        font-variant-numeric: tabular-nums;
+    }
+
+    .app-content table > :is(thead, tbody, tfoot) > tr > :is(th, td) {
+        border-bottom: 1px solid #cddbd2 !important;
+    }
+
+    .app-content table:not(.cf-history-table) > :is(thead, tbody, tfoot) > tr > :is(th, td) + :is(th, td) {
+        border-left: 1px solid #cddbd2 !important;
+    }
+
+    .app-content table > :is(thead, tbody, tfoot) > tr > :is(th, td):not(:last-child) {
+        border-right: 1px solid #cddbd2 !important;
+    }
+}
+
+/* En pantallas pequeñas estos listados convierten las filas en tarjetas. */
+@media screen and (max-width: 767.98px) {
+    .app-content table :is(th, td).numero-fila[data-label] {
+        width: auto;
+        text-align: start;
+    }
+
+    .app-content table:is(.tabla-responsive-cards, .gams-mobile-table, .driver-table, .driver-history-table) > tbody > tr > td {
+        border-width: 0 !important;
+    }
+}
+
+@media screen and (max-width: 575.98px) {
+    .app-content table.pm-tabla > tbody > tr > td {
+        border-width: 0 !important;
+    }
+}

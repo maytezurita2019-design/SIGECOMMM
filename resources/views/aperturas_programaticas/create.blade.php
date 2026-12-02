@@ -43,16 +43,6 @@
     </select>
 </div>
 
-<div class="col-12 mb-3">
-    <label class="form-label">
-        Descripción
-        <span class="text-muted">(opcional)</span>
-    </label>
-
-    <textarea name="descripcion"
-              class="form-control"
-              rows="3">{{ old('descripcion') }}</textarea>
-</div>
 <div class="col-md-6 mb-3">
     <label class="form-label">Fuente de financiamiento *</label>
 
@@ -93,10 +83,14 @@
 
 </div>
 
-<button class="btn btn-primary">Guardar</button>
+<button class="btn btn-primary">
+    <i class="bi bi-save me-1" aria-hidden="true"></i>
+    Guardar
+</button>
 
 <a href="{{ route('aperturas-programaticas.index') }}"
    class="btn btn-secondary">
+    <i class="bi bi-x-lg me-1" aria-hidden="true"></i>
 Cancelar
 </a>
 

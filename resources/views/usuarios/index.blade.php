@@ -37,7 +37,7 @@
         background-color: #f3faf5;
     }
 
-    /* ID */
+    /* Numeración */
     .tabla-usuarios th:nth-child(1),
     .tabla-usuarios td:nth-child(1) {
         width: 5%;
@@ -145,7 +145,7 @@
                 <thead>
 
                     <tr>
-                        <th>ID</th>
+                        <th scope="col" class="numero-fila">N.º</th>
                         <th>Nombre</th>
                         <th>Teléfono</th>
                         <th>Correo</th>
@@ -162,10 +162,7 @@
 
                         <tr>
 
-                            {{-- ID --}}
-                            <td>
-                                {{ $usuario->id }}
-                            </td>
+                            <td class="numero-fila">{{ $loop->iteration }}</td>
 
                             {{-- NOMBRE --}}
                             <td>
@@ -177,7 +174,7 @@
 
                             {{-- TELÉFONO --}}
                             <td>
-                                {{ $usuario->telefono ?? '-' }}
+                                {{ ($usuario->esConductor() ? $usuario->conductor?->telefono_contacto : $usuario->telefono) ?? '-' }}
                             </td>
 
                             {{-- CORREO --}}
@@ -187,7 +184,7 @@
 
                             {{-- ROL --}}
                             <td>
-                                {{ $usuario->rol->nombre ?? 'Sin rol' }}
+                                {{ $usuario->rol->nombre_visible ?? 'Sin rol' }}
                             </td>
 
                             {{-- ESTADO --}}
@@ -196,13 +193,13 @@
                                 @if($usuario->estado)
 
                                     <span class="badge bg-success">
-                                        Activo
+                                        ACTIVO
                                     </span>
 
                                 @else
 
                                     <span class="badge bg-secondary">
-                                        Inactivo
+                                        INACTIVO
                                     </span>
 
                                 @endif
@@ -215,7 +212,8 @@
                                 {{-- VER --}}
                                 <a href="{{ route('usuarios.show', $usuario) }}"
                                    class="btn btn-sm btn-info text-white"
-                                   title="Ver usuario">
+                                   title="Ver usuario"
+                                   aria-label="Ver usuario">
 
                                     <i class="bi bi-eye"></i>
 
@@ -224,33 +222,12 @@
                                 {{-- EDITAR --}}
                                 <a href="{{ route('usuarios.edit', $usuario) }}"
                                    class="btn btn-sm btn-warning"
-                                   title="Editar usuario">
+                                   title="Editar usuario"
+                                   aria-label="Editar usuario">
 
                                     <i class="bi bi-pencil"></i>
 
                                 </a>
-
-                               @if(auth()->id() !== $usuario->id)
-
-    <form action="{{ route('usuarios.destroy', $usuario) }}"
-          method="POST"
-          class="d-inline"
-          onsubmit="return confirm('¿Está seguro de eliminar este usuario?');">
-
-        @csrf
-        @method('DELETE')
-
-        <button type="submit"
-                class="btn btn-sm btn-danger"
-                title="Eliminar usuario">
-
-            <i class="bi bi-trash"></i>
-
-        </button>
-
-    </form>
-
-@endif
 
                             </td>
 

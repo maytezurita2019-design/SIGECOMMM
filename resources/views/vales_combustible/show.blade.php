@@ -4,46 +4,31 @@
 
 @section('content')
 
-<div class="d-flex justify-content-between align-items-center mb-4">
+@php
+    $numeroVale = $valeCombustible->numero_vale_visible;
+@endphp
+<div class="d-flex flex-column align-items-start gap-2 mb-4">
+    @if($valeCombustible->entrega_policia_id)
+        <x-navigation.back-link :href="route('entregas-policia.index')" label="Volver al listado de entregas" />
+    @elseif($valeCombustible->esMunicipal())
+        <x-navigation.back-link :href="$volverVale" label="Volver al listado" />
+    @else
+        <x-navigation.back-link :href="route('lotes-vales.index')" label="Volver a lotes y entregas" />
+    @endif
 
     <div>
         <h2>
-            Vale N.º {{ sprintf('%06d', (int) $valeCombustible->numero_vale) }}
+            Vale N.º {{ $numeroVale }}
 
-            @if($valeCombustible->periodo)
-                · {{ $valeCombustible->periodo->nombre }}
+            @if($valeCombustible->periodo_efectivo)
+                · {{ $valeCombustible->periodo_efectivo->nombre }}
             @endif
         </h2>
 
         <p class="text-muted mb-0">
-            Detalle del consumo de combustible
+            {{ $valeCombustible->esMunicipal() ? 'Detalle del vale emitido' : 'Detalle del consumo de combustible' }}
         </p>
     </div>
-
-    @if($valeCombustible->entrega_policia_id)
-
-        <a href="{{ route(
-            'entregas-policia.show',
-            $valeCombustible->entrega_policia_id
-        ) }}"
-           class="btn btn-secondary">
-
-            <i class="bi bi-arrow-left"></i>
-            Volver
-
-        </a>
-
-    @else
-
-        <a href="{{ route('vales-combustible.index') }}"
-           class="btn btn-secondary">
-
-            <i class="bi bi-arrow-left"></i>
-            Volver
-
-        </a>
-
-    @endif
 
 </div>
 
@@ -60,12 +45,6 @@
             Entrega a Policía · Estado:
             <strong>{{ $valeCombustible->estado }}</strong>.
 
-            <a href="{{ route(
-                'entregas-policia.show',
-                $valeCombustible->entrega_policia_id
-            ) }}">
-                Ver entrega y contrato
-            </a>
 
             @if($valeCombustible->motivo_anulacion)
 
@@ -174,10 +153,7 @@
                 <strong>Número de vale</strong>
 
                 <div>
-                    {{ sprintf(
-                        '%06d',
-                        (int) $valeCombustible->numero_vale
-                    ) }}
+                    {{ $numeroVale }}
                 </div>
 
             </div>
@@ -204,19 +180,13 @@
 
                     <div>
 
-                        @if($valeCombustible->loteVale)
+                        @if($valeCombustible->lote_efectivo)
 
-                            {{ sprintf(
-                                '%06d',
-                                (int) $valeCombustible->loteVale->numero_inicial
-                            ) }}
+                            {{ $valeCombustible->lote_efectivo->numero_inicial_formateado }}
 
                             -
 
-                            {{ sprintf(
-                                '%06d',
-                                (int) $valeCombustible->loteVale->numero_final
-                            ) }}
+                            {{ $valeCombustible->lote_efectivo->numero_final_formateado }}
 
                         @else
 
@@ -232,14 +202,14 @@
 
 
             {{-- PERÍODO --}}
-            @if($valeCombustible->periodo)
+            @if($valeCombustible->periodo_efectivo)
 
                 <div class="col-md-6 mb-3">
 
                     <strong>Período</strong>
 
                     <div>
-                        {{ $valeCombustible->periodo->nombre }}
+                        {{ $valeCombustible->periodo_efectivo->nombre }}
                     </div>
 
                 </div>
@@ -274,6 +244,18 @@
             </div>
 
 
+            @if($valeCombustible->esMunicipal())
+                <div class="col-md-6 mb-3">
+                    <strong>Conductor</strong>
+                    <div>{{ $valeCombustible->conductor_nombre ?: '—' }}</div>
+                    @if($valeCombustible->conductor_ci)<div>CI {{ $valeCombustible->conductor_ci }}</div>@endif
+                </div>
+                <div class="col-md-6 mb-3">
+                    <strong>Unidad institucional del vehículo</strong>
+                    <div>{{ $valeCombustible->vehiculo?->unidad?->nombre ?? 'Sin unidad registrada' }}</div>
+                </div>
+            @endif
+
             {{-- APERTURA PROGRAMÁTICA --}}
             <div class="col-md-6 mb-3">
 
@@ -289,21 +271,39 @@
             {{-- COMBUSTIBLE Y ESTACIÓN --}}
             <div class="col-md-6 mb-3">
 
-                <strong>Combustible / Estación</strong>
+                <strong>Combustible</strong>
 
                 <div>
 
                     {{ $valeCombustible->tipoCombustible?->nombre ?? 'Pendiente' }}
 
-                    /
-
-                    {{ $valeCombustible->estacionServicio?->nombre ?? 'Pendiente' }}
-
                 </div>
 
             </div>
 
+            @php
+                $esDieselVale = str_contains(mb_strtoupper((string) ($valeCombustible->tipoCombustible?->nombre ?? ''), 'UTF-8'), 'DIESEL')
+                    || str_contains(mb_strtoupper((string) ($valeCombustible->tipoCombustible?->nombre ?? ''), 'UTF-8'), 'DIÉSEL');
+            @endphp
 
+            @if($esDieselVale)
+                <div class="col-md-6 mb-3">
+                    <strong>Estación de servicio</strong>
+                    <div>{{ $valeCombustible->estacionServicio?->nombre ?? '—' }}</div>
+                </div>
+                <div class="col-md-6 mb-3">
+                    <strong>Lugar de entrega</strong>
+                    <div>{{ $valeCombustible->lugar_entrega ?? '—' }}</div>
+                </div>
+            @else
+                <div class="col-md-6 mb-3">
+                    <strong>Estación de servicio</strong>
+                    <div>{{ $valeCombustible->estacionServicio?->nombre ?? 'Pendiente' }}</div>
+                </div>
+            @endif
+
+
+            @unless($valeCombustible->esMunicipal())
             {{-- CANTIDAD DE LITROS --}}
             <div class="col-md-6 mb-3">
 
@@ -311,27 +311,7 @@
 
                 <div>
 
-                    @if($valeCombustible->cantidad_litros !== null)
-
-                        {{
-                            str_replace(
-                                '.',
-                                ',',
-                                rtrim(
-                                    rtrim(
-                                        (string) $valeCombustible->cantidad_litros,
-                                        '0'
-                                    ),
-                                    '.'
-                                )
-                            )
-                        }}
-
-                    @else
-
-                        Pendiente
-
-                    @endif
+                    {{ \App\Support\FormatoCombustible::litros($valeCombustible->cantidad_litros, 'Pendiente') }}
 
                 </div>
 
@@ -357,32 +337,7 @@
 
                 <div>
 
-                 @if($valeCombustible->precio_unitario !== null)
-
-    Bs {{
-        str_replace(
-            '.',
-            ',',
-            rtrim(
-                rtrim(
-                    number_format(
-                        (float) $valeCombustible->precio_unitario,
-                        4,
-                        '.',
-                        ''
-                    ),
-                    '0'
-                ),
-                '.'
-            )
-        )
-    }}
-
-@else
-
-    Pendiente
-
-@endif
+                 {{ \App\Support\FormatoCombustible::precio($valeCombustible->precio_unitario, 'Pendiente') }}
                 </div>
 
             </div>
@@ -397,20 +352,7 @@
 
                     <strong>
 
-                        @if($valeCombustible->total !== null)
-
-                            Bs {{ number_format(
-                                $valeCombustible->total,
-                                2,
-                                ',',
-                                '.'
-                            ) }}
-
-                        @else
-
-                            Pendiente
-
-                        @endif
+                        {{ \App\Support\FormatoCombustible::importe($valeCombustible->total, 'Pendiente') }}
 
                     </strong>
 
@@ -418,6 +360,8 @@
 
             </div>
 
+
+            @endunless
 
             {{-- KILOMETRAJE --}}
             <div class="col-md-6 mb-3">
@@ -430,21 +374,33 @@
 
             </div>
 
+{{-- RESPONSABLE DEL REGISTRO DE USO --}}
+<div class="col-md-6 mb-3">
 
-            {{-- REGISTRADO POR --}}
-            <div class="col-md-6 mb-3">
+    <strong>
+        {{ $valeCombustible->entrega_policia_id
+            ? 'Uso registrado por'
+            : 'Emitido por' }}
+    </strong>
 
-                <strong>Registrado por</strong>
+    <div>
+        @if($valeCombustible->entrega_policia_id)
 
-                <div>
+            {{ $valeCombustible->usuarioRegistroUso?->nombre ?? 'Pendiente' }}
+            {{ $valeCombustible->usuarioRegistroUso?->apellido ?? '' }}
 
-                    {{ $valeCombustible->usuario?->nombre ?? '-' }}
+        @else
 
-                    {{ $valeCombustible->usuario?->apellido ?? '' }}
-
-                </div>
-
+            {{ $valeCombustible->usuario?->nombre ?? '-' }}
+            {{ $valeCombustible->usuario?->apellido ?? '' }}
+            <div class="text-muted small mt-1">
+                Emitido el: {{ $valeCombustible->created_at?->format('d/m/Y H:i') ?? '—' }}
             </div>
+
+        @endif
+    </div>
+
+</div>
 
 
             {{-- OBSERVACIÓN --}}
@@ -464,363 +420,39 @@
         <hr>
 
 
-        {{-- =================================================
-             ACCIONES GAMS - EMITIDO
-        ================================================== --}}
-        @if(
-            !$valeCombustible->entrega_policia_id &&
-            $valeCombustible->estado === 'EMITIDO'
-        )
-
+        @if($valeCombustible->esMunicipal())
+            @php
+                $puedeAnular = auth()->user()->can('vales-gams-operar') && $valeCombustible->estado === 'EMITIDO'
+                    && (int) $valeCombustible->anio === (int) now()->year
+                    && !$valeCombustible->tieneReporteCarga() && !$valeCombustible->uso_registrado_en;
+            @endphp
             <div class="d-flex gap-2 flex-wrap">
-
-                {{-- COMPLETAR --}}
-                <a href="{{ route(
-                    'vales-combustible.completar.formulario',
-                    $valeCombustible
-                ) }}"
-                   class="btn btn-success">
-
-                    <i class="bi bi-check-circle me-1"></i>
-                    Completar
-
-                </a>
-
-
-                {{-- IMPRIMIR --}}
-                <a target="_blank"
-                   rel="noopener"
-                   href="{{ route(
-                        'vales-combustible.imprimir',
-                        $valeCombustible
-                   ) }}"
-                   class="btn btn-outline-primary">
-
-                    <i class="bi bi-printer me-1"></i>
-                    Imprimir
-
-                </a>
-
-
-                {{-- ANULAR --}}
-                <a href="#anular-vale"
-                   class="btn btn-outline-danger">
-
-                    <i class="bi bi-x-circle me-1"></i>
-                    Anular
-
-                </a>
-
+                @if(in_array($valeCombustible->estado, ['EMITIDO', 'COMPLETADO'], true))
+                    <a class="btn btn-outline-success" href="{{ route('vales-combustible.imprimir', $valeCombustible) }}" target="_blank" rel="noopener">
+                        <i class="bi bi-printer" aria-hidden="true"></i> Imprimir vale
+                    </a>
+                @endif
+                @if($puedeAnular)
+                    <a href="#anular-vale" class="btn btn-outline-danger">Anular vale</a>
+                @endif
             </div>
 
-
-            {{-- FORMULARIO ANULAR GAMS --}}
-            <form id="anular-vale"
-                  action="{{ route(
-                      'vales-combustible.anular',
-                      $valeCombustible
-                  ) }}"
-                  method="POST"
-                  class="border rounded p-3 mt-4">
-
-                @csrf
-
-                <h3 class="h5">
-                    Anular vale
-                </h3>
-
-                <p class="text-muted">
-                    La anulación conserva el número y no se puede revertir.
-                </p>
-
-                <label class="form-label"
-                       for="motivo_anulacion">
-
-                    Motivo de anulación *
-
-                </label>
-
-                <textarea id="motivo_anulacion"
-                          name="motivo_anulacion"
-                          class="form-control mb-3"
-                          rows="3"
-                          maxlength="1000"
-                          required>{{ old('motivo_anulacion') }}</textarea>
-
-                @error('motivo_anulacion')
-
-                    <div class="text-danger mb-3">
-                        {{ $message }}
-                    </div>
-
-                @enderror
-
-
-                <button type="submit"
-                        class="btn btn-danger"
-                        onclick="return confirm(
-                            '¿Confirma la anulación de este vale? El número no podrá reutilizarse.'
-                        )">
-
-                    Confirmar anulación
-
-                </button>
-
-            </form>
-
-
-        {{-- =================================================
-             GAMS - COMPLETADO
-        ================================================== --}}
-        @elseif(
-            !$valeCombustible->entrega_policia_id &&
-            $valeCombustible->estado === 'COMPLETADO'
-        )
-
-            <a target="_blank"
-               rel="noopener"
-               href="{{ route(
-                    'vales-combustible.imprimir',
-                    $valeCombustible
-               ) }}"
-               class="btn btn-outline-primary">
-
-                <i class="bi bi-printer me-1"></i>
-                Imprimir
-
-            </a>
-
-
-        {{-- =================================================
-             POLICÍA - ENTREGADO
-        ================================================== --}}
-        @elseif(
-            $valeCombustible->entrega_policia_id &&
-            $valeCombustible->estado === 'ENTREGADO'
-        )
-
+            @if($puedeAnular)
+                <form id="anular-vale" method="POST" class="border rounded p-3 mt-4"
+                      action="{{ route('vales-combustible.anular', $parametrosAnulacion) }}"
+                      onsubmit="return confirm('¿Confirma la anulación de este vale? El número no podrá reutilizarse.')">
+                    @csrf
+                    <label for="motivo_anulacion" class="form-label">Motivo de anulación</label>
+                    <textarea id="motivo_anulacion" name="motivo_anulacion" class="form-control mb-3" rows="3" maxlength="1000" required>{{ old('motivo_anulacion') }}</textarea>
+                    @error('motivo_anulacion')<p class="text-danger">{{ $message }}</p>@enderror
+                    <button type="submit" class="btn btn-danger">Confirmar anulación</button>
+                </form>
+            @endif
+        @else
             <div class="d-flex gap-2 flex-wrap">
-
-                {{-- REGISTRAR USO --}}
-                <a href="{{ route(
-                    'vales-combustible.edit',
-                    $valeCombustible
-                ) }}"
-                   class="btn btn-success">
-
-                    <i class="bi bi-pencil-square me-1"></i>
-                    Registrar uso
-
-                </a>
-
-
-                {{-- ANULAR --}}
-                <button type="button"
-                        class="btn btn-danger"
-                        data-bs-toggle="modal"
-                        data-bs-target="#modalAnularPolicia">
-
-                    <i class="bi bi-x-circle me-1"></i>
-                    Anular
-
-                </button>
-
-
-                {{-- IMPRIMIR --}}
-                <a target="_blank"
-                   rel="noopener"
-                   href="{{ route(
-                        'vales-combustible.imprimir',
-                        $valeCombustible
-                   ) }}"
-                   class="btn btn-outline-primary">
-
-                    <i class="bi bi-printer me-1"></i>
-                    Imprimir
-
-                </a>
-
+                <a href="{{ route('entregas-policia.index') }}" class="btn btn-outline-success">Entrega a Policía</a>
+                <a target="_blank" rel="noopener" href="{{ route('vales-combustible.imprimir', $valeCombustible) }}" class="btn btn-outline-primary">Imprimir</a>
             </div>
-
-
-            {{-- =============================================
-                 MODAL ANULAR POLICÍA
-            ============================================== --}}
-            <div class="modal fade"
-                 id="modalAnularPolicia"
-                 tabindex="-1"
-                 aria-hidden="true">
-
-                <div class="modal-dialog modal-dialog-centered">
-
-                    <div class="modal-content">
-
-                        <form method="POST"
-                              action="{{ route(
-                                  'entregas-policia.cerrar',
-                                  $valeCombustible
-                              ) }}">
-
-                            @csrf
-
-                            <div class="modal-header">
-
-                                <h5 class="modal-title">
-
-                                    Anular vale N.º
-                                    {{ sprintf(
-                                        '%06d',
-                                        (int) $valeCombustible->numero_vale
-                                    ) }}
-
-                                </h5>
-
-                                <button type="button"
-                                        class="btn-close"
-                                        data-bs-dismiss="modal"
-                                        aria-label="Cerrar">
-                                </button>
-
-                            </div>
-
-
-                            <div class="modal-body">
-
-                                <div class="alert alert-warning">
-
-                                    <i class="bi bi-exclamation-triangle me-1"></i>
-
-                                    El vale será anulado y su número
-                                    se conservará.
-
-                                    <strong>
-                                        No podrá reutilizarse.
-                                    </strong>
-
-                                </div>
-
-
-                                <input type="hidden"
-                                       name="estado"
-                                       value="ANULADO">
-
-
-                                <div class="mb-3">
-
-                                    <label for="motivoPolicia"
-                                           class="form-label fw-semibold">
-
-                                        Motivo de anulación *
-
-                                    </label>
-
-                                    <textarea name="motivo"
-                                              id="motivoPolicia"
-                                              class="form-control"
-                                              rows="4"
-                                              maxlength="1000"
-                                              placeholder="Ingrese el motivo de la anulación..."
-                                              required></textarea>
-
-                                </div>
-
-                            </div>
-
-
-                            <div class="modal-footer">
-
-                                <button type="button"
-                                        class="btn btn-outline-secondary"
-                                        data-bs-dismiss="modal">
-
-                                    Cancelar
-
-                                </button>
-
-
-                                <button type="submit"
-                                        class="btn btn-danger">
-
-                                    <i class="bi bi-x-circle me-1"></i>
-                                    Confirmar anulación
-
-                                </button>
-
-                            </div>
-
-                        </form>
-
-                    </div>
-
-                </div>
-
-            </div>
-
-
-        {{-- =================================================
-             POLICÍA - UTILIZADO
-        ================================================== --}}
-        @elseif(
-            $valeCombustible->entrega_policia_id &&
-            $valeCombustible->estado === 'UTILIZADO'
-        )
-
-            <div class="d-flex gap-2 flex-wrap">
-
-                {{-- MODIFICAR USO --}}
-                <a href="{{ route(
-                    'vales-combustible.edit',
-                    $valeCombustible
-                ) }}"
-                   class="btn btn-warning">
-
-                    <i class="bi bi-pencil-square me-1"></i>
-                    Modificar uso
-
-                </a>
-
-
-                {{-- IMPRIMIR --}}
-                <a target="_blank"
-                   rel="noopener"
-                   href="{{ route(
-                        'vales-combustible.imprimir',
-                        $valeCombustible
-                   ) }}"
-                   class="btn btn-outline-primary">
-
-                    <i class="bi bi-printer me-1"></i>
-                    Imprimir
-
-                </a>
-
-            </div>
-
-
-        {{-- =================================================
-             POLICÍA - ANULADO O DEVUELTO
-        ================================================== --}}
-        @elseif(
-            $valeCombustible->entrega_policia_id &&
-            in_array(
-                $valeCombustible->estado,
-                ['ANULADO', 'DEVUELTO']
-            )
-        )
-
-            <a target="_blank"
-               rel="noopener"
-               href="{{ route(
-                    'vales-combustible.imprimir',
-                    $valeCombustible
-               ) }}"
-               class="btn btn-outline-primary">
-
-                <i class="bi bi-printer me-1"></i>
-                Imprimir
-
-            </a>
-
         @endif
 
     </div>

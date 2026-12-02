@@ -1,0 +1,113 @@
+.sig-reportes { color: #173f32; }
+@media screen {
+    .sig-reportes #formCentroReportes .form-label { margin-bottom: .25rem; }
+    .sig-reportes #formCentroReportes .row { --bs-gutter-y: .75rem; }
+    .sig-reportes #formCentroReportes .row > * { min-width: 0; }
+}
+.sig-reportes .report-choice {
+    display: flex;
+    align-items: center;
+    gap: .65rem;
+    height: 100%;
+    min-height: 52px;
+    padding: .65rem .8rem;
+    border: 1px solid #d5e5dc;
+    border-radius: .55rem;
+    background: #fff;
+    color: #24583e;
+    text-decoration: none;
+    line-height: 1.3;
+    font-weight: 650;
+}
+.sig-reportes .report-choice i { color: #168253; flex-shrink: 0; }
+.sig-reportes .report-choice:hover { background: #f2f8f4; }
+.sig-reportes .report-choice.is-selected { border-color: #168253; background: #e8f3ed; box-shadow: inset 0 0 0 1px #168253; }
+.sig-reportes #formCentroReportes :is(.report-general-filters, .report-specific-filters) > legend {
+    margin-bottom: .5rem;
+    color: #24583e;
+    font-size: 1rem;
+    font-weight: 700;
+}
+.sig-reportes .report-specific-filters { border-top: 1px solid #e1e9e4; padding-top: .75rem; }
+.sig-reportes .report-specific-filters > legend { float: none; width: auto; padding-right: .5rem; }
+.sig-reportes .report-date-control { position: relative; }
+.sig-reportes .report-date-native { position: absolute; inset: 0; opacity: 0; pointer-events: none; }
+.sig-reportes .report-date-button { display: flex; justify-content: space-between; gap: .4rem; align-items: center; }
+.sig-reportes .report-date-button i { color: #168253; }
+.sig-reportes .report-action-bar { border-top: 1px solid #e1e9e4; padding-top: .75rem; }
+.sig-reportes .report-action-bar .btn { min-height: 44px; min-width: 46px; font-size: 15px; }
+.sig-reportes #formCentroReportes[data-consulta-manual] .row { --bs-gutter-y: .5rem; --bs-gutter-x: .75rem; }
+.sig-reportes #formCentroReportes[data-consulta-manual] .report-specific-filters { margin-top: .75rem !important; padding-top: .25rem; }
+.sig-reportes .report-secondary-links { font-size: 14px; line-height: 1.7; }
+.sig-reportes .report-filter-card .report-filter { border: 0; padding-block: 0; }
+.sig-reportes .report-vehiculo-individual .audit-selector-control { position: relative; }
+.sig-reportes .report-vehiculo-individual summary { cursor: pointer; list-style: none; }
+.sig-reportes .report-vehiculo-individual summary::-webkit-details-marker { display: none; }
+.sig-reportes .report-vehiculo-individual .audit-selector-panel {
+    position: absolute;
+    z-index: 5;
+    inset: calc(100% + .25rem) 0 auto;
+    padding: .5rem;
+    border: 1px solid #d5e5dc;
+    border-radius: .5rem;
+    background: #fff;
+    box-shadow: 0 4px 14px #173f3222;
+}
+.sig-reportes .report-vehiculo-individual .audit-selector-opciones { max-height: 180px; overflow-y: auto; margin-top: .25rem; }
+.sig-reportes .report-vehiculo-individual .audit-selector-opciones button:not([hidden]) {
+    display: block;
+    width: 100%;
+    padding: .35rem .5rem;
+    border: 0;
+    border-radius: .25rem;
+    color: #173f32;
+    background: transparent;
+    text-align: start;
+}
+.sig-reportes .report-vehiculo-individual .audit-selector-opciones button:is(:hover, [aria-pressed="true"]) { background: #e8f3ed; }
+.sig-reportes :is(.report-choice, .report-action-bar button, .report-date-button):focus-visible { outline: 2px solid #168253; outline-offset: 2px; }
+.sig-reportes .report-hero { display: flex; justify-content: space-between; align-items: center; gap: 12px; padding: 12px 16px; border: 1px solid #dfe9e3; border-left: 5px solid #168253; border-radius: 12px; background: #fff; }
+.sig-reportes .report-eyebrow { display: block; color: #168253; font-size: 11px; font-weight: 800; letter-spacing: 1px; margin-bottom: 7px; }
+.sig-reportes .report-hero h1 { font-size: clamp(23px, 2vw, 30px); font-weight: 750; margin: 0; color: #173f32; }
+.sig-reportes .report-hero p { color: #708078; font-size: 14px; margin: 0; }
+.sig-reportes .report-current-period { display: flex; align-items: center; gap: 8px; padding: 6px 10px; border: 1px solid #e1e9e4; border-radius: 10px; background: #f6f9f7; flex-shrink: 0; }
+.sig-reportes .report-current-period > i { color: #168253; background: #e5f3eb; border-radius: 8px; padding: 10px; }
+.sig-reportes .report-current-period small, .sig-reportes .report-current-period strong { display: block; font-size: 12px; }
+.sig-reportes .report-current-period small { color: #819087; font-size: 10px; font-weight: 750; margin-bottom: 3px; }
+.sig-reportes .report-section { margin-bottom: 1rem; }
+.sig-reportes .report-section-heading { display: flex; align-items: center; gap: 12px; padding: 14px 18px; margin-bottom: 14px; background: #e8f3ed; border: 1px solid #d5e8dd; border-radius: 10px; }
+.sig-reportes .report-section-heading > i { font-size: 24px; color: #168253; }
+.sig-reportes .report-section-heading h2 { font-size: 18px; margin: 0 0 3px; font-weight: 750; color: #24583e; }
+.sig-reportes .report-section-heading p { font-size: 12px; color: #668274; margin: 0; }
+.sig-reportes .report-catalog-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 16px; }
+.sig-reportes .report-catalog-card { display: flex; flex-direction: column; align-items: flex-start; min-width: 0; padding: 22px; background: #fff; border: 1px solid #dfe7e3; border-radius: 12px; box-shadow: 0 3px 12px #173f3206; }
+.sig-reportes .report-catalog-icon { display: grid; place-items: center; width: 46px; height: 46px; margin-bottom: 15px; border-radius: 11px; background: #eaf5ee; color: #168253; font-size: 23px; }
+.sig-reportes .report-catalog-card h3 { font-size: 16px; font-weight: 750; line-height: 1.4; color: #254b38; margin: 0 0 9px; }
+.sig-reportes .report-catalog-card p { font-size: 13px; line-height: 1.6; color: #748278; margin: 0 0 20px; }
+.sig-reportes .report-catalog-card .btn { margin-top: auto; min-height: 39px; font-size: 12px; font-weight: 650; border-radius: 7px; padding: 9px 13px; background: #168253; border-color: #168253; }
+.sig-reportes .report-catalog-card .btn:hover { background: #10683f; border-color: #10683f; }
+.sig-reportes .report-section-policia .report-section-heading { background: #eaf2fa; border-color: #d7e5f2; }
+.sig-reportes .report-section-policia .report-section-heading h2, .sig-reportes .report-section-policia .report-section-heading > i { color: #326b9e; }
+.sig-reportes .report-section-policia .report-section-heading p { color: #6b8196; }
+.sig-reportes .report-section-policia .report-catalog-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.sig-reportes .report-section-policia .report-catalog-icon { color: #3975a9; background: #eaf2fa; }
+.sig-reportes .report-section-seguimiento .report-section-heading { background: #fff3e4; border-color: #f1e2ce; }
+.sig-reportes .report-section-seguimiento .report-section-heading h2, .sig-reportes .report-section-seguimiento .report-section-heading > i { color: #a46d29; }
+.sig-reportes .report-section-seguimiento .report-section-heading p { color: #9a8467; }
+.sig-reportes .report-followup-card { flex-direction: row; align-items: center; gap: 18px; }
+.sig-reportes .report-followup-card .report-catalog-icon { flex-shrink: 0; margin: 0; color: #b37a29; background: #fff4e4; }
+.sig-reportes .report-followup-card p { margin: 0; }
+.sig-reportes .report-followup-card .btn { margin: 0 0 0 auto; flex-shrink: 0; }
+.sig-reportes .report-filter-card { border: 1px solid #dce7e0 !important; border-radius: 12px; scroll-margin-top: 20px; }
+.sig-reportes .report-filter { border: 1px solid #dce7e0; border-radius: 8px; padding: 16px; }
+.sig-reportes [hidden] { display: none !important; }
+.sig-reportes .btn-generar-reporte { font-weight: 700; }
+@media (min-width: 1200px) { .sig-reportes .report-section-gams .report-catalog-card h3 { min-height: 67px; } }
+@media (max-width: 1199px) { .sig-reportes .report-catalog-grid, .sig-reportes .report-section-policia .report-catalog-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 650px) {
+    .sig-reportes .report-hero { flex-direction: column; align-items: flex-start; }
+    .sig-reportes .report-catalog-grid, .sig-reportes .report-section-policia .report-catalog-grid { grid-template-columns: minmax(0, 1fr); }
+    .sig-reportes .report-followup-card { flex-wrap: wrap; }
+    .sig-reportes .report-followup-card > div { flex: 1; min-width: 180px; }
+    .sig-reportes .report-followup-card .btn { margin-left: 0; }
+}

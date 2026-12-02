@@ -6,8 +6,7 @@ use Illuminate\Support\ServiceProvider;
 use Illuminate\Pagination\Paginator;
 use Illuminate\Support\Facades\Gate;
 use Illuminate\Support\Facades\Schema;
-use JeroenNoten\LaravelAdminLte\Events\BuildingMenu;
-use Illuminate\Support\Facades\Event;
+use App\Support\ActoresSistema;
 
 class AppServiceProvider extends ServiceProvider
 {
@@ -27,7 +26,16 @@ class AppServiceProvider extends ServiceProvider
         Paginator::useBootstrapFive();
 
         app()->setLocale('es');
-
+        $dashboardUrl = config('adminlte.dashboard_url');
+        \Illuminate\Support\Facades\View::composer('adminlte::page', function () use ($dashboardUrl) {
+            $usuario = auth()->user();
+            $ruta = $usuario ? ActoresSistema::rutaInicio($usuario) : null;
+            config(['adminlte.dashboard_url' => match ($ruta) {
+                'usuarios.index' => route('usuarios.index'),
+                'conductor.inicio' => 'mi-conductor',
+                default => $dashboardUrl,
+            }]);
+        });
 
         /*
         |--------------------------------------------------------------------------
@@ -39,61 +47,21 @@ class AppServiceProvider extends ServiceProvider
         |
         */
 
-        Gate::define('administrador', function ($usuario) {
+        $consulta = fn ($u) => \App\Support\ActoresSistema::permite($u, \App\Support\ActoresSistema::CONSULTA);
+        $operacion = fn ($u) => \App\Support\ActoresSistema::permite($u, ['TECNICO']);
+        Gate::define('administrador', fn ($u) => \App\Support\ActoresSistema::permite($u, ['ADMINISTRADOR']));
+        Gate::define('conductores-gestionar', fn ($u) => \App\Support\ActoresSistema::permite($u, ['TECNICO']));
+        Gate::define('es-conductor', fn ($u) => \App\Support\ActoresSistema::permite($u, ['CONDUCTOR']));
+        Gate::define('dashboard-acceso', fn ($u) => \App\Support\ActoresSistema::permite($u, \App\Support\ActoresSistema::DASHBOARD));
+        foreach (['acceso-administrativo', 'combustible-consultar-vehiculos', 'combustible-consultar'] as $permiso) Gate::define($permiso, $consulta);
+        Gate::define('combustible-auditoria', fn ($u) => \App\Support\ActoresSistema::permite($u, ['DIRECTOR_ADMINISTRATIVO']));
+        foreach (['puede-operar', 'combustible-operar', 'combustible-lotes', 'combustible-configurar'] as $permiso) Gate::define($permiso, $operacion);
+        foreach (['vales-gams-consultar', 'combustible-reportes'] as $permiso) {
+            Gate::define($permiso, fn ($u) => \App\Support\ActoresSistema::permite($u, \App\Support\ActoresSistema::CONSULTA_GAMS));
+        }
+        Gate::define('vales-gams-operar', fn ($u) => \App\Support\ActoresSistema::permite($u, \App\Support\ActoresSistema::OPERACION_GAMS));
+        Gate::define('series-configurar', fn ($u) => \App\Support\ActoresSistema::permite($u, \App\Support\ActoresSistema::GESTION_SERIES));
 
-            $rol = mb_strtoupper(
-                $usuario->rol->nombre ?? ''
-            );
-
-            return str_contains($rol, 'ADMIN');
-        });
-
-
-        Gate::define('puede-operar', function ($usuario) {
-
-            $rol = mb_strtoupper(
-                $usuario->rol->nombre ?? ''
-            );
-
-            return str_contains($rol, 'ADMIN')
-                || str_contains($rol, 'AUX');
-        });
-
-Event::listen(BuildingMenu::class, function (BuildingMenu $event) {
-
-    if (!auth()->check()) {
-        return;
-    }
-
-    $rol = mb_strtoupper(auth()->user()->rol->nombre ?? '');
-
-    if (!str_contains($rol, 'ADMIN')) {
-        return;
-    }
-
-    $pendientes = 0;
-
-    if (Schema::hasTable('solicitudes_contrasena')) {
-        $pendientes = \App\Models\SolicitudContrasena::where(
-            'estado',
-            'pendiente'
-        )->count();
-    }
-
-    $item = [
-        'text' => 'Solicitudes',
-        'route' => 'solicitudes-contrasena.index',
-        'icon' => 'bi bi-bell-fill',
-        'topnav_right' => true,
-    ];
-
-    if ($pendientes > 0) {
-        $item['label'] = $pendientes;
-        $item['label_color'] = 'danger';
-    }
-
-    $event->menu->add($item);
-});
         /*
         |--------------------------------------------------------------------------
         | AUDITORÍA
@@ -111,12 +79,14 @@ Event::listen(BuildingMenu::class, function (BuildingMenu $event) {
             \App\Models\OrganismoFinanciador::class,
             \App\Models\AperturaProgramatica::class,
             \App\Models\LoteVale::class,
-            \App\Models\ValeCombustible::class,
+            \App\Models\ParteDiario::class,
+            \App\Models\PrecioCombustible::class,
+            \App\Models\EntregaPolicia::class,
+            // ValeCombustible se audita en su propio modelo para evitar duplicados.
             \App\Models\Usuario::class,
             \App\Models\Rol::class,
 
         ];
-
 
         $limpiar = static function (array $datos): array {
 
@@ -139,7 +109,6 @@ Event::listen(BuildingMenu::class, function (BuildingMenu $event) {
             return $datos;
         };
 
-
         foreach ($modelosAuditados as $modelo) {
 
             /*
@@ -157,7 +126,6 @@ Event::listen(BuildingMenu::class, function (BuildingMenu $event) {
                 ) {
                     return;
                 }
-
 
                 \App\Models\Auditoria::create([
 
@@ -181,7 +149,6 @@ Event::listen(BuildingMenu::class, function (BuildingMenu $event) {
 
             });
 
-
             /*
             |--------------------------------------------------------------------------
             | ACTUALIZAR
@@ -198,17 +165,14 @@ Event::listen(BuildingMenu::class, function (BuildingMenu $event) {
                     return;
                 }
 
-
                 $cambios = $m->getChanges();
-
+                unset($cambios['updated_at']);
 
                 if (!$cambios) {
                     return;
                 }
 
-
                 $anteriores = [];
-
 
                 foreach (array_keys($cambios) as $k) {
 
@@ -216,7 +180,6 @@ Event::listen(BuildingMenu::class, function (BuildingMenu $event) {
                         $m->getOriginal($k);
 
                 }
-
 
                 \App\Models\Auditoria::create([
 
@@ -244,7 +207,6 @@ Event::listen(BuildingMenu::class, function (BuildingMenu $event) {
 
             });
 
-
             /*
             |--------------------------------------------------------------------------
             | ELIMINAR
@@ -260,7 +222,6 @@ Event::listen(BuildingMenu::class, function (BuildingMenu $event) {
                 ) {
                     return;
                 }
-
 
                 \App\Models\Auditoria::create([
 
@@ -287,3 +248,5 @@ Event::listen(BuildingMenu::class, function (BuildingMenu $event) {
         }
     }
 }
+
+

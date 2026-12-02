@@ -20,31 +20,35 @@
             </div>
         @endif
 
-<form action="{{ route('usuarios.store') }}"
-      method="POST"
-      autocomplete="off">            @csrf
+        <form action="{{ route('usuarios.store') }}"
+              method="POST"
+              autocomplete="off"
+              data-skip-submit-processing="true">
+            @csrf
 
             <div class="row">
+                @php($modoConductor = $roles->firstWhere('id', old('rol_id'))?->nombre === 'CONDUCTOR')
+                @include('usuarios.partials.ficha-conductor', ['conductorActualId' => null])
 
-                <div class="col-md-6 mb-3">
+                <div class="col-md-6 mb-3" data-solo-rol-general @if($modoConductor) hidden @endif>
                     <label class="form-label">Nombre *</label>
                     <input type="text"
                            name="nombre"
                            class="form-control"
                            value="{{ old('nombre') }}"
-                           required>
+                           @disabled($modoConductor) @required(!$modoConductor)>
                 </div>
 
-                <div class="col-md-6 mb-3">
+                <div class="col-md-6 mb-3" data-solo-rol-general @if($modoConductor) hidden @endif>
                     <label class="form-label">Apellido *</label>
                     <input type="text"
                            name="apellido"
                            class="form-control"
                            value="{{ old('apellido') }}"
-                           required>
+                           @disabled($modoConductor) @required(!$modoConductor)>
                 </div>
 
-                <div class="col-md-6 mb-3">
+                <div class="col-md-6 mb-3" data-solo-rol-general @if($modoConductor) hidden @endif>
                     <label class="form-label">Teléfono *</label>
                     <input type="tel"
                            name="telefono"
@@ -52,7 +56,7 @@
                            value="{{ old('telefono') }}"
                            maxlength="20"
                            placeholder="Ej.: 71234567"
-                           required>
+                           @disabled($modoConductor) @required(!$modoConductor)>
                 </div>
 
                 <div class="col-md-6 mb-3">
@@ -74,17 +78,17 @@
 
                         @foreach($roles as $rol)
                             <option value="{{ $rol->id }}"
-                                {{ old('rol_id') == $rol->id ? 'selected' : '' }}>
-                                {{ $rol->nombre }}
+                                data-conductor="{{ $rol->nombre === 'CONDUCTOR' ? '1' : '0' }}" {{ old('rol_id') == $rol->id ? 'selected' : '' }}>
+                                {{ $rol->nombre_visible }}
                             </option>
                         @endforeach
                     </select>
                 </div>
 
-                <div class="col-md-6 mb-3">
+                <div class="col-md-6 mb-3" data-solo-rol-general @if($modoConductor) hidden @endif>
                     <label class="form-label">Estado *</label>
 
-                    <select name="estado" class="form-select" required>
+                    <select name="estado" class="form-select" @disabled($modoConductor) @required(!$modoConductor)>
                         <option value="1"
                             {{ old('estado', '1') == '1' ? 'selected' : '' }}>
                             Activo
@@ -125,6 +129,7 @@
 
             <a href="{{ route('usuarios.index') }}"
                class="btn btn-secondary">
+                <i class="bi bi-x-lg me-1" aria-hidden="true"></i>
                 Cancelar
             </a>
 

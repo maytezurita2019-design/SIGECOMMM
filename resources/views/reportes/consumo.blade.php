@@ -1,8 +1,11 @@
-@extends('layouts.app')
+@extends(request()->boolean('fragment') ? 'reportes.layouts.fragmento' : 'layouts.app')
+@include('reportes.partials.auto-print')
 
 @section('title', 'Reporte General de Consumo')
 
+@include('reportes.partials.impresion-carta')
 @section('content')
+<div class="sig-report">
 
 <div class="container-fluid py-3">
 
@@ -40,171 +43,12 @@
 </div>
 
 
-    {{-- ============================================================
-        FILTROS
-    ============================================================ --}}
-    <div class="card shadow-sm border-0 mb-4 no-print">
-
-        <div class="card-header bg-white border-0 pt-3">
-
-            <h6 class="fw-bold text-success mb-0">
-                <i class="bi bi-funnel-fill me-2"></i>
-                Filtros del reporte
-            </h6>
-
-        </div>
-
-        <div class="card-body">
-
-            <form
-                method="GET"
-                action="{{ route('reportes.consumo') }}"
-            >
-
-                <div class="row g-3 align-items-end">
-
-                    {{-- FECHA INICIAL --}}
-                    <div class="col-md-3">
-
-                        <label class="form-label">
-                            Fecha inicial
-                        </label>
-
-                        <input
-                            type="date"
-                            name="fecha_inicio"
-                            class="form-control"
-                            value="{{ request('fecha_inicio') }}"
-                        >
-
-                    </div>
-
-
-                    {{-- FECHA FINAL --}}
-                    <div class="col-md-3">
-
-                        <label class="form-label">
-                            Fecha final
-                        </label>
-
-                        <input
-                            type="date"
-                            name="fecha_fin"
-                            class="form-control"
-                            value="{{ request('fecha_fin') }}"
-                        >
-
-                    </div>
-
-
-                    {{-- VEHÍCULO --}}
-                    <div class="col-md-3">
-
-                        <label class="form-label">
-                            Vehículo
-                        </label>
-
-                        <select
-                            name="vehiculo_id"
-                            class="form-select"
-                        >
-
-                            <option value="">
-                                Todos los vehículos
-                            </option>
-
-                            @foreach($vehiculos as $vehiculo)
-
-                                <option
-                                    value="{{ $vehiculo->id }}"
-                                    @selected(
-                                        (string) request('vehiculo_id')
-                                        ===
-                                        (string) $vehiculo->id
-                                    )
-                                >
-                                    {{ $vehiculo->codigo }}
-                                    -
-                                    {{ $vehiculo->placa }}
-                                </option>
-
-                            @endforeach
-
-                        </select>
-
-                    </div>
-
-
-                    {{-- UNIDAD --}}
-                    <div class="col-md-3">
-
-                        <label class="form-label">
-                            Unidad
-                        </label>
-
-                        <select
-                            name="unidad_id"
-                            class="form-select"
-                        >
-
-                            <option value="">
-                                Todas las unidades
-                            </option>
-
-                            @foreach($unidades as $unidad)
-
-                                <option
-                                    value="{{ $unidad->id }}"
-                                    @selected(
-                                        (string) request('unidad_id')
-                                        ===
-                                        (string) $unidad->id
-                                    )
-                                >
-                                    {{ $unidad->nombre }}
-                                </option>
-
-                            @endforeach
-
-                        </select>
-
-                    </div>
-
-
-                    {{-- BOTONES --}}
-                    <div class="col-12">
-
-                        <div class="d-flex gap-2">
-
-                            <button
-                                type="submit"
-                                class="btn btn-success"
-                            >
-                                <i class="bi bi-search me-1"></i>
-                                Generar reporte
-                            </button>
-
-                            <a
-                                href="{{ route('reportes.consumo') }}"
-                                class="btn btn-outline-secondary"
-                            >
-                                <i class="bi bi-arrow-clockwise me-1"></i>
-                                Limpiar
-                            </a>
-
-                        </div>
-
-                    </div>
-
-                </div>
-
-            </form>
-
-        </div>
-
-    </div>
-
-
+    @unless(request()->boolean('fragment') || request()->boolean('imprimir'))
+        <a class="btn btn-outline-success my-3 no-print"
+           href="{{ route('reportes.index', ['seleccionar' => 'general'] + request()->only(['tipo_combustible_id', 'periodicidad', 'mes', 'anio', 'fecha_inicio', 'fecha_fin', 'unidad_id'])) }}">
+            Modificar filtros
+        </a>
+    @endunless
     {{-- ============================================================
         TEXTO PERSONALIZADO PARA LA IMPRESIÓN
     ============================================================ --}}
@@ -234,7 +78,7 @@
                         class="form-control"
                         rows="3"
                         placeholder="Escriba aquí la referencia, motivo o descripción que aparecerá antes del resumen..."
-                    ></textarea>
+                    >{{ request('texto_superior') }}</textarea>
 
                 </div>
 
@@ -250,7 +94,7 @@
                         class="form-control"
                         rows="2"
                         placeholder="Escriba aquí una observación o texto final si corresponde..."
-                    ></textarea>
+                    >{{ request('texto_inferior') }}</textarea>
 
                 </div>
 
@@ -364,8 +208,8 @@
     ============================================================ --}}
     <div
         id="textoReporteImpresion"
-        class="texto-reporte-impresion"
-    ></div>
+        class="texto-reporte-impresion {{ filled(request('texto_superior')) ? 'con-contenido' : '' }}"
+    >{{ request('texto_superior') }}</div>
 
 
     {{-- ============================================================
@@ -390,12 +234,7 @@
                     </small>
 
                     <h3>
-                        {{ number_format(
-                            $totalVales,
-                            0,
-                            ',',
-                            '.'
-                        ) }}
+                        {{ \App\Support\FormatoCombustible::decimal($totalVales, 0) }}
                     </h3>
 
                 </div>
@@ -417,12 +256,7 @@
                     </small>
 
                     <h3>
-                        {{ number_format(
-                            $totalVehiculos,
-                            0,
-                            ',',
-                            '.'
-                        ) }}
+                        {{ \App\Support\FormatoCombustible::decimal($totalVehiculos, 0) }}
                     </h3>
 
                 </div>
@@ -444,12 +278,7 @@
                     </small>
 
                     <h3>
-                        {{ number_format(
-                            $totalLitros,
-                            2,
-                            ',',
-                            '.'
-                        ) }}
+                        {{ \App\Support\FormatoCombustible::litros($totalLitros, 'No registrado') }}
                         L
                     </h3>
 
@@ -472,13 +301,7 @@
                     </small>
 
                     <h3>
-                        Bs
-                        {{ number_format(
-                            $totalMonto,
-                            2,
-                            ',',
-                            '.'
-                        ) }}
+                        {{ \App\Support\FormatoCombustible::importe($totalMonto, 'No registrado') }}
                     </h3>
 
                 </div>
@@ -570,48 +393,23 @@
                                 </td>
 
                                 <td class="text-end">
-                                    {{ number_format(
-                                        $item->gasolina,
-                                        2,
-                                        ',',
-                                        '.'
-                                    ) }}
+                                    {{ \App\Support\FormatoCombustible::litros($item->gasolina, 'No registrado') }}
                                 </td>
 
                                 <td class="text-end">
-                                    {{ number_format(
-                                        $item->diesel,
-                                        2,
-                                        ',',
-                                        '.'
-                                    ) }}
+                                    {{ \App\Support\FormatoCombustible::litros($item->diesel, 'No registrado') }}
                                 </td>
 
                                 <td class="text-end">
-                                    {{ number_format(
-                                        $item->otros,
-                                        2,
-                                        ',',
-                                        '.'
-                                    ) }}
+                                    {{ \App\Support\FormatoCombustible::litros($item->otros, 'No registrado') }}
                                 </td>
 
                                 <td class="text-end fw-semibold">
-                                    {{ number_format(
-                                        $item->litros,
-                                        2,
-                                        ',',
-                                        '.'
-                                    ) }}
+                                    {{ \App\Support\FormatoCombustible::litros($item->litros, 'No registrado') }}
                                 </td>
 
                                 <td class="text-end fw-semibold">
-                                    {{ number_format(
-                                        $item->total,
-                                        2,
-                                        ',',
-                                        '.'
-                                    ) }}
+                                    {{ \App\Support\FormatoCombustible::importe($item->total, 'No registrado') }}
                                 </td>
 
                             </tr>
@@ -653,48 +451,23 @@
                                 </th>
 
                                 <th class="text-end">
-                                    {{ number_format(
-                                        $totalGasolina,
-                                        2,
-                                        ',',
-                                        '.'
-                                    ) }}
+                                    {{ \App\Support\FormatoCombustible::litros($totalGasolina, 'No registrado') }}
                                 </th>
 
                                 <th class="text-end">
-                                    {{ number_format(
-                                        $totalDiesel,
-                                        2,
-                                        ',',
-                                        '.'
-                                    ) }}
+                                    {{ \App\Support\FormatoCombustible::litros($totalDiesel, 'No registrado') }}
                                 </th>
 
                                 <th class="text-end">
-                                    {{ number_format(
-                                        $totalOtros,
-                                        2,
-                                        ',',
-                                        '.'
-                                    ) }}
+                                    {{ \App\Support\FormatoCombustible::litros($totalOtros, 'No registrado') }}
                                 </th>
 
                                 <th class="text-end">
-                                    {{ number_format(
-                                        $totalLitros,
-                                        2,
-                                        ',',
-                                        '.'
-                                    ) }}
+                                    {{ \App\Support\FormatoCombustible::litros($totalLitros, 'No registrado') }}
                                 </th>
 
                                 <th class="text-end">
-                                    {{ number_format(
-                                        $totalMonto,
-                                        2,
-                                        ',',
-                                        '.'
-                                    ) }}
+                                    {{ \App\Support\FormatoCombustible::importe($totalMonto, 'No registrado') }}
                                 </th>
 
                             </tr>
@@ -717,11 +490,15 @@
     ============================================================ --}}
     <div
         id="textoFinalImpresion"
-        class="texto-final-impresion"
-    ></div>
+        class="texto-final-impresion {{ filled(request('texto_inferior')) ? 'con-contenido' : '' }}"
+    >{{ request('texto_inferior') }}</div>
 
+@include('reportes.partials.resumen-institucional')
+@include('reportes.partials.revision')
+@include('reportes.partials.observaciones')
 </div>
 
+</div>
 @endsection
 
 
@@ -837,10 +614,7 @@ function generarPdf()
         + params.toString();
 
 
-    window.open(
-        url,
-        '_blank'
-    );
+ window.location.href = url;
 }
 
 </script>
@@ -1015,7 +789,7 @@ function generarPdf()
     @media print {
 
         @page {
-            size: landscape;
+            size: letter landscape;
             margin: 10mm;
         }
 
