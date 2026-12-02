@@ -528,7 +528,7 @@
                 DETALLE DE ASIGNACIÓN:
             </div>
 
-            <div class="table-responsive">
+            <div class="table-responsive sig-report-scroll" tabindex="0" role="region" aria-label="Resultados del reporte">
                 <table class="tabla-reporte">
 
                     <thead>

@@ -46,4 +46,22 @@
         white-space: normal;
         overflow-wrap: anywhere;
     }
+    @media screen and (max-width: 991.98px) {
+        .vale { overflow-wrap: anywhere; }
+        .vale .fecha-texto { min-width: 0; max-width: 100%; white-space: normal; }
+        .vale .logo-sacaba { max-width: 100%; }
+        .acciones { overflow-wrap: anywhere; }
+        .acciones :is(button, a) { min-height: 44px; margin-block: .25rem; }
+    }
+    @media screen and (max-width: 767.98px) {
+        .vale .encabezado { grid-template-columns: minmax(0, 1fr); }
+        .vale .encabezado > div { min-width: 0; border-right: 0; }
+        .vale .encabezado .institucion { justify-content: center; }
+        .vale .encabezado .numero { white-space: normal; }
+        .vale :is(.fila, .datos-policia) { flex-wrap: wrap; align-items: stretch; }
+        .vale .fila > .grupo { flex: 1 1 100%; }
+        .vale .etiqueta { white-space: normal; }
+        .vale .firma { min-width: 0; }
+        .vale .firmas { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1rem; }
+    }
 </style>

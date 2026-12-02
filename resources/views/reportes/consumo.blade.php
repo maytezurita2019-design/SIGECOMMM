@@ -329,7 +329,7 @@
 
         <div class="card-body p-0">
 
-            <div class="table-responsive">
+            <div class="table-responsive sig-report-scroll" tabindex="0" role="region" aria-label="Resultados del reporte">
 
                 <table class="table table-bordered mb-0 tabla-general">
 

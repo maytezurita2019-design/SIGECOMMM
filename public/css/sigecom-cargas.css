@@ -193,3 +193,12 @@
     }
     .cargas-filtros .cargas-buscar { flex-wrap: nowrap; }
 }
+
+
+@media screen and (max-width: 991.98px) {
+    .cargas-gestion .cargas-icono {
+        width: 44px;
+        height: 44px;
+        min-height: 44px;
+    }
+}

@@ -687,7 +687,7 @@
         <div class="formulario">
 
             <form
-                action="{{ route('login.procesar', [], false) }}"
+                action="{{ route('login.procesar') }}"
                 method="POST">
 
                 @csrf

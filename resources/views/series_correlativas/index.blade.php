@@ -223,7 +223,7 @@
 @if($puedeModificarSeries)
 <div class="modal fade" id="iniciarAnioModal" tabindex="-1" aria-labelledby="iniciarAnioTitulo" aria-hidden="true">
     <div class="modal-dialog modal-lg modal-dialog-centered"><div class="modal-content">
-        <form method="POST" action="{{ route('series-correlativas.iniciar-anio') }}" id="iniciarAnioForm">
+        <form method="POST" action="{{ route('series-correlativas.iniciar-anio') }}" id="iniciarAnioForm" class="sc-modal-form">
             @csrf
             <div class="modal-header sc-modal-head"><h2 class="modal-title fs-5" id="iniciarAnioTitulo"><i class="bi bi-calendar-plus me-2"></i> Iniciar nueva gestión</h2><button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Cerrar"></button></div>
             <div class="modal-body">

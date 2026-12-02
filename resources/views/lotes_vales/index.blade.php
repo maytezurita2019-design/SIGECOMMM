@@ -136,24 +136,24 @@
                     <tr>
 
                         {{-- PERÍODO --}}
-                        <td>
+                        <td data-label="Período">
                             {{ $loteVale->periodo?->nombre ?? 'Sin período' }}
                         </td>
 
                         {{-- RANGO --}}
-                        <td>
+                        <td data-label="Rango">
                             <span class="gestion-range">{{ $loteVale->numero_inicial_formateado }}</span>
                             <span class="d-block text-muted">a</span>
                             <span class="gestion-range">{{ $loteVale->numero_final_formateado }}</span>
                         </td>
 
                         {{-- RECEPCIÓN --}}
-                        <td>
+                        <td data-label="Recepción">
                             {{ $loteVale->fecha_recepcion->format('d/m/Y') }}
                         </td>
 
                         {{-- RESPONSABLES --}}
-                        <td>
+                        <td data-label="Responsables">
                             <small class="d-block text-muted">Creado por</small>
                             @if($loteVale->usuario)
                                 <span class="text-success fw-semibold">
@@ -186,7 +186,7 @@
 
 
 {{-- CANTIDAD TOTAL DE VALES DEL LOTE --}}
-<td>
+<td data-label="Cantidad">
     <span class="fw-semibold">
         {{ $loteVale->numero_final - $loteVale->numero_inicial + 1 }}
     </span>
@@ -194,7 +194,7 @@
 
 
                         {{-- ESTADO --}}
-                        <td>
+                        <td data-label="Estado">
                             @if($entregado)
 
                                 <span class="badge bg-primary">
@@ -213,7 +213,7 @@
                         </td>
 
                         {{-- ACCIONES --}}
-                        <td>
+                        <td data-label="Acciones">
 
                             <div class="d-flex flex-wrap gap-1 gestion-actions">
 

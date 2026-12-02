@@ -6,8 +6,6 @@
 <div class="sig-dashboard">
 
 @php
-    $puedeOperar = auth()->user()->can('combustible-operar');
-
     /*
     |--------------------------------------------------------------------------
     | DATOS PARA EL CALENDARIO
@@ -99,23 +97,6 @@
     {{-- Consultas disponibles para todos los roles del Dashboard. --}}
 
         <div class="dash-actions">
-            @isset($solicitudesPendientes)
-                <a href="{{ route('solicitudes-vales.index', ['estado' => 'PENDIENTE']) }}" class="btn btn-outline-success">
-                    Solicitudes pendientes <span class="badge bg-success">{{ $solicitudesPendientes }}</span>
-                </a>
-            @endisset
-
-            @if($puedeOperar)
-<a
-                href="{{ route('solicitudes-vales.index',['estado'=>'APROBADA']) }}"
-                class="btn btn-success"
-            >
-                <i class="bi bi-plus-circle-fill me-2"></i>
-                Solicitudes aprobadas
-            </a>
-@endif
-
-
             <a
                 href="{{ route('cargas-conductores.index', ['combustible'=>'GAMS-GAS']) }}"
                 class="btn btn-outline-secondary"

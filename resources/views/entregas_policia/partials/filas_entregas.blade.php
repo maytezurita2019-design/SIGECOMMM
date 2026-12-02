@@ -1,16 +1,16 @@
 @forelse($entregas as $e)
     <tr>
-        <td class="text-nowrap fw-semibold">{{ $e->fecha_entrega->format('d/m/Y') }}</td>
-        <td>{{ $e->contrato }}</td>
-        <td class="ep-range">
+        <td data-label="Fecha de entrega" class="text-nowrap fw-semibold">{{ $e->fecha_entrega->format('d/m/Y') }}</td>
+        <td data-label="Contrato">{{ $e->contrato }}</td>
+        <td data-label="Rango" class="ep-range">
             @if($e->loteVale)
                 {{ $e->loteVale->numero_inicial_formateado }} – {{ $e->loteVale->numero_final_formateado }}
             @else
                 —
             @endif
         </td>
-        <td class="text-end" data-cantidad-entrega="{{ $e->id }}">{{ $e->cantidad ?? 'Sin registrar' }}</td>
-        <td class="text-end">
+        <td data-label="Cantidad" class="text-end" data-cantidad-entrega="{{ $e->id }}">{{ $e->cantidad ?? 'Sin registrar' }}</td>
+        <td data-label="Acciones" class="text-end">
             <div class="d-inline-flex align-items-center gap-2">
                 <a class="btn btn-primary ep-accion-icono" title="Ver" aria-label="Ver" href="{{ route('entregas-policia.show', ['entregaPolicia' => $e, ...$filtros, ...request()->only('page')]) }}">
                     <i class="bi bi-eye" aria-hidden="true"></i>

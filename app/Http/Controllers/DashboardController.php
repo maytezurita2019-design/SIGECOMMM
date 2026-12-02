@@ -26,13 +26,6 @@ class DashboardController extends Controller
         */
 
         $vehiculosActivos = Vehiculo::where('estado', true)->count();
-        $solicitudesPendientes = null;
-        if (\App\Support\ActoresSistema::permite($request->user(), ['TECNICO'])
-            && $request->user()->can('vales-gams-operar')
-            && \Illuminate\Support\Facades\Schema::hasTable('solicitudes_vales')) {
-            $solicitudesPendientes = \App\Models\SolicitudVale::where('estado', 'PENDIENTE')->count();
-        }
-
         FiltrosReporte::periodo($request);
         $filtros = $request->validate(['ambito' => 'nullable|in:todos,gams,policia']);
         $ambito = $filtros['ambito'] ?? 'todos';
@@ -84,15 +77,22 @@ class DashboardController extends Controller
         |--------------------------------------------------------------------------
         */
 
-        $pendientes = $ambito === 'policia' ? 0
-            : FiltrosReporte::consumo(ConsumoReporte::sinCarga(), $request, 'fecha')->count();
+        $sinFechas = clone $request;
+        $sinFechas->merge(['fecha_inicio' => null, 'fecha_fin' => null]);
+
+        $pendientes = $ambito === 'policia' ? 0 : FiltrosReporte::consumo(
+            ValeCombustible::municipales()
+                ->whereIn('estado', ['EMITIDO', 'COMPLETADO'])
+                ->whereNotIn('id', ConsumoReporte::confirmados('gams')->select('id')),
+            $sinFechas,
+            'fecha'
+        )->count();
 
         $completados = (clone $consumoReal)->whereNull('entrega_policia_id')
             ->count();
 
-        $pendientesPolicia = (clone $emisiones)->whereNotNull('entrega_policia_id')
-            ->whereIn('estado', ['ENTREGADO', 'ASIGNADO'])
-            ->count();
+        $entregadosPolicia = ValeCombustible::whereHas('entregaPolicia')
+            ->distinct()->count('vales_proyectados.id');
 
         $anulados = (clone $emisiones)->where('estado', 'ANULADO')
             ->count();
@@ -149,12 +149,13 @@ class DashboardController extends Controller
             ->sum('total');
 
 
-        $valesMesActual = (clone $consumoReal)
+        $consumosMesActual = (clone $consumoReal)
             ->whereBetween($fechaConsumo, [
                 $inicioMesActual->toDateString(),
                 $finMesActual->toDateString(),
-            ])
-            ->count();
+            ]);
+        $valesMesActual = (clone $consumosMesActual)->count();
+        $valesGamsMesActual = (clone $consumosMesActual)->municipales()->count();
 
 
         /*
@@ -163,20 +164,13 @@ class DashboardController extends Controller
         |--------------------------------------------------------------------------
         */
 
-        $litrosMesAnterior = (clone $consumoReal)
+        $consumoMesAnterior = FiltrosReporte::consumo(ConsumoReporte::confirmados($ambito), $sinFechas)
             ->whereBetween($fechaConsumo, [
                 $inicioMesAnterior->toDateString(),
                 $finMesAnterior->toDateString(),
-            ])
-            ->sum('cantidad_litros');
-
-
-        $totalMesAnterior = (clone $consumoReal)
-            ->whereBetween($fechaConsumo, [
-                $inicioMesAnterior->toDateString(),
-                $finMesAnterior->toDateString(),
-            ])
-            ->sum('total');
+            ]);
+        $litrosMesAnterior = (clone $consumoMesAnterior)->sum('cantidad_litros');
+        $totalMesAnterior = (clone $consumoMesAnterior)->sum('total');
 
 
         /*
@@ -424,8 +418,7 @@ class DashboardController extends Controller
             'usuariosActivos',
 
             'pendientes',
-            'pendientesPolicia',
-            'solicitudesPendientes',
+            'entregadosPolicia',
             'distribucionCombustible',
             'completados',
             'anulados',
@@ -448,6 +441,7 @@ class DashboardController extends Controller
             'totalMesAnterior',
 
             'valesMesActual',
+            'valesGamsMesActual',
 
             'variacionConsumo',
 
